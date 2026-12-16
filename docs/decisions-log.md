@@ -1,0 +1,69 @@
+# Decisions log
+
+Newest last. Each entry: the decision, why, and the cost if it is wrong.
+
+## 2026-12-16 — Design
+
+Decided by Daniel:
+
+- Ship embeddings as seed data so reviewers do not re-embed the docs.
+- Fetch Aiven's docs repository automatically at startup.
+- 50 golden questions, plus 100 held-out questions after the build to check overfitting.
+- A chat UI that shows the source document, evaluations, logs and traces.
+- Follow the previous project's way of working: design documents first, S.O.L.I.D, typed interfaces.
+- Vectors plus Postgres keyword search; reranker only if it earns its place.
+- bge-base-en-v1.5 for embeddings, Sonnet 5.5 for chat, Opus 5.5 as the judge.
+
+Decided by the agent:
+
+- The clone runs in a container, and `make` only wraps it. Why: the brief promises reviewers only Docker.
+  Cost if wrong: none.
+- The seed file is keyed by the hash of the embedded text, not shipped as a database dump. Why: the first
+  run then exercises the real ingest path. Cost if wrong: setup is slower than restoring a dump.
+- No vector index. Why: an exact scan took 37 ms for 6,000 vectors. Cost if wrong: one migration.
+- Keyword search matches any word. Why: Postgres's question parser requires all words and missed a correct
+  passage in a test. Cost if wrong: more noise among the candidates; the evaluation will show it.
+- Evidence quotes, not chunk ids, label the golden set. Why: labels survive chunking changes. Cost if
+  wrong: facts stated on several pages need several quotes.
+- Golden set, prompts and reports are files, not tables as in the previous project. Why: they are
+  versioned with the commit they scored. Cost if wrong: adding a question needs a commit.
+
+After Daniel asked how we know everything was digested:
+
+- `ingest_files` lists every file before work starts and records one outcome each; it doubles as the queue,
+  with one worker. Why: counts of what was processed cannot show what was missed. Cost if wrong: one table.
+- Text outside every chunk is measured per file. Why: a file can count as indexed after losing a table.
+  Cost if wrong: some noise to silence in the check.
+
+After an independent review of the design:
+
+- Variables such as `|mysql_connections_per_<4G|` are resolved in the stored text. Why: the number is only
+  in an include file, so Claude would never see it. Cost if wrong: none.
+- `search` returns chunk ids and offsets. Why: `get_source` could not be used without them.
+- Names are indexed whole and split. Why: Postgres splits `max_connections` but keeps `log.retention.ms`
+  whole. Cost if wrong: a slightly larger index.
+- Answer evaluation runs on the host through `docker exec`. Why: Claude Code is not in the container.
+- Reports contain the returned passages. Why: traces do not travel with git.
+- A complete README comes at step 5, not step 9. Why: a submission must exist early.
+
+Decided by Daniel, later the same day:
+
+- No web UI. The server is used as an MCP server in Claude Code, like the reviewers will. This replaces
+  the earlier decision to build a chat UI, and with it the Sonnet chat and the API key.
+
+After checking every sentence of the assignment:
+
+- The path error gives the inbox's host path, so Claude Code can copy a file there itself. Why: reviewers
+  will name files anywhere on their disk, and the container cannot see them. Cost if wrong: one extra step.
+- `rag setup --no-seed` exists. Why: the brief asks for embeddings made by a model in the container; this
+  lets anyone check that the seed file is only a cache. Cost if wrong: none.
+- Known errors are raised as the SDK's `ToolError`. Why: tested; other exceptions reach Claude as a generic
+  message. Cost if wrong: none.
+- GitHub repository URLs are refused with an explanation. Cost if wrong: a reviewer expected it to work.
+
+## 2026-12-16 — Build
+
+- Daniel reviews 20 of the 50 golden questions; reports state that number. No deadline pressure, so nothing
+  is cut from the plan.
+- Built task by task in one session, with one fresh review of the whole at the end. Why: the tasks share
+  interfaces closely. Cost if wrong: a mistake may be found later than with a review per task.
