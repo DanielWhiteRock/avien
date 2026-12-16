@@ -30,6 +30,7 @@ erDiagram
         text content_sha256 "detects changes"
         int chunker_version
         int chunk_count
+        int uncovered_chars "text that reached no chunk; expected 0"
         uuid last_ingest_run_id FK
         timestamptz created_at
         timestamptz updated_at
@@ -47,6 +48,8 @@ erDiagram
         text embed_sha256 "hash of the exact text embedded"
         vector embedding "768 dimensions, unit length"
         text_array identifiers "max_connections, log.retention.ms"
+        text keyword_text "cleaned text, with every name also split into words"
+        text heading_text "headings, for the higher weight"
         tsvector search_vector "headings weight A, body weight B"
     }
     index_meta {
@@ -76,7 +79,6 @@ erDiagram
         text status "pending, indexed, unchanged, merged, empty, failed"
         uuid source_id FK "null for merged, empty, failed"
         text_array merged_into "pages that include this file"
-        int uncovered_chars "text that reached no chunk; expected 0"
         text reason "for empty and failed"
         timestamptz finished_at
     }
@@ -88,6 +90,7 @@ erDiagram
         text collection "filter, if any"
         jsonb config "retrievers, weights, reranker"
         jsonb timings_ms "embed, vector, keyword, fuse, rerank, total"
+        bool weak_match "nothing was really close"
         text error
         timestamptz created_at
     }

@@ -56,7 +56,6 @@ class FileOutcome(FrozenModel):
     status: FileStatus
     reason: str | None = None
     merged_into: tuple[str, ...] = ()
-    uncovered_chars: int = 0
 
 
 class LedgerEntry(FrozenModel):
@@ -64,7 +63,6 @@ class LedgerEntry(FrozenModel):
 
     run_id: UUID
     uri: str
-    uncovered_chars: int = 0
 
 
 class SourceRecord(FrozenModel):
@@ -77,6 +75,8 @@ class SourceRecord(FrozenModel):
     content: str
     content_sha256: str
     chunker_version: int
+    uncovered_chars: int
+    """Visible characters that reached no chunk; more than 0 is reported as a problem."""
 
 
 class CompletenessReport(FrozenModel):

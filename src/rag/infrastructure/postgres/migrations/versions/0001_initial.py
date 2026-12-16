@@ -42,6 +42,7 @@ create table sources (
     content_sha256 text not null,
     chunker_version int not null,
     chunk_count int not null,
+    uncovered_chars int not null default 0,
     last_ingest_run_id uuid references ingest_runs (id) on delete set null,
     created_at timestamptz not null default now(),
     updated_at timestamptz not null default now()
@@ -57,7 +58,6 @@ create table ingest_files (
     ),
     source_id uuid references sources (id) on delete set null,
     merged_into text[] not null default '{}',
-    uncovered_chars int not null default 0,
     reason text,
     finished_at timestamptz,
     unique (ingest_run_id, uri)

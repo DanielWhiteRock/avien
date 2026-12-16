@@ -13,6 +13,7 @@ os.environ.setdefault("TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE", "/var/run/docker.
 from testcontainers.community.postgres import PostgresContainer
 
 from rag.infrastructure.postgres.migrate import migrate
+from rag.infrastructure.postgres.pool import Database
 
 IMAGE = "pgvector/pgvector:pg16"
 
@@ -36,6 +37,12 @@ def database_url(migrated_url: str) -> str:
 def db(database_url: str) -> Iterator[psycopg.Connection]:
     with psycopg.connect(database_url, autocommit=True) as conn:
         yield conn
+
+
+@pytest.fixture
+def database(database_url: str) -> Iterator[Database]:
+    with Database(database_url) as database:
+        yield database
 
 
 @pytest.fixture(scope="session")

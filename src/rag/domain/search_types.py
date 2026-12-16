@@ -100,6 +100,18 @@ class SourceDocument(FrozenModel):
     content: str
 
 
+class SourceExcerpt(FrozenModel):
+    """Part of a document, and where the rest is."""
+
+    uri: str
+    title: str
+    public_url: str | None
+    text: str
+    offset: int
+    total_chars: int
+    next_offset: int | None
+
+
 class SearchSummary(FrozenModel):
     search_id: UUID
     origin: SearchOrigin
