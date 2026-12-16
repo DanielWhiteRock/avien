@@ -11,7 +11,7 @@ down:
 verify-ingest:
 	docker exec aiven-rag-app rag verify
 
-# Compute every embedding with the model in the container (about 15 minutes) and write the
+# Compute every embedding with the model in the container (about 5 minutes) and write the
 # seed file. Needed after a change to the chunker or the model. Deletes the index first.
 seed-embeddings:
 	docker exec aiven-rag-app rag reindex --no-seed --yes

@@ -82,10 +82,6 @@ def test_document_without_headings_uses_its_title() -> None:
     assert only.embed_text == "My notes\n\nSome text."
 
 
-def test_heading_without_text_makes_no_chunk() -> None:
-    assert [c.heading_path[-1] for c in chunk(document(("Empty", ""), ("Full", "x")))] == ["Full"]
-
-
 def test_small_sections_are_not_merged() -> None:
     doc = document(("ip_filter", "Allow incoming."), ("service_log", "Store logs."))
     assert [c.heading_path[-1] for c in chunk(doc)] == ["ip_filter", "service_log"]

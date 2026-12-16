@@ -108,3 +108,20 @@ Results and rules are in `design/09-technology-and-tradeoffs.md`.
 - Daniel asked why there is none. The first measurement was on a setup that we no longer ship, so it was
   repeated on the current one. It still finds no additional passage and stays out. Cost if wrong: one class
   behind an existing port.
+
+## 2026-12-16 — The independent review
+
+A fresh agent read everything and tried it with its own documents. It found no critical fault, and five
+ways in which a document that people bring could lose text or be mixed up without a warning. All are fixed,
+each with a test that failed first:
+
+- Web pages with several articles, with warnings in `<aside>`, or wrapped in a form lost text.
+- Markdown between two rules was taken for front matter and deleted. Other front matter fields now stay.
+- A heading that is the whole fact ("Alice: extension 4471") was not searchable. Cost if wrong: a few
+  short chunks; the docs got one of them.
+- "Ingest README.md" took Aiven's file. A short name now only means the inbox. Cost if wrong: a docs page
+  needs its full path.
+- `Notes.md` and `notes.md` became two sources.
+
+The index now has 4,336 chunks; earlier entries name older counts. The golden score did not change: 42 of
+45. Not fixed, and listed as limits: old non-Western encodings and Word files.

@@ -85,7 +85,7 @@ From a real session (Claude Sonnet 5.5, shortened):
 >
 > The gardener, Petra, has the spare key. Source: `inbox/smoke-office.md`, under the "Office" heading.
 
-More to ask: *"My Debezium connector needs MySQL to keep its binary logs longer. What do I change?"*, or
+More to ask: *"How long does Aiven for MySQL keep binlog entries, and which setting changes that?"*, or
 *"What does a Business-8 PostgreSQL plan cost?"*. The docs do not say the second one, and Claude should
 tell you so.
 
@@ -159,10 +159,13 @@ No environment variable is required, so there is nowhere to get one from. To cha
 
 ## How good is the search?
 
-The test is 50 questions written from pages drawn at random. A question counts as found when one of the
-8 passages that Claude receives contains the sentence with the answer.
-The current numbers, with every question that is not found, are in
-[eval_reports/SUMMARY.md](eval_reports/SUMMARY.md). `make eval` measures again.
+**The right passage is among the 8 that Claude gets for 42 of 45 questions** (93%, 95% interval 82 to 98%),
+and it is the first one for 26. The set has 50 questions from pages drawn at random; 5 of them have no
+answer in the docs. [eval_reports/SUMMARY.md](eval_reports/SUMMARY.md) lists every question that is not found,
+and `make eval` measures again.
+
+Read that score as optimistic. The agent that built the search also wrote these questions, we compared 12
+variants of the search on them, and no person has reviewed them yet.
 
 Claude's whole answers are tested too. Fresh agents that had not seen the code wrote two new groups of 10
 questions, each with one that the docs do not answer. Claude Sonnet answered them through this server, and
@@ -174,7 +177,7 @@ gave it on purpose. Twenty questions are a small sample: the true rate could be 
 
 | Growth | What breaks first | What I would change |
 |---|---|---|
-| 10x content | The exact vector scan: under 20 ms now, hundreds of ms at 60,000 chunks | An HNSW index, checked against the exact scan with the same questions |
+| 10x content | The exact vector scan: under 20 ms now, hundreds of ms at ten times as many | An HNSW index, checked against the exact scan with the same questions |
 | 10x requests | CPU for embedding questions, and one process per Claude session | MCP over HTTP, with an embedding service that can be replicated, then read replicas |
 | Docs that change often | Ingest runs inside the request | A Git webhook, and workers on the file checklist that already exists |
 
@@ -197,8 +200,12 @@ Unchanged documents are already skipped, and in a changed document only new chun
   the 845 files.
 - Scanned PDFs are refused, since there is no text recognition. Text inside images is not read.
 - A web page that needs JavaScript or a login gives an error or little text.
-- Long documents take a while: about 14 chunks per second on my laptop, and a chunk is at most 450 tokens.
-- Every Claude session starts its own process with its own copy of the model, about 300 MB of memory.
+- Long documents take a while: my laptop embeds about 7 full chunks of 450 tokens per second, and up to
+  twice as many short ones.
+- Word files (`.docx`) are not read. Export them as PDF or text.
+- Text files in an old encoding other than Western European become unreadable. UTF-8 and UTF-16 work, and
+  web pages may name their encoding.
+- Every Claude session starts its own process with its own copy of the model, 300 to 500 MB of memory.
 - An ingested document could contain instructions aimed at Claude. The server tells Claude to treat
   passages as text only, which lowers that risk but does not remove it.
 

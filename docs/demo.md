@@ -1,7 +1,7 @@
 # Demo
 
-About 10 minutes, then the code. Start the stack before the call: `docker compose up -d`, then
-`docker exec aiven-rag-app rag verify`.
+About 10 minutes, then the code. Before the call, start clean, so that the traces show only this session:
+`docker compose down -v && docker compose up -d --build`. This deletes documents that were added.
 
 ## The path
 
@@ -9,7 +9,7 @@ About 10 minutes, then the code. Start the stack before the call: `docker compos
 |---|---|---|
 | 1 | `docker exec aiven-rag-app rag verify` | 845 of 845 files accounted for |
 | 2 | Open `claude` in this folder, `/mcp` | The server is connected, four tools |
-| 3 | "My Debezium connector needs MySQL to keep its binary logs longer. What do I change, and in what unit?" | A parameter: `binlog_retention_period`, seconds, with its page |
+| 3 | "How long does Aiven for MySQL keep binlog entries, and which setting changes that?" | A parameter: `binlog_retention_period`, in seconds, with its page |
 | 4 | "How many connections can I open per GB of RAM on an Aiven for MySQL plan with 2 GB?" | A limit and a calculation: 75 per GB, 151 in total |
 | 5 | "How do I turn on tiered storage for an existing Kafka topic in the console?" | Steps of a how-to guide |
 | 6 | "What does TopicAuthorizationFailedError mean on Aiven for Apache Kafka?" | An exact name that vector search alone does not find |
@@ -47,7 +47,7 @@ third of the size, and is more than twice as fast.
 instead of 38, but in the 8 that Claude reads equally often, 60. It costs 0.2 to 1.4 seconds per search. For
 a client that shows one result I would add it.
 
-**Why no vector index?** A full scan of 4,330 vectors takes under 20 ms and never misses. At ten times the
+**Why no vector index?** A full scan of 4,336 vectors takes under 20 ms and never misses. At ten times the
 content I would add HNSW and check it against the full scan.
 
 **Isn't shipping embeddings cheating?** They are a cache, made by the model in the image and matched by

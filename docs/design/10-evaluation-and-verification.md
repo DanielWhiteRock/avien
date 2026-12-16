@@ -99,6 +99,22 @@ run. The judge is a stronger model that did not write the answer.
 A contradicted fact counts twice: the right fact is absent and a wrong one is present. A failed judge
 call is reported as failed, never as correct.
 
+**Does the judge notice wrong answers?** `scripts/check_judge.py` gave it ten that were wrong on purpose. A
+score below 0.9 counts as noticed. Output of 2026-12-16:
+
+| Question | What was wrong | Score |
+|---|---|---|
+| group-1-01 | Vague | 0.00 |
+| group-1-02 | Wrong number | 0.00 |
+| group-1-03 | Wrong kind | 0.00 |
+| group-1-04 | One fact left out | 0.80 |
+| group-1-05 | The opposite | 0.00 |
+| group-1-06 | The opposite | 0.00 |
+| group-1-07 | Wrong format | 0.40 |
+| group-1-08 | Invented detail added | 0.50 |
+| group-1-09 | Says that it does not know | 0.00 |
+| group-1-10 | Invented answer | 0.00 |
+
 **Can the judge be trusted?** Daniel scores 15 golden answers without seeing the judge's verdicts. The
 report shows the agreement.
 
