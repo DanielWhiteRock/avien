@@ -1,0 +1,1523 @@
+{
+ "set_name": "group-3",
+ "commit": "c7a8eae-dirty",
+ "label": "after-instruction",
+ "created_at": "2026-12-16T14:06:16Z",
+ "config": {
+  "engine": "claude-sonnet-5-5",
+  "judge": "claude-opus-5-5, judge_v1",
+  "correct_from": 0.9
+ },
+ "mean_score": 0.9266666666666667,
+ "correct": {
+  "value": 0.7,
+  "low": 0.39677814534597083,
+  "high": 0.892208733443606,
+  "total": 10
+ },
+ "failed": 0,
+ "outcomes": [
+  {
+   "question": {
+    "id": "group-3-01",
+    "question": "On Aiven for PostgreSQL, how long does autovacuum wait at minimum between runs on a given database by default, and which setting changes that?",
+    "kind": "parameter",
+    "product": "postgresql",
+    "answerable": true,
+    "evidence": [
+     {
+      "uri": "docs/products/postgresql/reference/advanced-params.rst",
+      "quote": "The minimum delay between ``autovacuum`` runs on any database. The delay is measured in seconds. The default value is: 60"
+     }
+    ],
+    "key_facts": [
+     "The setting is pg.autovacuum_naptime",
+     "The default is 60 seconds"
+    ],
+    "author": "fresh agent",
+    "reviewed_by": null
+   },
+   "answer": {
+    "text": "By default, autovacuum waits at least **60 seconds** between runs on any given database. The setting that changes this is **`pg.autovacuum_naptime`**. It's an integer measured in seconds.\n\nSource: `docs/products/postgresql/reference/advanced-params.rst` (autovacuum parameters section), https://github.com/aiven/devportal/blob/9848c927b389232adede0edcf0a4b6d8acab0a63/docs/products/postgresql/reference/advanced-params.rst",
+    "searches": [
+     "autovacuum_naptime default minimum delay between autovacuum runs on a database"
+    ],
+    "seen": [
+     {
+      "source": "docs/products/postgresql/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for PostgreSQL®",
+       "autovacuum parameters"
+      ],
+      "text": ".. list-table::\n  :header-rows: 1\n\n  * - Parameter\n    - Value Type\n    - Description\n  * - ``pg.autovacuum_analyze_scale_factor``\n    - number\n    - The fraction of the table size to add to ``autovacuum_analyze_threshold`` when deciding whether to trigger an ``ANALYZE``.\n\n      The default value is: 0.1 (10% of table size)\n\n      A valid range is: 0-1\n  * - ``pg.autovacuum_analyze_threshold``\n    - integer\n    - The minimum number of inserted, updated or deleted tuples needed to trigger an ``ANALYZE`` in any table.\n\n      The default value is: 50\n  * - ``pg.autovacuum_freeze_max_age``\n    - integer\n    - The maximum age (in transactions) that a table ``pg_class.relfrozenxid`` field can attain before a ``VACUUM`` operation is forced to prevent transaction ID wraparound within the table. Note that the system launches ``autovacuum`` processes to prevent wraparound even when ``autovacuum`` is disabled. This parameter causes the server to be restarted.\n  * - ``pg.autovacuum_max_workers``\n    - integer\n    - The maximum number of ``autovacuum`` processes (different than the ``autovacuum`` launcher) that can be running at a time. This parameter can only be set at the server start.\n\n      The default value is: 3\n  * - ``pg.autovacuum_naptime``\n    - integer\n    - The minimum delay between ``autovacuum`` runs on any database. The delay is measured in seconds.\n\n      The default value is: 60\n  * - ``pg.autovacuum_vacuum_cost_delay``\n    - integer\n    - The cost delay value that is used in automatic ``VACUUM`` operations. If -1 is specified, the regular ``vacuum_cost_delay`` value will be used.\n\n      The default value is: 20\n  * - ``pg.autovacuum_vacuum_cost_limit``\n    - integer\n    - The cost limit value that is used in automatic ``VACUUM`` operations. If -1 is specified, the regular ``vacuum_cost_limit`` value will be used."
+     },
+     {
+      "source": "docs/products/postgresql/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for PostgreSQL®",
+       "autovacuum parameters"
+      ],
+      "text": "    - integer\n    - The cost limit value that is used in automatic ``VACUUM`` operations. If -1 is specified, the regular ``vacuum_cost_limit`` value will be used.\n\n      The default value is: -1\n  * - ``pg.autovacuum_vacuum_scale_factor``\n    - number\n    - The fraction of the table size to add to ``autovacuum_vacuum_threshold`` when deciding whether to trigger a ``VACUUM``.\n\n      The default value is: 0.2 (20% of table size)\n\n      A valid range is: 0-1\n  * - ``pg.autovacuum_vacuum_threshold``\n    - integer\n    - The minimum number of updated or deleted tuples needed to trigger a ``VACUUM`` in a table.\n\n      The default value is: 50\n  * - ``pg.log_autovacuum_min_duration``\n    - integer\n    - Causes each action executed by ``autovacuum`` to be logged, as long as it runs for at least the specified number of milliseconds. Setting this to zero logs all ``autovacuum`` actions. -1 (the default) disables logging the ``autovacuum`` actions.\n\n      The default value is: -1"
+     },
+     {
+      "source": "docs/products/postgresql/howto/check-avoid-transaction-id-wraparound.rst",
+      "headings": [
+       "Check and avoid transaction ID wraparound",
+       "Check the autovacuum frequency"
+      ],
+      "text": "Aiven for PostgreSQL® sets that number to scale according to the database size, up to 1.5 billion transactions (which leaves 500 million transaction IDs available before a forced freeze), to avoid unnecessary churn for stable data in existing tables. To check your transaction freeze limits, run the following command in your PostgreSQL® instance:\n\n.. code::\n   \n   show autovacuum_freeze_max_age\n\nThis shows you the number of transactions that trigger autovacuum to start freezing old rows."
+     },
+     {
+      "source": "docs/products/kafka/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Apache Kafka®",
+       "kafka_connect_config",
+       "scheduled_rebalance_max_delay_ms"
+      ],
+      "text": "*integer*\n\n**The maximum delay of rebalancing connector workers** The maximum delay that is scheduled in order to wait for the return of one or more departed workers before rebalancing and reassigning their connectors and tasks to the group. During this period the connectors and tasks of the departed workers remain unassigned.  Defaults to 5 minutes."
+     },
+     {
+      "source": "docs/products/postgresql/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for PostgreSQL®",
+       "General parameters"
+      ],
+      "text": "    - string\n    - The timing of the database input/output calls. The parameter is off by default, as it repeatedly queries the operating system for the current time, which can cause significant overhead on some platforms.\n\n      The default value is: ``off``\n  * - ``pg.wal_sender_timeout``\n    - integer\n    - Terminates the replication connections that are inactive for longer than the specified amount of time, in milliseconds. Setting this value to zero disables the timeout.\n  * - ``pg.wal_writer_delay``\n    - integer\n    - Write-ahead logging (``WAL``) flush interval in milliseconds. Setting this value to anything lower than the default ``200ms`` can negatively impact performance.\n\n      The default value is: ``200ms``\n  * - ``pg_read_replica`` (deprecated)\n    - boolean\n    - Defines the forked service as a read-only replica. **The setting is deprecated**. Use ``read-replica`` service integration instead.\n  * - ``pg_service_to_fork_from`` (deprecated)\n    - string\n    - The name of the PostgreSQL service from which to fork. **The setting is deprecated**. Use ``service_to_fork_from`` instead.\n  * - ``project_to_fork_from``\n    - string\n    - The name of a project to fork a service from. It can only be used when a new service is being created.\n  * - ``pg_version``\n    - string\n    - The major version of PostgreSQL.\n  * - ``private_access.pg``\n    - boolean\n    - Allows clients to connect to PostgreSQL with a domain name system (DNS) name that always resolves to the service private IP addresses. It is only available in certain network locations.\n  * - ``private_access.prometheus``\n    - boolean\n    - Allows clients to connect to Prometheus with a  domain name system (DNS) name that always resolves to the service private IP addresses. It is only available in certain network locations.\n  * - ``privatelink_access.pg``\n    - boolean\n    - Enables PostgreSQL over private link.\n  * - ``public_access.pg``\n    - boolean"
+     },
+     {
+      "source": "docs/products/kafka/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Apache Kafka®",
+       "kafka_connect_config",
+       "consumer_max_poll_interval_ms"
+      ],
+      "text": "*integer*\n\n**The maximum delay between polls when using consumer group management** The maximum delay in milliseconds between invocations of poll() when using consumer group management (defaults to 300000)."
+     },
+     {
+      "source": "docs/products/postgresql/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for PostgreSQL®",
+       "bgwriter parameters"
+      ],
+      "text": ".. list-table::\n  :header-rows: 1\n\n  * - Parameter\n    - Value Type\n    - Description\n  * - ``pg.bgwriter_delay``\n    - integer\n    - Specifies the delay between activity rounds for the background writer in milliseconds.\n\n      The default value is: 200\n  * - ``pg.bgwriter_flush_after``\n    - integer\n    - If more than the specified ``bgwriter_flush_after`` bytes have been written by the background writer, it attempts to force the OS to issue the writes to the underlying storage. It is specified in kilobytes. Setting it to 0 disables the forced write-back.\n\n      The default value is: 512 (kilobytes)\n  * - ``pg.bgwriter_lru_maxpages``\n    - integer\n    - The maximum number of buffers to be written by the background writer on each round. Setting this to zero disables background writing.\n\n      The default value is: 100\n  * - ``pg.bgwriter_lru_multiplier``\n    - number\n    - The ``bgwriter_lru_multiplier`` is a number used to multiply the recent average buffer needs in order to arrive at an estimate of the number that will be needed during the next round, (up to ``bgwriter_lru_maxpages``). 1.0 represents a “just in time” policy of writing exactly the number of buffers predicted to be needed. Any bigger values provide a buffer for spikes in demand, while smaller values intentionally leave writes to be done by server processes.\n\n      The default value is: 2.0"
+     },
+     {
+      "source": "docs/products/postgresql/howto/check-avoid-transaction-id-wraparound.rst",
+      "headings": [
+       "Check and avoid transaction ID wraparound",
+       "Automatic or manual vacuuming"
+      ],
+      "text": "You can manually trigger a cleanup by executing ``VACUUM FREEZE``, but the autovacuum also does this automatically once a configured number of transactions have been created since the last freeze."
+     }
+    ],
+    "ms": 3295,
+    "input_tokens": 14857,
+    "output_tokens": 249,
+    "plan_used": 0.07
+   },
+   "verdict": {
+    "facts": [
+     {
+      "fact": "The setting is pg.autovacuum_naptime",
+      "state": "stated",
+      "why": "Answer names pg.autovacuum_naptime as the setting."
+     },
+     {
+      "fact": "The default is 60 seconds",
+      "state": "stated",
+      "why": "Answer gives the default as 60 seconds."
+     }
+    ],
+    "unsupported": [],
+    "declined": false
+   },
+   "score": 1.0,
+   "correct": true,
+   "evidence_seen": true,
+   "failure": null
+  },
+  {
+   "question": {
+    "id": "group-3-02",
+    "question": "My Grafana dashboards run GROUP BY time() queries over long ranges on Aiven for InfluxDB. Is there a setting that caps how many time buckets one query can process, and what is it set to by default?",
+    "kind": "limit",
+    "product": "influxdb",
+    "answerable": true,
+    "evidence": [
+     {
+      "uri": "docs/products/influxdb/reference/advanced-params.rst",
+      "quote": "The maximum number of `GROUP BY time()` buckets that can be processed in a query. Setting this to 0 (the default) allows an unlimited number to be processed."
+     }
+    ],
+    "key_facts": [
+     "max_select_buckets limits the number of GROUP BY time() buckets processed in a query",
+     "The default is 0, which means unlimited"
+    ],
+    "author": "fresh agent",
+    "reviewed_by": null
+   },
+   "answer": {
+    "text": "Yes. The setting is `max_select_buckets`. It's an integer under the `influxdb` advanced parameters. It sets the maximum number of `GROUP BY time()` buckets that a single query can process.\n\nThe default is `0`, which means there's no limit. Your long-range Grafana queries aren't capped unless someone has set a value.\n\nSource: `docs/products/influxdb/reference/advanced-params.rst` (https://github.com/aiven/devportal/blob/9848c927b389232adede0edcf0a4b6d8acab0a63/docs/products/influxdb/reference/advanced-params.rst)\n\nSome related limits on the same page also default to `0`, meaning unlimited:\n- `max_select_point` caps the points processed in a SELECT statement.\n- `max_row_limit` caps the rows returned by a non-chunked query.\n- `query_timeout` kills a query after the given number of seconds.",
+    "searches": [
+     "InfluxDB max_select_buckets maximum number of GROUP BY time() buckets per query"
+    ],
+    "seen": [
+     {
+      "source": "docs/products/influxdb/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for InfluxDB®",
+       "influxdb",
+       "max_select_buckets"
+      ],
+      "text": "*integer*\n\n**The maximum number of `GROUP BY time()` buckets that can be processed in a query. Setting this to 0 (the default) allows an unlimited number to be processed.**"
+     },
+     {
+      "source": "docs/products/influxdb/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for InfluxDB®",
+       "influxdb",
+       "max_row_limit"
+      ],
+      "text": "*integer*\n\n**The maximum number of rows returned in a non-chunked query. Setting this to 0 (the default) allows an unlimited number to be returned.**"
+     },
+     {
+      "source": "docs/products/influxdb/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for InfluxDB®",
+       "influxdb",
+       "max_select_point"
+      ],
+      "text": "*integer*\n\n**The maximum number of points that can be processed in a SELECT statement. Setting this to 0 (the default) allows an unlimited number to be processed.**"
+     },
+     {
+      "source": "docs/products/influxdb/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for InfluxDB®",
+       "influxdb",
+       "max_connection_limit"
+      ],
+      "text": "*integer*\n\n**Maximum number of connections to InfluxDB. Setting this to 0 (default) means no limit. If using max_connection_limit, it is recommended to set the value to be large enough in order to not block clients unnecessarily.**"
+     },
+     {
+      "source": "docs/products/influxdb/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for InfluxDB®",
+       "influxdb",
+       "query_timeout"
+      ],
+      "text": "*integer*\n\n**The maximum duration in seconds before a query is killed. Setting this to 0 (the default) will never kill slow queries.**"
+     },
+     {
+      "source": "docs/products/influxdb/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for InfluxDB®",
+       "influxdb",
+       "log_queries_after"
+      ],
+      "text": "*integer*\n\n**The maximum duration in seconds before a query is logged as a slow query. Setting this to 0 (the default) will never log slow queries.**"
+     },
+     {
+      "source": "docs/products/postgresql/howto/identify-pg-slow-queries.rst",
+      "headings": [
+       "Identify PostgreSQL® slow queries",
+       "See top time-consuming queries"
+      ],
+      "text": "Aside from the relevant information to the database, the following SQL retrieves the number of calls, consumption time in milliseconds as ``total_time_seconds``, and the minimum, maximum, and mean times such query has ever been executed in milliseconds. The result set is ordered in descending order by ``mean_time`` showing the queries with most consumption time first.\n\n.. code-block:: postgresql\n\n    SELECT userid::regrole, \n        dbid, \n        query,\n        calls, \n        total_time/1000 as total_time_seconds,\n        min_time/1000 as min_time_seconds,\n        max_time/1000 as max_time_seconds,\n        mean_time/1000 as mean_time_seconds\n    FROM pg_stat_statements\n    ORDER by mean_time desc\n    LIMIT 10;"
+     },
+     {
+      "source": "docs/products/opensearch/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for OpenSearch®",
+       "opensearch",
+       "search_max_buckets"
+      ],
+      "text": "*['integer', 'null']*\n\n**search.max_buckets** Maximum number of aggregation buckets allowed in a single response. OpenSearch default value is used when this is not defined."
+     }
+    ],
+    "ms": 4130,
+    "input_tokens": 12716,
+    "output_tokens": 386,
+    "plan_used": 0.07
+   },
+   "verdict": {
+    "facts": [
+     {
+      "fact": "max_select_buckets limits the number of GROUP BY time() buckets processed in a query",
+      "state": "stated",
+      "why": "Answer names max_select_buckets as capping GROUP BY time() buckets per query."
+     },
+     {
+      "fact": "The default is 0, which means unlimited",
+      "state": "stated",
+      "why": "Answer says default is 0, meaning no limit."
+     }
+    ],
+    "unsupported": [],
+    "declined": false
+   },
+   "score": 1.0,
+   "correct": true,
+   "evidence_seen": true,
+   "failure": null
+  },
+  {
+   "question": {
+    "id": "group-3-03",
+    "question": "I got an alert that a shard in my Aiven for OpenSearch index is too large. Losing old logs is fine for us, so how can I get rid of documents older than five days to shrink it?",
+    "kind": "how_to",
+    "product": "opensearch",
+    "answerable": true,
+    "evidence": [
+     {
+      "uri": "docs/products/opensearch/howto/resolve-shards-too-large.rst",
+      "quote": "If your application permits, permanently delete records, such as old logs or unnecessary records, from your index. For example, to delete records older than five days, use the following query:"
+     },
+     {
+      "uri": "docs/products/opensearch/howto/resolve-shards-too-large.rst",
+      "quote": "POST /my-index/_delete_by_query"
+     }
+    ],
+    "key_facts": [
+     "Run a _delete_by_query request on the index",
+     "Use a range query on @timestamp lte now-5d",
+     "The records are deleted permanently"
+    ],
+    "author": "fresh agent",
+    "reviewed_by": null
+   },
+   "answer": {
+    "text": "Use a delete-by-query on the oversized index. The Aiven docs give this example for removing records older than five days:\n\n```\nPOST /my-index/_delete_by_query\n{\n  \"query\": {\n    \"range\": {\n      \"@timestamp\": {\n        \"lte\": \"now-5d\"\n      }\n    }\n  }\n}\n```\n\nReplace `my-index` with your index name. Replace `@timestamp` with your timestamp field if it has a different name. (Source: `docs/products/opensearch/howto/resolve-shards-too-large.rst`, https://github.com/aiven/devportal/blob/9848c927b389232adede0edcf0a4b6d8acab0a63/docs/products/opensearch/howto/resolve-shards-too-large.rst)\n\nThe docs say the shard size recommendation is to stay under 50GB. The alert is `user_alert_resource_usage_es_shard_too_large`.\n\n**Prevent it from recurring.** The docs describe two other approaches:\n- **Date-specific indices.** Write logs to indices like `logs_2018-07-20` and clean up the old ones. (`docs/products/opensearch/concepts/indices.rst`)\n- **Index retention patterns.** Aiven for OpenSearch lets you set glob-style patterns, such as `logs*`, with a maximum number of indices to keep per pattern. The oldest indices are deleted when the count is exceeded. Be careful with a catch-all `*` pattern. The docs warn it can delete indices you meant to keep.\n\n**Other fixes from the same page.** If you need to keep the data, you can re-index into several smaller indices, or into a new index with more shards. (`docs/products/opensearch/howto/resolve-shards-too-large.rst`)\n\nNot from the documents: `_delete_by_query` marks documents as deleted. Disk space is normally only freed after segments merge, so the shard may not shrink right away. I'd run the query with a narrow range first, or count the matches with a `_count` request, to confirm it targets what you expect.",
+    "searches": [
+     "OpenSearch delete documents older than days shard too large",
+     "OpenSearch index state management policy delete old indices"
+    ],
+    "seen": [
+     {
+      "source": "docs/products/opensearch/howto/resolve-shards-too-large.rst",
+      "headings": [
+       "Manage large shards in OpenSearch®",
+       "Solutions to address large shards",
+       "1. Delete records from the index"
+      ],
+      "text": "If your application permits, permanently delete records, such as old logs or unnecessary records, from your index. For example, to delete records older than five days, use the following query:\n\n.. code::\n\n   POST /my-index/_delete_by_query\n   {\n     \"query\": {\n        \"range\" : {\n            \"@timestamp\" : {\n          \n                 \"lte\" : now-5d\n\n               }\n           }\n       }\n   }"
+     },
+     {
+      "source": "docs/products/opensearch/howto/resolve-shards-too-large.rst",
+      "headings": [
+       "Manage large shards in OpenSearch®"
+      ],
+      "text": "Ensuring an optimal shard size is a critical consideration when operating within OpenSearch. It is recommended that the size of individual shards in OpenSearch® should not exceed 50GB as a best practice.\n\nWhile OpenSearch does not explicitly enforce this shard size limit. However, exceeding this limit may result in OpenSearch being unable to relocate or recover index shards, potentially leading to data loss.\n\nAiven proactively monitors shard sizes for all OpenSearch services. If a service's shard exceeds the recommended size, prompt notifications are sent using the user alert ``user_alert_resource_usage_es_shard_too_large``. Below, you'll find recommended solutions on how to address this alert."
+     },
+     {
+      "source": "docs/products/opensearch/concepts/shards-number.rst",
+      "headings": [
+       "Optimal number of shards",
+       "Adjusting shard count"
+      ],
+      "text": "You can change the number of shards without losing your data, but this process requires a brief downtime while the index is rewritten. Additionally, if you are using OpenSearch® for daily logs or similar use cases, you could consider adding more shards per index to new indexes. Doing so will increase the number of shards per index for subsequent days, providing an alternative option for managing your data. \n\nOpenSearch® streamlines the distribution and organization of shards across nodes by automating the allocation and rebalancing processes, simplifying scaling up or down. If you need to change the number of shards, you can re-index your data. However, modifying existing indexes can be challenging, and therefore it is best to aim for an optimal shard count from the beginning. If a shard grows significantly larger than the others, OpenSearch® will attempt to redistribute them to balance the node load."
+     },
+     {
+      "source": "docs/products/opensearch/howto/resolve-shards-too-large.rst",
+      "headings": [
+       "Manage large shards in OpenSearch®",
+       "Solutions to address large shards",
+       "3. Re-index into a new index with increased shard count"
+      ],
+      "text": "Another strategy involves re-indexing data into a fresh index while increasing the number of shards. To create a new index with 2 shards, use the following commands:\n\n.. code-block:: python\n\n   PUT /my_new_index/_settings\n   {\n       \"index\" : {\n           \"number_of_shards\" : 2\n       }\n   }\n\n\nOnce the new index is set up, proceed to re-index your data using the following commands:\n\n.. code-block:: python\n\n   POST _reindex\n   {\n     \"source\": {\n       \"index\": \"my_old_index\"\n     },\n     \"dest\": {\n       \"index\": \"my_new_index\"\n     }\n   }"
+     },
+     {
+      "source": "docs/products/opensearch/howto/resolve-shards-too-large.rst",
+      "headings": [
+       "Manage large shards in OpenSearch®",
+       "Solutions to address large shards"
+      ],
+      "text": "When dealing with excessively large shards, you can consider the one of the following solutions:"
+     },
+     {
+      "source": "docs/products/opensearch/concepts/indices.rst",
+      "headings": [
+       "Indices",
+       "Performance impact"
+      ],
+      "text": "Having a large number of indices or shards affects the performance of your OpenSearch service.\nFor OpenSearch clusters, Aiven allocates 50% of the available memory to the JVM heap; the remaining 50% is reserved for the underlying OS and caching in-memory data structures.\n20 shards, or fewer, per GB of heap memory, should be set as per `shard count recommendation <https://www.elastic.co/guide/en/elasticsearch/reference/current/size-your-shards.html#shard-count-recommendation>`_.\n\nAs an example, an OpenSearch business-8 cluster comes with 8GB RAM.\n20 x (8 x .5) = 80, or less, would be the recommended configuration for the number of shards.\n\nThe size of the shard impacts the recovery time after a failure. Shard sizes between 10GB to 50GB should be set as per `shard size recommendation <https://www.elastic.co/guide/en/elasticsearch/reference/current/size-your-shards.html#shard-size-recommendation>`_.\n\nAiven for OpenSearch takes a snapshot once every hour. With shards exceeding recommended configuration, the cluster continuously takes new backups and deletes old backups from storage. This naturally affects the service performance, as part of the capacity is constantly allocated to managing backups."
+     },
+     {
+      "source": "docs/products/opensearch/howto/resolve-shards-too-large.rst",
+      "headings": [
+       "Manage large shards in OpenSearch®",
+       "Solutions to address large shards",
+       "2. Re-index into several small indices"
+      ],
+      "text": "You can split your index into several smaller indices based on certain criteria. For example, to create an index for each ``event_type``, you can use following script:\n\n.. code::\n  \n   POST _reindex\n   {\n\n     \"source\": {\n\t   \"index\": \"logs-all-events\"\n     },\n     \"dest\": {\n   \t   \"index\": \"logs-2-\"\n     },\n     \"script\": {\n \t   \"lang\": \"painless\",\n\t   \"source\": \"ctx._index = 'logs-2-' + (ctx._source.event_type)\"\n     }\n   }"
+     },
+     {
+      "source": "docs/products/opensearch/concepts/shards-number.rst",
+      "headings": [
+       "Optimal number of shards",
+       "Considerations for optimal shard count"
+      ],
+      "text": "OpenSearch® has a default shard count limit of 1024 per index, and Aiven imposes no additional restrictions on the number of shards for your OpenSearch® service. \n\nThe ideal number of shards largely depends on your data volume, usage patterns, and expected data growth in OpenSearch®. As a general rule of thumb, aim for a shard size between a few gigabytes and tens of gigabytes. It's better to have a slightly higher number of shards, but avoid overdoing it, as OpenSearch® will issue warnings for excessively large or numerous shards.\n\nFor a multi-node OpenSearch® service, Aiven enforces a minimum of one replica per shard to ensure high availability and data redundancy. While there is no limit on the number of replicas per shard, adding too many can impact performance and increase disk usage."
+     },
+     {
+      "source": "docs/tools/cli/service/service.rst",
+      "headings": [
+       "avn service index",
+       "Manage OpenSearch® indexes",
+       "avn service index-delete"
+      ],
+      "text": "Deletes OpenSearch service indexes."
+     },
+     {
+      "source": "docs/products/opensearch/howto/resolve-shards-too-large.rst",
+      "headings": [
+       "Manage large shards in OpenSearch®",
+       "Solutions to address large shards",
+       "1. Delete records from the index"
+      ],
+      "text": "If your application permits, permanently delete records, such as old logs or unnecessary records, from your index. For example, to delete records older than five days, use the following query:\n\n.. code::\n\n   POST /my-index/_delete_by_query\n   {\n     \"query\": {\n        \"range\" : {\n            \"@timestamp\" : {\n          \n                 \"lte\" : now-5d\n\n               }\n           }\n       }\n   }"
+     },
+     {
+      "source": "docs/products/opensearch/concepts/indices.rst",
+      "headings": [
+       "Indices",
+       "Choosing when to create new indices"
+      ],
+      "text": "As the number of indices affects the performance of your service, it's good to consider your strategy for creating new indices.\n\nConsider creating a new index for each customer, project, or entity if you have a limited number of entities (tens, not hundreds or thousands). It is also important that you can easily and efficiently delete all the data related to a single entity.\n\nFor example, storing logs or other events to date-specific indices (``logs_2018-07-20``, ``logs_2018-07-21``, etc.) adds value as long as old indices are cleaned up. If you have low-volume logging and you want to keep indices for longer times (years rather than weeks), consider using weekly or monthly indices instead.\n\nAvoid creating a new index for each customer, project, or entity if:\n\n* you have a very large number (thousands) of entities, or\n* you have hundreds of entities and need multiple different indices for each one, or\n* you expect a significant increase in the number of entities, or\n* you have no other reason than to separate different entities from each other.\n\nInstead of creating something like ``items_project_a``, consider using a single ``items`` index with a field for your project identifier and query the data with OpenSearch filtering. This is a far more efficient way to use your OpenSearch service."
+     },
+     {
+      "source": "docs/products/opensearch/concepts/indices.rst",
+      "headings": [
+       "Indices",
+       "Using patterns to set index retention"
+      ],
+      "text": "Additionally, setting the maximum to 0 means that your pattern has no effect. The system ignores the maximum setting and does not delete anything. You can use this if you want to disable the pattern temporarily.\n\nIf you use log integration with integration-specific retention times, note that Aiven for OpenSearch applies both index patterns and integration retention times. If you use both log integrations and custom index patterns in your OpenSearch service, we recommend that you use only one of them to clean up indices:\n\n* Set the retention time for log integrations to the maximum value (10000)\n* Do not add index patterns for index prefixes managed by log integrations\n\nYou can set both, in which case the smaller setting takes effect."
+     },
+     {
+      "source": "docs/products/opensearch/howto/opensearch-with-curl.rst",
+      "headings": [
+       "Use Aiven for OpenSearch® with cURL",
+       "Manage indices"
+      ],
+      "text": "OpenSearch groups data into an index rather than a table."
+     },
+     {
+      "source": "docs/products/opensearch/howto/opensearch-with-curl.rst",
+      "headings": [
+       "Use Aiven for OpenSearch® with cURL",
+       "Manage indices",
+       "List of indices"
+      ],
+      "text": "To list the indices do:\n\n.. code::\n\n   curl OPENSEARCH_URI/_cat/indices"
+     },
+     {
+      "source": "docs/products/opensearch/concepts/indices.rst",
+      "headings": [
+       "Indices",
+       "Using patterns to set index retention"
+      ],
+      "text": "The standard index retention approach is setting the maximum number of indices to store. On exceeding that number, the oldest index is deleted. However, this has some limitations. For example, you might want to set the maximum to 5 for one type of index and 8 for another type.\n\nAiven for OpenSearch services gives you the option to create `glob-style <https://en.wikipedia.org/wiki/Glob_(programming)>`_ patterns and set a unique maximum for each pattern.\n\nHere are some examples of the patterns that you can use:\n\n* ``logs``: matches ``logs`` but not ``logsfoo`` or ``foologs``\n* ``logs*``: matches ``logsfoo`` and ``logs_foo_bar`` but not ``foologs``\n* ``*_logs_*``: matches ``foo_logs_bar`` but not ``foologsbar``\n* ``logs.?``: matches ``logs.1`` but not ``logs.11``\n\nYou can also use ``*`` as a catch-all pattern that matches all indices. However, this iterates through all your patterns, so you should consider the impact carefully before using it.\n\nFor example, if you have log indices ``logs.1``, ``logs.2``, and so on, up to ``logs.34``, along with new ``test.1``, ``test.2``, and ``test.3`` indices that are intended for testing purposes but are not in use yet.\n\nIf you create a ``logs.*`` pattern with the maximum set to 8 and a ``*`` pattern with the maximum set to 3, the system iterates through your patterns one by one. First, it makes sure that it only keeps the 8 newest log indices based on your ``logs.*`` pattern. Then, it runs the ``*`` pattern, which affects all your indices, and since the test indices are the newest ones, it keeps those and deletes all your log indices. Keep this in mind, and be careful when setting a catch-all pattern.\n\nAdditionally, setting the maximum to 0 means that your pattern has no effect. The system ignores the maximum setting and does not delete anything. You can use this if you want to disable the pattern temporarily."
+     },
+     {
+      "source": "docs/products/opensearch/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for OpenSearch®",
+       "max_index_count"
+      ],
+      "text": "*integer*\n\n**Maximum index count** DEPRECATED: use index_patterns instead"
+     }
+    ],
+    "ms": 6708,
+    "input_tokens": 17071,
+    "output_tokens": 802,
+    "plan_used": 0.07
+   },
+   "verdict": {
+    "facts": [
+     {
+      "fact": "Run a _delete_by_query request on the index",
+      "state": "stated",
+      "why": "Answer gives POST /my-index/_delete_by_query on the index."
+     },
+     {
+      "fact": "Use a range query on @timestamp lte now-5d",
+      "state": "stated",
+      "why": "Query uses range on @timestamp with lte now-5d."
+     },
+     {
+      "fact": "The records are deleted permanently",
+      "state": "missing",
+      "why": "Answer never says the deletion is permanent."
+     }
+    ],
+    "unsupported": [],
+    "declined": false
+   },
+   "score": 0.8,
+   "correct": false,
+   "evidence_seen": true,
+   "failure": null
+  },
+  {
+   "question": {
+    "id": "group-3-04",
+    "question": "How do I point Aiven for Grafana at our company SMTP server from the command line so it can send invites and alert emails?",
+    "kind": "cli",
+    "product": "grafana",
+    "answerable": true,
+    "evidence": [
+     {
+      "uri": "docs/products/grafana/howto/send-emails.rst",
+      "quote": "avn service update --project yourprojectname yourservicename \\ -c smtp_server.host=smtp.example.com"
+     }
+    ],
+    "key_facts": [
+     "Use avn service update on the Grafana service",
+     "Pass the smtp_server.* options with -c (host, port, username, password, from_address)"
+    ],
+    "author": "fresh agent",
+    "reviewed_by": null
+   },
+   "answer": {
+    "text": "Use the Aiven CLI (`avn`) to set the `smtp_server` options on your Grafana service.\n\n1. Log in:\n\n   ```bash\n   avn user login <you@example.com> --token\n   ```\n\n2. Set your SMTP values on the service:\n\n   ```bash\n   avn service update --project yourprojectname yourservicename \\\n     -c smtp_server.host=smtp.example.com \\\n     -c smtp_server.port=465 \\\n     -c smtp_server.username=emailsenderuser \\\n     -c smtp_server.password=emailsenderpass \\\n     -c smtp_server.from_address=\"grafana@yourcompany.com\"\n   ```\n\n3. To see all the available options, run `avn service types -v`.\n\nOnce this is set, Aiven for Grafana can send invite emails, password reset emails and alert messages.\n\n**Other `smtp_server` options**\n- `from_name`: the name shown on outgoing emails. It defaults to \"Grafana\".\n- `skip_verify`: set to true to skip verifying the server certificate. It defaults to false. You may need this if your company SMTP server uses an internal CA.\n- `username` and `password` are optional (they accept null), so you can leave them out if your server doesn't need authentication.\n\n**Sources**\n- docs/products/grafana/howto/send-emails.rst (https://github.com/aiven/devportal/blob/9848c927b389232adede0edcf0a4b6d8acab0a63/docs/products/grafana/howto/send-emails.rst)\n- docs/products/grafana/reference/advanced-params.rst (https://github.com/aiven/devportal/blob/9848c927b389232adede0edcf0a4b6d8acab0a63/docs/products/grafana/reference/advanced-params.rst)\n\nNot from the documents: the docs don't say which encryption mode (TLS or STARTTLS) each port uses. Check that against your SMTP server's requirements.",
+    "searches": [
+     "Grafana SMTP server configuration avn service update user_config smtp_server",
+     "Aiven for Grafana email notifications SMTP settings CLI"
+    ],
+    "seen": [
+     {
+      "source": "docs/products/grafana/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Grafana®",
+       "smtp_server"
+      ],
+      "text": "*object*\n\n**SMTP server settings**"
+     },
+     {
+      "source": "docs/products/grafana/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Grafana®",
+       "smtp_server",
+       "host"
+      ],
+      "text": "*string*\n\n**Server hostname or IP**"
+     },
+     {
+      "source": "docs/products/grafana/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Grafana®",
+       "smtp_server",
+       "username"
+      ],
+      "text": "*['string', 'null']*\n\n**Username for SMTP authentication**"
+     },
+     {
+      "source": "docs/products/grafana/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Grafana®",
+       "smtp_server",
+       "port"
+      ],
+      "text": "*integer*\n\n**SMTP server port**"
+     },
+     {
+      "source": "docs/products/grafana/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Grafana®",
+       "smtp_server",
+       "password"
+      ],
+      "text": "*['string', 'null']*\n\n**Password for SMTP authentication**"
+     },
+     {
+      "source": "docs/products/grafana/howto/send-emails.rst",
+      "headings": [
+       "Send emails from Aiven for Grafana®",
+       "Configure the SMTP server for Grafana"
+      ],
+      "text": "To configure the Aiven for Grafana service:\n\n1. Open the Aiven client, and log in:\n\n   .. code::\n    \n      avn user login <you@example.com> --token\n\n2. configure the service using your own SMTP values:\n\n   .. code::\n    \n      avn service update --project yourprojectname yourservicename \\\n      -c smtp_server.host=smtp.example.com \\\n      -c smtp_server.port=465 \\\n      -c smtp_server.username=emailsenderuser \\\n      -c smtp_server.password=emailsenderpass \\\n      -c smtp_server.from_address=\"grafana@yourcompany.com\" \n\n3. (optionally) Review all available custom options, and configure as needed:\n   \n   .. code::\n   \n      avn service types -v\n\n\nYou have now set up your Aiven for Grafana to send emails."
+     },
+     {
+      "source": "docs/products/grafana/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Grafana®",
+       "smtp_server",
+       "from_address"
+      ],
+      "text": "*string*\n\n**Address used for sending emails**"
+     },
+     {
+      "source": "docs/products/grafana/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Grafana®",
+       "smtp_server",
+       "skip_verify"
+      ],
+      "text": "*boolean*\n\n**Skip verifying server certificate. Defaults to false**"
+     },
+     {
+      "source": "docs/products/grafana/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Grafana®",
+       "smtp_server"
+      ],
+      "text": "*object*\n\n**SMTP server settings**"
+     },
+     {
+      "source": "docs/products/grafana/howto/send-emails.rst",
+      "headings": [
+       "Send emails from Aiven for Grafana®"
+      ],
+      "text": "Use the Aiven API or the Aiven client to configure the Simple Mail Transfer Protocol (SMTP) server settings and send the following emails from Aiven for Grafana®: invite emails, reset password emails, and alert messages."
+     },
+     {
+      "source": "docs/products/grafana/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Grafana®",
+       "smtp_server",
+       "port"
+      ],
+      "text": "*integer*\n\n**SMTP server port**"
+     },
+     {
+      "source": "docs/products/grafana/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Grafana®",
+       "smtp_server",
+       "from_address"
+      ],
+      "text": "*string*\n\n**Address used for sending emails**"
+     },
+     {
+      "source": "docs/products/grafana/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Grafana®",
+       "smtp_server",
+       "from_name"
+      ],
+      "text": "*['string', 'null']*\n\n**Name used in outgoing emails, defaults to Grafana**"
+     },
+     {
+      "source": "docs/products/grafana/howto/send-emails.rst",
+      "headings": [
+       "Send emails from Aiven for Grafana®",
+       "Configure the SMTP server for Grafana"
+      ],
+      "text": "To configure the Aiven for Grafana service:\n\n1. Open the Aiven client, and log in:\n\n   .. code::\n    \n      avn user login <you@example.com> --token\n\n2. configure the service using your own SMTP values:\n\n   .. code::\n    \n      avn service update --project yourprojectname yourservicename \\\n      -c smtp_server.host=smtp.example.com \\\n      -c smtp_server.port=465 \\\n      -c smtp_server.username=emailsenderuser \\\n      -c smtp_server.password=emailsenderpass \\\n      -c smtp_server.from_address=\"grafana@yourcompany.com\" \n\n3. (optionally) Review all available custom options, and configure as needed:\n   \n   .. code::\n   \n      avn service types -v\n\n\nYou have now set up your Aiven for Grafana to send emails."
+     },
+     {
+      "source": "docs/products/grafana/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Grafana®",
+       "smtp_server",
+       "password"
+      ],
+      "text": "*['string', 'null']*\n\n**Password for SMTP authentication**"
+     },
+     {
+      "source": "docs/products/grafana/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Grafana®",
+       "smtp_server",
+       "host"
+      ],
+      "text": "*string*\n\n**Server hostname or IP**"
+     }
+    ],
+    "ms": 6685,
+    "input_tokens": 14502,
+    "output_tokens": 785,
+    "plan_used": 0.08
+   },
+   "verdict": {
+    "facts": [
+     {
+      "fact": "Use avn service update on the Grafana service",
+      "state": "stated",
+      "why": "Answer uses avn service update --project ... yourservicename."
+     },
+     {
+      "fact": "Pass the smtp_server.* options with -c (host, port, username, password, from_address)",
+      "state": "stated",
+      "why": "Lists -c smtp_server.host, port, username, password, from_address."
+     }
+    ],
+    "unsupported": [
+     "skip_verify may be needed if the company SMTP server uses an internal CA"
+    ],
+    "declined": false
+   },
+   "score": 0.8,
+   "correct": false,
+   "evidence_seen": true,
+   "failure": null
+  },
+  {
+   "question": {
+    "id": "group-3-05",
+    "question": "Tiered storage has been switched on for our project. How do I turn it on for one existing table in Aiven for ClickHouse?",
+    "kind": "how_to",
+    "product": "clickhouse",
+    "answerable": true,
+    "evidence": [
+     {
+      "uri": "docs/products/clickhouse/howto/enable-tiered-storage.rst",
+      "quote": "ALTER TABLE database-name.table-name MODIFY SETTING storage_policy = 'tiered'"
+     },
+     {
+      "uri": "docs/products/clickhouse/howto/transfer-data-tiered-storage.rst",
+      "quote": "ALTER TABLE database-name.tablename MODIFY SETTING storage_policy = 'tiered'"
+     }
+    ],
+    "key_facts": [
+     "Run ALTER TABLE ... MODIFY SETTING storage_policy = 'tiered' on the table"
+    ],
+    "author": "fresh agent",
+    "reviewed_by": null
+   },
+   "answer": {
+    "text": "Since your project already has tiered storage, you only need to set the table's `storage_policy` to `tiered`.\n\n1. Connect to your Aiven for ClickHouse service with an SQL client, such as the ClickHouse CLI client.\n2. Run this statement:\n\n   ```sql\n   ALTER TABLE database-name.table-name MODIFY SETTING storage_policy = 'tiered'\n   ```\n\nAfter that, the table's data is spread across two tiers, SSD and object storage. To check, open the Aiven Console and go to **Databases & Tables** > **Databases lists** > your database > your table. The **Tiered storage** column shows **Active** or **Inactive**.\n\n**Things to know**\n- **Default behavior:** Data moves from SSD to object storage once the SSD reaches 80% of its capacity.\n- **Time-based moves:** To move data after a set time instead, add a TTL to the table, for example `ALTER TABLE database_name.table_name MODIFY TTL ttl_expression;`. When you create a table, you can write `TTL SearchDate + INTERVAL 1 WEEK TO VOLUME 'remote'`.\n- **No turning it off:** You can't deactivate tiered storage on a table once it's on. The documented workaround is to create a new table without it, copy the data over, and drop the original.\n- **External buckets:** With tiered storage enabled, you can't connect to an existing external object storage or cloud storage bucket.\n- **Availability:** The docs describe tiered storage as a limited availability feature.\n\nSources:\n- docs/products/clickhouse/howto/enable-tiered-storage.rst (https://github.com/aiven/devportal/blob/9848c927b389232adede0edcf0a4b6d8acab0a63/docs/products/clickhouse/howto/enable-tiered-storage.rst)\n- docs/products/clickhouse/howto/configure-tiered-storage.rst (https://github.com/aiven/devportal/blob/9848c927b389232adede0edcf0a4b6d8acab0a63/docs/products/clickhouse/howto/configure-tiered-storage.rst)\n- docs/products/clickhouse/howto/transfer-data-tiered-storage.rst (https://github.com/aiven/devportal/blob/9848c927b389232adede0edcf0a4b6d8acab0a63/docs/products/clickhouse/howto/transfer-data-tiered-storage.rst)",
+    "searches": [
+     "enable tiered storage for an existing table in Aiven for ClickHouse",
+     "ClickHouse ALTER TABLE MODIFY SETTING storage_policy tiered"
+    ],
+    "seen": [
+     {
+      "source": "docs/products/clickhouse/howto/enable-tiered-storage.rst",
+      "headings": [
+       "Enable tiered storage in Aiven for ClickHouse®",
+       "Enable tiered storage on a table"
+      ],
+      "text": "When you have tiered storage enabled on your project, you can move on to enabling it on your tables, both new and existing ones.\n\n1. :doc:`Connect to your Aiven for ClickHouse service </docs/products/clickhouse/howto/list-connect-to-service>` using, for example, the ClickHouse client (CLI).\n\n2. To activate the tiered storage feature on a specific table, set ``storage_policy`` to ``tiered`` on this table by executing the following SQL statement:\n\n   .. code-block:: bash\n\n      ALTER TABLE database-name.table-name MODIFY SETTING storage_policy = 'tiered'\n\n.. topic:: Result\n   \n   Tiered storage is enabled on your table and data in this table is now distributed between two tiers: SSD and object storage.\n\n   You can check if tiered storage is now supported (**Active** / **Inactive**) on your table in `Aiven Console <https://console.aiven.io/>`_ > **Databases & Tables** > **Databases lists** > Your database > Your table > the **Tiered storage** column."
+     },
+     {
+      "source": "docs/products/clickhouse/howto/enable-tiered-storage.rst",
+      "headings": [
+       "Enable tiered storage in Aiven for ClickHouse®",
+       "Enable tiered storage on a project"
+      ],
+      "text": "To enable tiered storage on your project, request it from the sales team at `sales@Aiven.io <mailto:sales@Aiven.io>`_.\n\n.. topic:: Result\n   \n   Your project now supports tiered storage, and you can enable it for each table of your Aiven for ClickHouse services."
+     },
+     {
+      "source": "docs/products/clickhouse/howto/enable-tiered-storage.rst",
+      "headings": [
+       "Enable tiered storage in Aiven for ClickHouse®"
+      ],
+      "text": ".. important::\n\n   Aiven for ClickHouse® tiered storage is a :doc:`limited availability feature </docs/platform/concepts/beta_services>`. If you're interested in trying out this feature, contact the sales team at `sales@Aiven.io <mailto:sales@Aiven.io>`_.\n\nFind out how to enable the tiered storage feature on your project and activate it for specific tables.\nTo learn what tiered storage is, how it works, and why use it, see :doc:`Tiered storage in Aiven for ClickHouse® </docs/products/clickhouse/concepts/clickhouse-tiered-storage>`."
+     },
+     {
+      "source": "docs/products/clickhouse/howto/enable-tiered-storage.rst",
+      "headings": [
+       "Enable tiered storage in Aiven for ClickHouse®",
+       "About enabling tiered storage"
+      ],
+      "text": "To use the tiered storage feature, you need to enable it at project level by contacting the sales team at `sales@Aiven.io <mailto:sales@Aiven.io>`_ and set it up at table level using SQL (via CLI, for example)."
+     },
+     {
+      "source": "docs/products/clickhouse/howto/enable-tiered-storage.rst",
+      "headings": [
+       "Enable tiered storage in Aiven for ClickHouse®",
+       "Related pages"
+      ],
+      "text": "* :doc:`About tiered storage in Aiven for ClickHouse </docs/products/clickhouse/concepts/clickhouse-tiered-storage>`\n* :doc:`Transfer data between SSD and object storage </docs/products/clickhouse/howto/transfer-data-tiered-storage>`"
+     },
+     {
+      "source": "docs/products/clickhouse/concepts/clickhouse-tiered-storage.rst",
+      "headings": [
+       "Tiered storage in Aiven for ClickHouse®",
+       "Why use it"
+      ],
+      "text": "By :doc:`enabling </docs/products/clickhouse/howto/enable-tiered-storage>` and properly :doc:`configuring </docs/products/clickhouse/howto/configure-tiered-storage>` the tiered storage feature in Aiven for ClickHouse, you can use storage resources efficiently and, therefore, significantly reduce storage costs of your Aiven for ClickHouse instance."
+     },
+     {
+      "source": "docs/products/clickhouse/howto/enable-tiered-storage.rst",
+      "headings": [
+       "Enable tiered storage in Aiven for ClickHouse®",
+       "About enabling tiered storage",
+       "Tools"
+      ],
+      "text": "To enable tiered storage, use SQL and an SQL client (for example, the ClickHouse CLI client)."
+     },
+     {
+      "source": "docs/products/clickhouse/concepts/clickhouse-tiered-storage.rst",
+      "headings": [
+       "Tiered storage in Aiven for ClickHouse®",
+       "Typical use case"
+      ],
+      "text": "In your Aiven for ClickHouse service, there is a significant amount of data that is there for a while and is hardly ever accessed. It's stored on SSD and, thus, high-priced. You decide to :doc:`enable </docs/products/clickhouse/howto/enable-tiered-storage>` tiered storage for your service to make your data storage more efficient and reduce the costs. For that purpose, you contact the sales team at `sales@Aiven.io <mailto:sales@Aiven.io>`_ to have it enabled on your project, and you :doc:`enable </docs/products/clickhouse/howto/enable-tiered-storage>` the feature on tables you want to optimize. You :doc:`configure </docs/products/clickhouse/howto/configure-tiered-storage>` the time-based threshold to control how your data is stored between the two layers."
+     },
+     {
+      "source": "docs/products/clickhouse/howto/enable-tiered-storage.rst",
+      "headings": [
+       "Enable tiered storage in Aiven for ClickHouse®",
+       "Enable tiered storage on a table"
+      ],
+      "text": "When you have tiered storage enabled on your project, you can move on to enabling it on your tables, both new and existing ones.\n\n1. :doc:`Connect to your Aiven for ClickHouse service </docs/products/clickhouse/howto/list-connect-to-service>` using, for example, the ClickHouse client (CLI).\n\n2. To activate the tiered storage feature on a specific table, set ``storage_policy`` to ``tiered`` on this table by executing the following SQL statement:\n\n   .. code-block:: bash\n\n      ALTER TABLE database-name.table-name MODIFY SETTING storage_policy = 'tiered'\n\n.. topic:: Result\n   \n   Tiered storage is enabled on your table and data in this table is now distributed between two tiers: SSD and object storage.\n\n   You can check if tiered storage is now supported (**Active** / **Inactive**) on your table in `Aiven Console <https://console.aiven.io/>`_ > **Databases & Tables** > **Databases lists** > Your database > Your table > the **Tiered storage** column."
+     },
+     {
+      "source": "docs/products/clickhouse/howto/configure-tiered-storage.rst",
+      "headings": [
+       "Configure data retention thresholds in Aiven for ClickHouse®'s tiered storage",
+       "Configure time-based data retention",
+       "Add TTL to a new table"
+      ],
+      "text": "Create a new table with the ``storage_policy`` setting set to ``tiered`` (to :doc:`enable </docs/products/clickhouse/howto/enable-tiered-storage>` the feature) and TTL (time-to-live) configured to add a time-based data retention threshold on the table.\n\n.. code-block:: shell\n\n    CREATE TABLE example_table (\n        SearchDate Date,\n        SearchID UInt64,\n        SearchPhrase String\n    )\n    ENGINE = MergeTree\n    ORDER BY (SearchDate, SearchID)\n    PARTITION BY toYYYYMM(SearchDate)\n    TTL SearchDate + INTERVAL 1 WEEK TO VOLUME 'remote'\n    SETTINGS storage_policy = 'tiered';"
+     },
+     {
+      "source": "docs/products/clickhouse/howto/transfer-data-tiered-storage.rst",
+      "headings": [
+       "Transfer data between storage devices in Aiven for ClickHouse®'s tiered storage",
+       "Transfer data from SSD to object storage"
+      ],
+      "text": "If you :doc:`enable </docs/products/clickhouse/howto/enable-tiered-storage>` the tiered storage feature on your table, by default your data is moved from SSD to object storage as soon as the SSD reaches 80% of its capacity. You can also :doc:`configure your tiered storage </docs/products/clickhouse/howto/configure-tiered-storage>` so that data is moved to object storage at a specific time.\n\n1. :doc:`Connect to your Aiven for ClickHouse service </docs/products/clickhouse/howto/list-connect-to-service>` using, for example, the ClickHouse client (CLI).\n\n2. Run the following query:\n\n   .. code-block:: bash\n\n      ALTER TABLE database-name.tablename MODIFY SETTING storage_policy = 'tiered'\n\n.. topic:: Result\n\n   Now, with the tiered storage feature :doc:`enabled </docs/products/clickhouse/howto/enable-tiered-storage>`, your data is moved from SSD to object storage when the SSD reaches 80% of its capacity."
+     },
+     {
+      "source": "docs/products/clickhouse/howto/enable-tiered-storage.rst",
+      "headings": [
+       "Enable tiered storage in Aiven for ClickHouse®",
+       "About enabling tiered storage",
+       "Tools"
+      ],
+      "text": "To enable tiered storage, use SQL and an SQL client (for example, the ClickHouse CLI client)."
+     },
+     {
+      "source": "docs/products/clickhouse/howto/configure-tiered-storage.rst",
+      "headings": [
+       "Configure data retention thresholds in Aiven for ClickHouse®'s tiered storage",
+       "Configure time-based data retention",
+       "Update TTL to an existing table"
+      ],
+      "text": "Change an already configured TTL in an existing table by using the ALTER TABLE MODIFY TTL clause:\n\n.. code-block:: shell\n\n    ALTER TABLE database_name.table_name MODIFY TTL ttl_expression; \n\n.. topic:: Result\n   \n   You have your time-based data retention policy set up. From now on, when data is on your SSD longer than a specified time period, it's moved to object storage, regardless of how much of SSD capacity is still available."
+     },
+     {
+      "source": "docs/products/clickhouse/howto/configure-tiered-storage.rst",
+      "headings": [
+       "Configure data retention thresholds in Aiven for ClickHouse®'s tiered storage",
+       "Configure time-based data retention",
+       "Add TTL to an existing table"
+      ],
+      "text": "Use the MODIFY TTL clause:\n\n.. code-block:: shell\n\n    ALTER TABLE database_name.table_name MODIFY TTL ttl_expression;"
+     },
+     {
+      "source": "docs/products/clickhouse/howto/enable-tiered-storage.rst",
+      "headings": [
+       "Enable tiered storage in Aiven for ClickHouse®",
+       "About enabling tiered storage",
+       "Limitations"
+      ],
+      "text": "* When :doc:`enabled </docs/products/clickhouse/howto/enable-tiered-storage>`, the tiered storage feature cannot be deactivated.\n\n  .. tip::\n\n    As a workaround, you can create a new table (without enabling tiered storage on it) and copy the data from the original table (with the tiered storage :doc:`enabled </docs/products/clickhouse/howto/enable-tiered-storage>`) to the new table. As soon as the data is copied to the new table, you can remove the original table.\n\n* With the tiered storage feature :doc:`enabled </docs/products/clickhouse/howto/enable-tiered-storage>`, it's not possible to connect to an external existing object storage or cloud storage bucket."
+     },
+     {
+      "source": "docs/products/clickhouse/howto/enable-tiered-storage.rst",
+      "headings": [
+       "Enable tiered storage in Aiven for ClickHouse®",
+       "About enabling tiered storage"
+      ],
+      "text": "To use the tiered storage feature, you need to enable it at project level by contacting the sales team at `sales@Aiven.io <mailto:sales@Aiven.io>`_ and set it up at table level using SQL (via CLI, for example)."
+     }
+    ],
+    "ms": 6938,
+    "input_tokens": 16865,
+    "output_tokens": 974,
+    "plan_used": 0.08
+   },
+   "verdict": {
+    "facts": [
+     {
+      "fact": "Run ALTER TABLE ... MODIFY SETTING storage_policy = 'tiered' on the table",
+      "state": "stated",
+      "why": "Answer gives ALTER TABLE ... MODIFY SETTING storage_policy = 'tiered'."
+     }
+    ],
+    "unsupported": [],
+    "declined": false
+   },
+   "score": 1.0,
+   "correct": true,
+   "evidence_seen": true,
+   "failure": null
+  },
+  {
+   "question": {
+    "id": "group-3-06",
+    "question": "Which SASL mechanisms can my clients use to log in to Aiven for Apache Kafka?",
+    "kind": "concept",
+    "product": "kafka",
+    "answerable": true,
+    "evidence": [
+     {
+      "uri": "docs/products/kafka/concepts/auth-types.rst",
+      "quote": "We support SASL/PLAIN and SASL/SCRAM with"
+     },
+     {
+      "uri": "docs/products/kafka/howto/connect-with-nodejs.rst",
+      "quote": "Supported SASL mechanisms are PLAIN, SCRAM-SHA-256, SCRAM-SHA-512"
+     }
+    ],
+    "key_facts": [
+     "SASL/PLAIN",
+     "SASL/SCRAM"
+    ],
+    "author": "fresh agent",
+    "reviewed_by": null
+   },
+   "answer": {
+    "text": "Your clients can use these SASL mechanisms with Aiven for Apache Kafka:\n\n- `PLAIN`\n- `SCRAM-SHA-256`\n- `SCRAM-SHA-512`\n\nThis comes from the Node.js connection guide, which lists them as the supported SASL mechanisms (`docs/products/kafka/howto/connect-with-nodejs.rst`). The Python guide uses `SCRAM-SHA-256` as its example (`docs/products/kafka/howto/connect-with-python.rst`).\n\n**To turn SASL on:**\n1. In the Aiven Console, open your Kafka service and go to **Service settings**.\n2. Under **Advanced configuration**, click **Configure**.\n3. Enable `kafka_authentication_methods.sasl` and save.\n\nThe **Connection information** on the **Overview** page then offers SASL as well as client certificate connection details. SASL connections use a different port. The host, CA and user credentials stay the same (`docs/products/kafka/howto/kafka-sasl-auth.rst`). Clients connect with the `SASL_SSL` security protocol and the service's CA certificate.\n\nThe Klaw integration page also mentions `SASL_SSL (GSSAPI / Kerberos)`. That is a Klaw configuration option, and the passages I found don't say Aiven for Apache Kafka supports Kerberos. I wouldn't count on it.",
+    "searches": [
+     "Aiven for Apache Kafka SASL mechanisms supported"
+    ],
+    "seen": [
+     {
+      "source": "docs/products/kafka/howto/connect-with-nodejs.rst",
+      "headings": [
+       "Connect to Aiven for Apache Kafka® with NodeJS",
+       "Variables"
+      ],
+      "text": "``SASL_MECHANISM``           Supported SASL mechanisms are PLAIN, SCRAM-SHA-256, SCRAM-SHA-512\n``CONSUMER_GROUP``           Consumer group to read the data\n========================     =======================================================================================================\n\nReplace the variables above in the code examples below."
+     },
+     {
+      "source": "docs/products/kafka/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Apache Kafka®",
+       "kafka_authentication_methods",
+       "sasl"
+      ],
+      "text": "*boolean*\n\n**Enable SASL authentication**"
+     },
+     {
+      "source": "docs/products/kafka/howto/connect-with-python.rst",
+      "headings": [
+       "Connect to Aiven for Apache Kafka® with Python",
+       "Connect a producer",
+       "With SASL authentication"
+      ],
+      "text": ".. code:: python\n\n         from kafka import KafkaProducer\n\n         # Choose an appropriate SASL mechanism, for instance:\n         SASL_MECHANISM = 'SCRAM-SHA-256'\n\n         producer = KafkaProducer(\n            bootstrap_servers=f\"{HOST}:{SASL_PORT}\",\n            sasl_mechanism = SASL_MECHANISM,\n            sasl_plain_username = SASL_USERNAME,\n            sasl_plain_password = SASL_PASSWORD,\n            security_protocol=\"SASL_SSL\",\n            ssl_cafile=\"ca.pem\",\n         )"
+     },
+     {
+      "source": "docs/products/kafka/howto/connect-with-python.rst",
+      "headings": [
+       "Connect to Aiven for Apache Kafka® with Python",
+       "Connect a consumer",
+       "With SASL authentication"
+      ],
+      "text": ".. code:: python\n\n        from kafka import KafkaConsumer\n\n        # Choose an appropriate SASL mechanism, for instance:\n        SASL_MECHANISM = 'SCRAM-SHA-256'\n\n        consumer = KafkaConsumer(\n            \"TOPIC_NAME\",\n            auto_offset_reset = \"START_FROM\",\n            bootstrap_servers = f'{HOST}:{SASL_PORT}',\n            client_id = CONSUMER_CLIENT_ID,\n            group_id = CONSUMER_GROUP_ID,\n            sasl_mechanism = SASL_MECHANISM,\n            sasl_plain_username = SASL_USERNAME,\n            sasl_plain_password = SASL_PASSWORD,\n            security_protocol = \"SASL_SSL\",\n            ssl_cafile = \"ca.pem\"\n        )"
+     },
+     {
+      "source": "docs/products/kafka/howto/kafka-sasl-auth.rst",
+      "headings": [
+       "Use SASL authentication with Aiven for Apache Kafka®"
+      ],
+      "text": "Aiven offers a selection of :doc:`authentication methods for Apache Kafka® <../concepts/auth-types>`, including `SASL <https://en.wikipedia.org/wiki/Simple_Authentication_and_Security_Layer>`_ (Simple Authentication and Security Layer).\n\n1. In the `Aiven Console <https://console.aiven.io/>`_, select your project and then choose your Aiven for Apache Kafka® service.\n2. In the service page, select **Service settings** from the sidebar. \n3. On the **Service settings** page, scroll down to the **Advanced configuration** section. \n4. Click **Configure**.\n5. In the **Advanced configuration** dialog, set the ``kafka_authentication_methods.sasl`` toggle to the enabled position.\n6. Click **Save configuration**. \n\nThe **Connection information** at the top of the **Overview** page will now offer the ability to connect via SASL or via Client Certificate.\n\n.. image:: /images/products/kafka/sasl-connect.png\n   :alt: Choose between SASL and certificate connection details\n\n.. note:: \n   Although these connections use a different port, the host, CA, and user credentials remain consistent."
+     },
+     {
+      "source": "docs/products/kafka/howto/kafka-klaw.rst",
+      "headings": [
+       "Connect Aiven for Apache Kafka® with Klaw",
+       "Configure Klaw application.properties file",
+       "Configure authentication protocol"
+      ],
+      "text": "You can connect Aiven for Apache Kafka® using either of the following authentication protocols: \n\n* ``PLAINTEXT``\n* ``SSL``, ``SASL PLAIN``, ``SASL SSL`` \n* ``SASL SSL (GSSAPI / Kerberos)``, ``SASL_SSL (SCRAM SHA 256/512)``\n\n.. Note:: If you are using ``PLAINTEXT``, you do not need to perform any additional configuration."
+     },
+     {
+      "source": "docs/products/kafka/howto/connect-with-java.rst",
+      "headings": [
+       "Connect to Aiven for Apache Kafka® with Java"
+      ],
+      "text": "These examples show how to connect to an Aiven for Apache Kafka® service using the Java client library for Apache Kafka.\n\n.. note::\n\n    The examples in this article provide two different options for authentication: SSL and SASL-SSL. For more information on these  authentication methods read :doc:`our article on Kafka authentication types <../concepts/auth-types>`."
+     },
+     {
+      "source": "docs/products/flink/howto/ext-kafka-flink-integration.rst",
+      "headings": [
+       "Integrate Aiven for Apache Flink® with Apache Kafka®",
+       "Configure integration using CLI",
+       "Step 4: Create an external Apache Kafka endpoint"
+      ],
+      "text": "To integrate external Apache Kafka with Aiven for Apache Flink, you need to create an external Apache Kafka endpoint. You can use the :ref:`avn service integration-endpoint-create <avn_service_integration_endpoint_create>` command with the required parameters. This command will create a new integration endpoint that can be used to connect to an external Apache Kafka service. \n\nThe available security protocols for Kafka are PLAINTEXT, SSL, SASL_PLAINTEXT, and SASL_SSL."
+     }
+    ],
+    "ms": 4678,
+    "input_tokens": 13528,
+    "output_tokens": 545,
+    "plan_used": 0.08
+   },
+   "verdict": {
+    "facts": [
+     {
+      "fact": "SASL/PLAIN",
+      "state": "stated",
+      "why": "Answer lists PLAIN as a supported SASL mechanism."
+     },
+     {
+      "fact": "SASL/SCRAM",
+      "state": "stated",
+      "why": "Answer lists SCRAM-SHA-256 and SCRAM-SHA-512."
+     }
+    ],
+    "unsupported": [],
+    "declined": false
+   },
+   "score": 1.0,
+   "correct": true,
+   "evidence_seen": true,
+   "failure": null
+  },
+  {
+   "question": {
+    "id": "group-3-07",
+    "question": "What kind of processing is Aiven for Apache Flink built for, and what do you write the computations in?",
+    "kind": "concept",
+    "product": "flink",
+    "answerable": true,
+    "evidence": [
+     {
+      "uri": "docs/products/flink.rst",
+      "quote": "to provide distributed, stateful stream processing capabilities, allowing users to perform real-time computation with SQL efficiently."
+     },
+     {
+      "uri": "docs/products/flink/concepts/flink-architecture.rst",
+      "quote": "to provide distributed, stateful stream processing capabilities, allowing users to perform real-time computation with SQL efficiently."
+     }
+    ],
+    "key_facts": [
+     "Distributed, stateful (real-time) stream processing",
+     "Computations are written in SQL"
+    ],
+    "author": "fresh agent",
+    "reviewed_by": null
+   },
+   "answer": {
+    "text": "Aiven for Apache Flink is built for **distributed, stateful stream processing**, meaning real-time computation over data streams. You write the computations in **SQL**.\n\n- The service is fully managed and built on the open-source Apache Flink framework. It provides \"distributed, stateful stream processing capabilities, allowing users to perform real-time computation with SQL\" (`docs/products/flink.rst`, `docs/products/flink/concepts/flink-architecture.rst`).\n- The features page describes Flink as \"a distributed processing engine for stateful computations over data streams\". It says you can get started with real-time stream processing using SQL (`docs/products/flink/concepts/flink-features.rst`).\n- An Aiven Flink *application* is an abstraction layer on top of Apache Flink SQL. It holds the source and sink table definitions, the data processing logic, the deployment parameters, and other metadata (`docs/products/flink/get-started.rst`).\n\nThe documents I found don't mention any language other than SQL.",
+    "searches": [
+     "What is Aiven for Apache Flink, what kind of processing, and what language are computations written in"
+    ],
+    "seen": [
+     {
+      "source": "docs/products/flink/concepts/flink-architecture.rst",
+      "headings": [
+       "Aiven for Apache Flink® architecture"
+      ],
+      "text": "Aiven for Apache Flink® is a fully managed service that leverages the power of the open-source Apache Flink framework to provide distributed, stateful stream processing capabilities, allowing users to perform real-time computation with SQL efficiently.\n\nAt a high level, it has a runtime architecture consisting of two types of processes: a **JobManager** and one or more **TaskManager**."
+     },
+     {
+      "source": "docs/products/flink/concepts/flink-features.rst",
+      "headings": [
+       "Aiven for Apache Flink® features"
+      ],
+      "text": "Aiven for Apache Flink® is powered by the open-source framework Apache Flink, a distributed processing engine for stateful computations over data streams. It enables you to easily get started with real-time stream processing using SQL.\n\nSome of the key features of Aiven for Apache Flink® include:"
+     },
+     {
+      "source": "docs/products/flink.rst",
+      "headings": [
+       "Aiven for Apache Flink®"
+      ],
+      "text": "Aiven for Apache Flink® is a fully managed service that leverages the power of the `open-source Apache Flink framework <https://flink.apache.org/>`_ to provide distributed, stateful stream processing capabilities, allowing users to perform real-time computation with SQL efficiently.\n\n.. grid:: 1 2 2 2\n\n    .. grid-item-card:: :doc:`Quickstart </docs/products/flink/get-started>`\n        :shadow: md\n        :margin: 2 2 0 0\n\n        Get started with Aiven for Apache Flink and integrate data services.\n\n    .. grid-item-card:: :doc:`Overview </docs/products/flink/list-overview>`\n        :shadow: md\n        :margin: 2 2 0 0\n\n        Discover Aiven for Apache Flink features, architecture, plans, and pricing.\n\n    .. grid-item-card:: :doc:`Concepts </docs/products/flink/concepts>`\n        :shadow: md\n        :margin: 2 2 0 0\n\n        Explore core concepts behind Aiven for Apache Flink.\n\n    .. grid-item-card:: :doc:`HowTo </docs/products/flink/howto>`\n        :shadow: md\n        :margin: 2 2 0 0\n\n        Learn how to use and operate Aiven for Apache Flink step-by-step.\n\n    .. grid-item-card:: :doc:`Reference </docs/products/flink/reference>`\n        :shadow: md\n        :margin: 2 2 0 0\n\n        Look up parameters, metrics, or formats supported by Aiven for Apache Flink.\n\n    .. grid-item-card:: `What's new <https://aiven.io/changelog>`_\n        :shadow: md\n        :margin: 2 2 0 0\n\n        Check out new features or latest improvements introduced to Aiven for Apache Flink and other Aiven services."
+     },
+     {
+      "source": "docs/products/flink/concepts/flink-features.rst",
+      "headings": [
+       "Aiven for Apache Flink® features",
+       "Build applications to process data"
+      ],
+      "text": "An :doc:`Aiven for Apache Flink® Application </docs/products/flink/concepts/flink-applications>` is an abstraction layer on top of Apache Flink SQL that includes all the elements related to a Flink job to help build your data processing pipeline. It contains all the components related to a Flink job, including the definition of source and sink tables, data processing logic, deployment parameters, and other relevant metadata.\n\nApplications are the starting point for running an Apache Flink job within the Aiven managed service. The `Aiven Console <https://console.aiven.io/>`_ provides a user-friendly, guided wizard to help you build and deploy applications, create source and sink tables, write transformation statements, and validate and ingest data using the interactive query feature."
+     },
+     {
+      "source": "docs/products/flink/get-started.rst",
+      "headings": [
+       "Aiven for Apache Flink® quickstart guide",
+       "Create Aiven for Apache Flink® application"
+      ],
+      "text": "An :doc:`Aiven for Apache Flink® application<concepts/flink-applications>` is an abstraction layer on top of Apache Flink SQL that includes all the elements related to a Flink job to help build your data processing pipeline. \n\nApplications are the starting point for running an Apache Flink job within the Aiven managed service and contains the definition of source and sink tables, data processing logic, deployment parameters, and other necessary metadata.\n\nFor information on creating Flink applications and integrating data services, see :doc:`Create an Aiven for Apache Flink® application <howto/create-flink-applications>` and :doc:`Create Apache Flink® data service integrations<howto/create-integration>` sections."
+     }
+    ],
+    "ms": 4042,
+    "input_tokens": 12633,
+    "output_tokens": 437,
+    "plan_used": 0.08
+   },
+   "verdict": {
+    "facts": [
+     {
+      "fact": "Distributed, stateful (real-time) stream processing",
+      "state": "stated",
+      "why": "Answer says distributed, stateful stream processing, real-time computation."
+     },
+     {
+      "fact": "Computations are written in SQL",
+      "state": "stated",
+      "why": "Answer says you write the computations in SQL."
+     }
+    ],
+    "unsupported": [],
+    "declined": false
+   },
+   "score": 1.0,
+   "correct": true,
+   "evidence_seen": true,
+   "failure": null
+  },
+  {
+   "question": {
+    "id": "group-3-08",
+    "question": "In Aiven for ClickHouse, how can I quickly query a public CSV file sitting in an S3 bucket without creating a table for it first?",
+    "kind": "how_to",
+    "product": "clickhouse",
+    "answerable": true,
+    "evidence": [
+     {
+      "uri": "docs/products/clickhouse/howto/run-federated-queries.rst",
+      "quote": "SQL SELECT statements using the S3 and URL functions are able to query public resources using the URL of the resource."
+     }
+    ],
+    "key_facts": [
+     "Use a SELECT with the s3 table function, passing the file's URL (SELECT ... FROM s3('<url>'))"
+    ],
+    "author": "fresh agent",
+    "reviewed_by": null
+   },
+   "answer": {
+    "text": "Use the `s3` table function in a `SELECT`. It reads the object directly from its URL, so you don't need to create a table.\n\n```sql\nSELECT *\nFROM s3('https://bucket-name.s3.region-name.amazonaws.com/path/file.csv')\nLIMIT 100\n```\n\nThe docs give this example for a public file. It queries a public OONI dataset in S3 and aggregates the result:\n\n```sql\nWITH ooni_data_sample AS\n   (\n     SELECT *\n     FROM s3('https://ooni-data-eu-fra.s3.eu-central-1.amazonaws.com/clickhouse_export/csv/fastpath_202308.csv.zstd')\n     LIMIT 100000\n   )\nSELECT\n   probe_cc AS probe_country_code,\n   test_name,\n   countIf(anomaly = 't') AS total_anomalies\nFROM ooni_data_sample\nGROUP BY probe_country_code, test_name\nHAVING total_anomalies > 10\nORDER BY total_anomalies DESC\nLIMIT 50\n```\n\n- **Public resources:** `SELECT` with the `s3` or `url` function can query public resources by their URL alone, with no credentials.\n- **Schema:** For some formats, ClickHouse detects the schema automatically. If it can't, pass the format and column types as extra arguments:\n  ```sql\n  s3('https://.../file.csv', 'CSVWithNames', \"`order_id` UInt64, `quantity` Decimal(9, 18), `order_datetime` DateTime\")\n  ```\n  For a private bucket, put the access key ID and secret before the format: `s3(url, access_key_id, secret_access_key, format, structure)`.\n- **Formats:** The `s3` function supports Arrow, CSV, JSON, TSV, Parquet, ORC and Avro.\n- **Limit:** Federated queries only support S3-compatible object storage.\n\nSources:\n- docs/products/clickhouse/howto/run-federated-queries.rst\n- docs/products/clickhouse/reference/s3-supported-file-formats.rst\n- docs/products/clickhouse/reference/supported-table-functions.rst",
+    "searches": [
+     "query CSV file in S3 bucket without creating a table s3 table function ClickHouse"
+    ],
+    "seen": [
+     {
+      "source": "docs/products/clickhouse/reference/s3-supported-file-formats.rst",
+      "headings": [
+       "File formats for the S3 table function in Aiven for ClickHouse®"
+      ],
+      "text": "The `S3 table function <https://clickhouse.com/docs/en/sql-reference/table-functions/s3>`_ allows you to select and insert data in S3-compatible storages. The S3 table function in Aiven for ClickHouse® can be used with the following file formats:\n\n* ``Arrow``\n* ``CSV``\n* ``JSON``\n* ``TSV``\n* ``Parquet``\n* ``ORC``\n* ``Avro``\n\n.. seealso::\n\n    * :doc:`Table functions supported in Aiven for ClickHouse® </docs/products/clickhouse/reference/supported-table-functions>`\n    * :doc:`Read and pull data from S3 object storages and web resources over HTTP </docs/products/clickhouse/howto/run-federated-queries>`"
+     },
+     {
+      "source": "docs/products/clickhouse/howto/run-federated-queries.rst",
+      "headings": [
+       "Read and pull data from S3 object storages and web resources over HTTP",
+       "Run a federated query",
+       "Query using INSERT and the S3 function"
+      ],
+      "text": "When executing an INSERT statement into the S3 function, the rows are appended to the corresponding object if the table structure matches:\n\n.. code-block:: sql\n\n   INSERT INTO FUNCTION\n     s3('https://bucket-name.s3.region-name.amazonaws.com/dataset-name/landing/raw-data.csv', 'CSVWithNames')\n   VALUES ('column1-value', 'column2-value');"
+     },
+     {
+      "source": "docs/products/clickhouse/howto/run-federated-queries.rst",
+      "headings": [
+       "Read and pull data from S3 object storages and web resources over HTTP",
+       "Run a federated query",
+       "Query using SELECT and the S3 function"
+      ],
+      "text": "SQL SELECT statements using the S3 and URL functions are able to query public resources using the URL of the resource.\nFor instance, let's explore the network connectivity measurement data provided by the `Open Observatory of Network Interference (OONI) <https://ooni.org/data/>`_.\n\n.. code-block:: sql\n\n   WITH ooni_data_sample AS\n      (\n\t SELECT *\n\t FROM s3('https://ooni-data-eu-fra.s3.eu-central-1.amazonaws.com/clickhouse_export/csv/fastpath_202308.csv.zstd')\n\t LIMIT 100000\n      )\n   SELECT\n      probe_cc AS probe_country_code,\n      test_name,\n      countIf(anomaly = 't') AS total_anomalies\n   FROM ooni_data_sample\n   GROUP BY\n      probe_country_code,\n      test_name\n   HAVING total_anomalies > 10\n   ORDER BY total_anomalies DESC\n   LIMIT 50"
+     },
+     {
+      "source": "docs/products/clickhouse/howto/run-federated-queries.rst",
+      "headings": [
+       "Read and pull data from S3 object storages and web resources over HTTP",
+       "Run a federated query",
+       "Query using INSERT and the URL function"
+      ],
+      "text": "With the URL function, INSERT statements generate a POST request, which can be used to interact with APIs having public endpoints.\nFor instance, if your application has a ``ingest-csv`` endpoint accepting CSV data, you can insert a row using the following statement:\n\n.. code-block:: sql\n\n   INSERT INTO FUNCTION\n     url('https://app-name.company-name.cloud/api/ingest-csv', 'CSVWithNames')\n   VALUES ('column1-value', 'column2-value');"
+     },
+     {
+      "source": "docs/products/clickhouse/reference/supported-table-functions.rst",
+      "headings": [
+       "Table functions supported in Aiven for ClickHouse®"
+      ],
+      "text": "`Table functions <https://clickhouse.com/docs/en/sql-reference/table-functions>`_ can be used to construct tables, for example, in a FROM clause of a query or in an INSERT INTO TABLE FUNCTION statement.\n\n.. topic:: Sample usage of the S3 table function\n\n   .. code-block:: bash\n\n      SELECT *\n      FROM deltaLake('s3://bucket/path/to/lake')\n\n.. note::\n\n   Occasionally, you may find specific table functions disabled for security reasons.\n\nAiven for ClickHouse® supports the following table functions:\n\n* ``cluster``\n* ``clusterAllReplicas``\n* ``cosn``\n* ``deltaLake``\n* ``format``\n* ``gcs``\n* ``generateRandom``\n* ``hudi``\n* ``iceberg``\n* ``input``\n* ``merge``\n* ``mysql``\n* ``null``\n* ``numbers``\n* ``numbers_mt``\n* ``oss``\n* ``postgresql``\n* ``remoteSecure``\n* ``s3``\n* ``s3Cluster``\n* ``url``\n* ``values``\n* ``view``\n* ``viewExplain``\n* ``viewIfPermitted``\n* ``zeros``\n* ``zeros_mt``"
+     },
+     {
+      "source": "docs/products/clickhouse/howto/run-federated-queries.rst",
+      "headings": [
+       "Read and pull data from S3 object storages and web resources over HTTP",
+       "Run a federated query",
+       "Query a private S3 bucket"
+      ],
+      "text": "Private buckets can be accessed by providing the access token and secret as function parameters.\n\n.. code-block:: sql\n\n   SELECT *\n   FROM s3(\n     'https://private-bucket.s3.eu-west-3.amazonaws.com/dataset-prefix/partition-name.csv',\n     'some_aws_access_key_id',\n     'some_aws_secret_access_key'\n   )\n\nDepending on the format, the schema can be automatically detected. If it isn't, you may also provide the column types as function parameters.\n\n.. code-block:: sql\n\n   SELECT *\n   FROM s3(\n     'https://private-bucket.s3.eu-west-3.amazonaws.com/orders-dataset/partition-name.csv',\n     'access_token',\n     'secret_token',\n     'CSVWithNames',\n     \"`order_id` UInt64, `quantity` Decimal(9, 18), `order_datetime` DateTime\"\n   )"
+     },
+     {
+      "source": "docs/products/clickhouse/howto/run-federated-queries.rst",
+      "headings": [
+       "Read and pull data from S3 object storages and web resources over HTTP",
+       "Run a federated query",
+       "Query a virtual table"
+      ],
+      "text": "Instead of specifying the URL of the resource in every query, it's possible to create a virtual table using the URL table engine. This can be achieved by running a DDL CREATE statement similar to the following:\n\n.. code-block:: sql\n\n   CREATE TABLE trips_export_endpoint_table\n   (\n       `trip_id` UInt32,\n       `vendor_id` UInt32,\n       `pickup_datetime` DateTime,\n       `dropoff_datetime` DateTime,\n       `trip_distance` Float64,\n       `fare_amount` Float32\n   )\n   ENGINE = URL('https://app-name.company-name.cloud/api/trip-csv-export', CSV)\n\nOnce the table is defined, SELECT and INSERT statements execute GET and POST requests to the URL respectively:\n\n.. code-block:: sql\n\n    SELECT\n\ttoDate(pickup_datetime) AS pickup_date,\n\tmedian(fare_amount) AS median_fare_amount,\n\tmax(fare_amount) AS max_fare_amount\n    FROM trips_export_endpoint_table\n    GROUP BY pickup_date\n\n   INSERT INTO trips_export_endpoint_table\n   VALUES (8765, 10, now() - INTERVAL 15 MINUTE, now(), 50, 20)"
+     },
+     {
+      "source": "docs/products/clickhouse/howto/run-federated-queries.rst",
+      "headings": [
+       "Read and pull data from S3 object storages and web resources over HTTP",
+       "Before you start",
+       "Limitations"
+      ],
+      "text": "* Federated queries in Aiven for ClickHouse only support S3-compatible object storage providers for the time being. More external data sources coming soon!\n* Virtual tables are only supported for URL sources, using the URL table engine. Stay tuned for us supporting the S3 table engine in the future!"
+     }
+    ],
+    "ms": 5850,
+    "input_tokens": 14374,
+    "output_tokens": 810,
+    "plan_used": 0.08
+   },
+   "verdict": {
+    "facts": [
+     {
+      "fact": "Use a SELECT with the s3 table function, passing the file's URL (SELECT ... FROM s3('<url>'))",
+      "state": "stated",
+      "why": "Answer shows SELECT * FROM s3('<url>') to query without creating a table."
+     }
+    ],
+    "unsupported": [
+     "Without credentials, the format and column types can be passed as s3(url, format, structure); the passages only show this form with credentials."
+    ],
+    "declined": false
+   },
+   "score": 0.6666666666666666,
+   "correct": false,
+   "evidence_seen": true,
+   "failure": null
+  },
+  {
+   "question": {
+    "id": "group-3-09",
+    "question": "Where in the Aiven Console do I change the default local retention time and bytes that tiered storage uses for my Kafka service?",
+    "kind": "how_to",
+    "product": "kafka",
+    "answerable": true,
+    "evidence": [
+     {
+      "uri": "docs/products/kafka/howto/tiered-storage-overview-page.rst",
+      "quote": "click **Actions(...)** and click **Update tiered storage settings**."
+     }
+    ],
+    "key_facts": [
+     "In the Tiered storage settings section of the service's Tiered Storage page, open Actions (...) > Update tiered storage settings",
+     "Adjust the default local retention time (ms) / bytes and click Save changes"
+    ],
+    "author": "fresh agent",
+    "reviewed_by": null
+   },
+   "answer": {
+    "text": "There are two places in the Aiven Console.\n\n**Option 1: Tiered storage overview page**\n1. Open the **Tiered storage** overview page for your Kafka service. The sidebar has a **Tiered storage** entry.\n2. In the **Tiered storage settings** section, click **Actions (...)** and then **Update tiered storage settings**.\n3. Change **Default Local Retention Time (ms)** and **Default Local Retention Bytes**. The same page also has a **Local Cache** setting.\n4. Click **Save changes**.\n\nSource: `docs/products/kafka/howto/tiered-storage-overview-page.rst`\n\n**Option 2: Service-level advanced configuration**\n1. Open your Kafka service and select **Service settings** in the sidebar.\n2. Scroll to **Advanced configuration** and click **Configure**.\n3. Click **Add configuration option**.\n4. Set `kafka.log_local_retention_ms` for time, in milliseconds, or `kafka.log_local_retention_bytes` for size, in bytes.\n5. Click **Save configuration**.\n\nSource: `docs/products/kafka/howto/enable-kafka-tiered-storage.rst`\n\nThese are service-level defaults. Individual topics can override them with their own `local_retention_ms` and `local_retention_bytes`. If a topic doesn't set them, it uses the service-level values or -2. At -2, local retention matches the total retention (`docs/products/kafka/howto/configure-topic-tiered-storage.rst`).",
+    "searches": [
+     "Kafka tiered storage default local retention time and bytes in Aiven Console service settings",
+     "local_retention_ms local_retention_bytes advanced configuration tiered storage"
+    ],
+    "seen": [
+     {
+      "source": "docs/products/kafka/howto/tiered-storage-overview-page.rst",
+      "headings": [
+       "Tiered storage overview in Aiven Console",
+       "Current tiered storage settings"
+      ],
+      "text": "This section provides an overview of the current local cache details and retention policy configurations for tiered storage:\n\n- **Default local retention time (ms)**: Shows the current local data retention set in milliseconds.\n- **Default local retention bytes**: Shows the configured volume of data, in bytes, for local retention."
+     },
+     {
+      "source": "docs/products/kafka/howto/tiered-storage-overview-page.rst",
+      "headings": [
+       "Tiered storage overview in Aiven Console",
+       "Current tiered storage settings",
+       "Modify retention policies"
+      ],
+      "text": "1. In the **Tiered storage settings** section, click **Actions(...)** and click **Update tiered storage settings**.\n2. Within **Update tiered storage settings** page, adjust the values for:\n   \n   - Local Cache\n   - Default Local Retention Time (ms)\n   - Default Local Retention Bytes\n  \n3. Click **Save changes**."
+     },
+     {
+      "source": "docs/products/kafka/howto/enable-kafka-tiered-storage.rst",
+      "headings": [
+       "Enable tiered storage for Aiven for Apache Kafka®",
+       "Enable tiered storage via Aiven Console",
+       "Configure default retention policies at service-level"
+      ],
+      "text": "1. Access `Aiven console <https://console.aiven.io/>`_, select your project, and choose your Aiven for Apache Kafka service.\n2. In the service page, select **Service settings** from the sidebar. \n3. On the **Service settings** page, scroll down to the **Advanced configuration** section, and click **Configure**.\n4. In the **Advanced configuration** dialog, click **Add configuration option**.\n5. To define the retention policy for Aiven for Apache Kafka tiered storage, choose either of these options:\n\n   * Find ``kafka.log_local_retention_ms`` and set the value to define the retention period in milliseconds for time-based retention.\n\n   * Find ``kafka.log_local_retention_bytes`` and set the value to define the retention limit in bytes for size-based retention.\n\n6. Click **Save configuration** to apply your changes.\n\nAdditionally, you can configure the retention policies from the :ref:`Tiered storage overview <modify-retention-polices>` page."
+     },
+     {
+      "source": "docs/products/kafka/concepts/tiered-storage-how-it-works.rst",
+      "headings": [
+       "How tiered storage works in Aiven for Apache Kafka®",
+       "Local vs. remote data retention"
+      ],
+      "text": "When tiered storage is enabled, data produced to a topic is initially stored on the local disk of the Kafka broker. Data is then asynchronously transferred to remote storage based on the pre-defined local retention threshold. During periods of high data ingestion or transient errors, such as network connectivity issues, the local storage might temporarily hold more data than specified by the local retention threshold.\n\n.. image:: /images/products/kafka/tiered-storage/data-retention.png\n  :alt: Diagram depicting the concept of local vs. remote data retention in a tiered storage system."
+     },
+     {
+      "source": "docs/products/kafka/howto/configure-topic-tiered-storage.rst",
+      "headings": [
+       "Enable and configure tiered storage for topics",
+       "Enable tiered storage for topics via Aiven CLI",
+       "Configure retention policies for a topic with tiered storage"
+      ],
+      "text": "After enabling tiered storage, you can configure the retention policies for local storage:\n\n.. code-block:: bash\n\n   avn service topic-update \\\n       --project demo-kafka-project \\\n       --service-name demo-kafka-service \\\n       --topic exampleTopic \\\n       --local-retention-ms 100 \\\n       --local-retention-bytes 10\n\nThis command sets the local retention time to 100 milliseconds and the local retention size to 10 bytes for the topic named ``exampleTopic`` in the ``demo-kafka-service`` of the ``demo-kafka-project``.\n\n.. important:: \n    If the values for ``local_retention_bytes`` and ``local_retention_ms`` are not set, they default to -2 or inherit the configuration from the service level. \n\n    When set to -2, the retention in local storage will match the total retention. Consequently, data segments sent to remote storage are also retained locally. The remote storage will contain older data segments than the local storage, only if the total retention exceeds the local retention."
+     },
+     {
+      "source": "docs/products/kafka/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Apache Kafka®",
+       "tiered_storage"
+      ],
+      "text": "*object*\n\n**Tiered storage configuration**"
+     },
+     {
+      "source": "docs/products/kafka/concepts/tiered-storage-how-it-works.rst",
+      "headings": [
+       "How tiered storage works in Aiven for Apache Kafka®"
+      ],
+      "text": ".. important:: \n  \n  Aiven for Apache Kafka® tiered storage is an :doc:`early availability feature </docs/platform/concepts/beta_services>`. To use this feature, contact our sales team at `sales@Aiven.io <mailto:sales@Aiven.io>`_ to activate tiered storage for your account.\n  After activation, you must enable the feature from the :doc:`feature preview page </docs/platform/howto/feature-preview>` in your user profile to start using tiered storage. For further details, see :doc:`Enable tiered storage for Aiven for Apache Kafka </docs/products/kafka/howto/enable-kafka-tiered-storage>`. \n\nAiven for Apache Kafka® tiered storage is a feature that optimizes data management across two distinct storage tiers:\n\n* **Local tier**: Primarily consists of faster and typically more expensive storage solutions like solid-state drives (SSDs).\n* **Remote tier**: Relies on slower, cost-effective options like cloud object storage.\n\nIn Aiven for Apache Kafka's tiered storage architecture, **remote storage** refers to storage options external to the Kafka broker's local disk. This typically includes cloud-based or self-hosted object storage solutions like AWS S3 and Google Cloud Storage. Although network-attached block storage solutions like AWS EBS are technically external to the Kafka broker, Apache Kafka considers them local storage within its tiered storage architecture.\n\nTiered storage operates in a way that is seamless for both Apache Kafka producers and consumers. This means that producers and consumers interact with Apache Kafka in the same way, regardless of whether tiered storage is enabled or not. \n\nAdministrators can configure tiered storage per topic by defining the retention period and retention bytes to specify how much data should be retained on the local disk instead of remote storage."
+     },
+     {
+      "source": "docs/products/kafka/howto/enable-kafka-tiered-storage.rst",
+      "headings": [
+       "Enable tiered storage for Aiven for Apache Kafka®",
+       "Enable tiered storage via Aiven Console"
+      ],
+      "text": "Follow these steps to enable tiered storage for your service using the Aiven Console. \n\n1. Access the  `Aiven console <https://console.aiven.io/>`_, and select your project.\n2. Either create a new Aiven for Apache Kafka service or select an existing one.\n\n   - For :doc:`a new service </docs/platform/howto/create_new_service>`:\n\n     a. On the **Create Apache Kafka® service** page, scroll down to the **Tiered storage** section.\n     b. Turn on the **Enable tiered storage** toggle to activate tiered storage. \n     c. In the **Service summary**, you can view the pricing for tiered storage. \n   \n   - For an existing service:\n\n     a. Go to the service's **Overview** page, select **Service settings** from the sidebar. \n     b. In the Service plan section, click **Enable tiered storage** to activate it. \n        \n3. Click **Activate tiered storage** to confirm your settings and turn on tiered storage for your service.\n\nFollowing the activation of tiered storage for your service and :doc:`topics </docs/products/kafka/howto/configure-topic-tiered-storage>`, you can track usage and costs in the :doc:`Tiered storage overview </docs/products/kafka/howto/tiered-storage-overview-page>` section.\n\n\n.. note:: \n   \n   You can also enable tiered storage by clicking **Tiered storage** in the sidebar if it's not already active for your service.\n\n.. warning:: \n   If you power off a service with tiered storage active, you will permanently lose all remote data. However, you will not be charged for tiered storage while the service is off."
+     },
+     {
+      "source": "docs/products/kafka/howto/configure-topic-tiered-storage.rst",
+      "headings": [
+       "Enable and configure tiered storage for topics",
+       "Configure tiered storage for topics via Aiven Console",
+       "For a new topic"
+      ],
+      "text": "1. From the **Topics** page, select **Add topic**.\n2. Enable advanced configurations by setting the **Do you want to enable advanced configuration?** option to **Yes**.\n3. In the **Topic advanced configuration** drop-down, choose ``remote_storage_enable``. This action will reveal the **Remote storage enabled** drop-down. \n4. Select **True** to activate tiered storage for the topic.\n5. Additionally, you can also set the values for ``local_retention_ms`` and ``local_retention_bytes`` using the respective options from the drop-down list.\n\n   .. important:: \n      If the values for ``local_retention_bytes`` and ``local_retention_ms`` are not set, they default to -2 or take the configuration from the service level.\n\n      When set to -2, the retention in local storage will match the total retention. In this scenario, the data segments sent to remote storage are also retained locally. The remote storage will contain older data segments than in the local storage only when the total retention is set to be greater than the local retention. \n\n6. Select **Add topic** to save your changes and add the topic with tiered storage."
+     },
+     {
+      "source": "docs/products/kafka/howto/configure-topic-tiered-storage.rst",
+      "headings": [
+       "Enable and configure tiered storage for topics",
+       "Enable tiered storage for topics via Aiven CLI",
+       "Configure retention policies for a topic with tiered storage"
+      ],
+      "text": "After enabling tiered storage, you can configure the retention policies for local storage:\n\n.. code-block:: bash\n\n   avn service topic-update \\\n       --project demo-kafka-project \\\n       --service-name demo-kafka-service \\\n       --topic exampleTopic \\\n       --local-retention-ms 100 \\\n       --local-retention-bytes 10\n\nThis command sets the local retention time to 100 milliseconds and the local retention size to 10 bytes for the topic named ``exampleTopic`` in the ``demo-kafka-service`` of the ``demo-kafka-project``.\n\n.. important:: \n    If the values for ``local_retention_bytes`` and ``local_retention_ms`` are not set, they default to -2 or inherit the configuration from the service level. \n\n    When set to -2, the retention in local storage will match the total retention. Consequently, data segments sent to remote storage are also retained locally. The remote storage will contain older data segments than the local storage, only if the total retention exceeds the local retention."
+     },
+     {
+      "source": "docs/products/kafka/howto/configure-topic-tiered-storage.rst",
+      "headings": [
+       "Enable and configure tiered storage for topics",
+       "Configure tiered storage for topics via Aiven Console",
+       "For an existing topic"
+      ],
+      "text": "1. From the **Topics** page, select the topic for which you wish to enable tiered storage.\n2. Use the ellipsis or open the topic and choose **Modify**.\n3. In the **Modify** page, choose ``remote_storage_enable`` from the drop-down list, followed by selecting **True** from the **Remote storage enable** drop-down.\n4. Additionally, you can also set the values for ``local_retention_ms`` and ``local_retention_bytes`` using the respective options from the drop-down list.\n\n.. important:: \n    If the values for ``local_retention_bytes`` and ``local_retention_ms`` are not set, they default to -2 or take the configuration from the service level. \n\n    When set to -2, the retention in local storage will match the total retention. In this scenario, the data segments sent to remote storage are also retained locally. The remote storage will contain older data segments than in the local storage only when the total retention is set to be greater than the local retention. \n\n\n5. Select **Update** to save your changes and activate tiered storage."
+     },
+     {
+      "source": "docs/products/kafka/howto/tiered-storage-overview-page.rst",
+      "headings": [
+       "Tiered storage overview in Aiven Console",
+       "Current tiered storage settings"
+      ],
+      "text": "This section provides an overview of the current local cache details and retention policy configurations for tiered storage:\n\n- **Default local retention time (ms)**: Shows the current local data retention set in milliseconds.\n- **Default local retention bytes**: Shows the configured volume of data, in bytes, for local retention."
+     },
+     {
+      "source": "docs/products/kafka/howto/tiered-storage-overview-page.rst",
+      "headings": [
+       "Tiered storage overview in Aiven Console",
+       "Current tiered storage settings",
+       "Modify retention policies"
+      ],
+      "text": "1. In the **Tiered storage settings** section, click **Actions(...)** and click **Update tiered storage settings**.\n2. Within **Update tiered storage settings** page, adjust the values for:\n   \n   - Local Cache\n   - Default Local Retention Time (ms)\n   - Default Local Retention Bytes\n  \n3. Click **Save changes**."
+     },
+     {
+      "source": "docs/products/kafka/concepts/tiered-storage-how-it-works.rst",
+      "headings": [
+       "How tiered storage works in Aiven for Apache Kafka®",
+       "Local vs. remote data retention"
+      ],
+      "text": "When tiered storage is enabled, data produced to a topic is initially stored on the local disk of the Kafka broker. Data is then asynchronously transferred to remote storage based on the pre-defined local retention threshold. During periods of high data ingestion or transient errors, such as network connectivity issues, the local storage might temporarily hold more data than specified by the local retention threshold.\n\n.. image:: /images/products/kafka/tiered-storage/data-retention.png\n  :alt: Diagram depicting the concept of local vs. remote data retention in a tiered storage system."
+     },
+     {
+      "source": "docs/products/kafka/howto/enable-kafka-tiered-storage.rst",
+      "headings": [
+       "Enable tiered storage for Aiven for Apache Kafka®",
+       "Enable tiered storage via Aiven Console",
+       "Configure default retention policies at service-level"
+      ],
+      "text": "1. Access `Aiven console <https://console.aiven.io/>`_, select your project, and choose your Aiven for Apache Kafka service.\n2. In the service page, select **Service settings** from the sidebar. \n3. On the **Service settings** page, scroll down to the **Advanced configuration** section, and click **Configure**.\n4. In the **Advanced configuration** dialog, click **Add configuration option**.\n5. To define the retention policy for Aiven for Apache Kafka tiered storage, choose either of these options:\n\n   * Find ``kafka.log_local_retention_ms`` and set the value to define the retention period in milliseconds for time-based retention.\n\n   * Find ``kafka.log_local_retention_bytes`` and set the value to define the retention limit in bytes for size-based retention.\n\n6. Click **Save configuration** to apply your changes.\n\nAdditionally, you can configure the retention policies from the :ref:`Tiered storage overview <modify-retention-polices>` page."
+     },
+     {
+      "source": "docs/products/kafka/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Apache Kafka®",
+       "tiered_storage"
+      ],
+      "text": "*object*\n\n**Tiered storage configuration**"
+     }
+    ],
+    "ms": 4970,
+    "input_tokens": 18064,
+    "output_tokens": 665,
+    "plan_used": 0.08
+   },
+   "verdict": {
+    "facts": [
+     {
+      "fact": "In the Tiered storage settings section of the service's Tiered Storage page, open Actions (...) > Update tiered storage settings",
+      "state": "stated",
+      "why": "Option 1 step 2 gives Tiered storage settings > Actions (...) > Update tiered storage settings."
+     },
+     {
+      "fact": "Adjust the default local retention time (ms) / bytes and click Save changes",
+      "state": "stated",
+      "why": "Steps 3-4 adjust Default Local Retention Time/Bytes and click Save changes."
+     }
+    ],
+    "unsupported": [],
+    "declined": false
+   },
+   "score": 1.0,
+   "correct": true,
+   "evidence_seen": true,
+   "failure": null
+  },
+  {
+   "question": {
+    "id": "group-3-10",
+    "question": "Does Aiven for Dragonfly support Redis modules such as RediSearch or RedisJSON?",
+    "kind": "concept",
+    "product": "dragonfly",
+    "answerable": false,
+    "evidence": [],
+    "key_facts": [],
+    "author": "fresh agent",
+    "reviewed_by": null
+   },
+   "answer": {
+    "text": "The Aiven documents I searched don't say whether Aiven for Dragonfly supports Redis modules such as RediSearch or RedisJSON. I found no passage that mentions modules, and none that lists them as supported or unsupported.\n\nThe documents do say these related things:\n- Aiven for Dragonfly is described as a \"high-scale, and Redis®* compatible in-memory database service\" (`docs/products/dragonfly/concepts/overview.rst`).\n- The migration guides say that \"Dragonfly closely mirrors Redis API commands, there may be variations, especially with newer versions of Redis.\" They point to the Dragonfly API compatibility documentation for details (`docs/products/dragonfly/howto/migrate-ext-redis-df-console.rst` and `migrate-aiven-redis-df-console.rst`). The link is https://www.dragonflydb.io/docs/command-reference/compatibility.\n- The same guides tell you to review your current Redis setup before migrating, including any unique features and specific configurations.\n\nIf your application depends on RediSearch or RedisJSON commands, check them against the Dragonfly compatibility page. You could also ask Aiven support or sales. The overview also says Aiven for Dragonfly is a limited availability service.",
+    "searches": [
+     "Aiven for Dragonfly support for Redis modules RediSearch RedisJSON",
+     "Dragonfly limitations unsupported modules plugins"
+    ],
+    "seen": [
+     {
+      "source": "docs/products/dragonfly/howto/migrate-ext-redis-df-console.rst",
+      "headings": [
+       "Migrate external Redis®* databases to Aiven for Dragonfly®"
+      ],
+      "text": "Redis is an in-memory data structure store commonly used as a database, cache, message broker, and queue. The Aiven Console provides an intuitive wizard to facilitate the migration of your external Redis databases to Aiven for Dragonfly.\n\n.. important::\n   The migration of databases from Google Cloud Memorystore for Redis is not supported at this time."
+     },
+     {
+      "source": "docs/products/dragonfly/howto/migrate-aiven-redis-df-console.rst",
+      "headings": [
+       "Migrate Aiven for Redis®* to Aiven for Dragonfly®"
+      ],
+      "text": "Transition Aiven for Redis® databases seamlessly to Aiven for Dragonfly using the `Aiven Console <https://console.aiven.io/>`_. This article provides detailed instructions for the migration process.\n\nThe Aiven Console migration tool simplifies the process of migrating databases to the Aiven for Dragonfly managed service."
+     },
+     {
+      "source": "docs/products/dragonfly/concepts/overview.rst",
+      "headings": [
+       "Aiven for Dragonfly® overview"
+      ],
+      "text": "Aiven for Dragonfly is an advanced, **high-scale, and Redis®* compatible in-memory database service** that can be deployed in your preferred cloud environment. It provides lightning-fast data storage and retrieval capabilities, making it ideal for businesses that handle large-scale data operations.\n\n.. important:: \n    Aiven for Dragonfly® is currently a :doc:`limited availability </docs/platform/concepts/beta_services>` service. If you are interested in exploring this offering, reach out to our sales team at sales@Aiven.io for more information and access.\n\nDragonfly is designed to overcome the limitations of Redis Open Source Software (Redis OSS), especially under high-load conditions. While renowned for its speed and adaptability as an in-memory data repository, Redis encounters limitations when handling large-scale data management and achieving high throughput. Dragonfly addresses these challenges by enabling vertical scaling, optimizing hardware resources, and supporting larger memory footprints.\n\nWith Aiven for Dragonfly, businesses can handle workloads exceeding 1TB with more than 10 times the throughput performance of Redis OSS, along with reduced latency. This makes it an ideal solution for enterprises with growing data needs."
+     },
+     {
+      "source": "docs/products/dragonfly/howto/migrate-aiven-redis-df-console.rst",
+      "headings": [
+       "Migrate Aiven for Redis®* to Aiven for Dragonfly®",
+       "Compatibility overview"
+      ],
+      "text": "Before migrating an external Redis database to Aiven for Dragonfly, carefully review your current Redis setup.\n\n* **Review database setup:** Examine your Redis database's data structures, storage patterns, and configurations.Identify any unique features, custom settings, and specific configurations.\n\n* **API compatibility:** While Dragonfly closely mirrors Redis API commands, there may be variations, especially with newer versions of Redis. For detailed insights on command compatibility, refer to the `Dragonfly API compatibility documentation <https://www.dragonflydb.io/docs/command-reference/compatibility>`_."
+     },
+     {
+      "source": "docs/products/dragonfly/get-started.rst",
+      "headings": [
+       "Get started with Aiven for Dragonfly®",
+       "Connect to Aiven for Dragonfly"
+      ],
+      "text": "Learn how to connect to Aiven for Dragonfly using different programming languages:\n\n* :doc:`redis-cli </docs/products/dragonfly/howto/connect-redis-cli>`\n* :doc:`Go </docs/products/dragonfly/howto/connect-go>`\n* :doc:`Node </docs/products/dragonfly/howto/connect-node>`\n* :doc:`Python </docs/products/dragonfly/howto/connect-python>`"
+     },
+     {
+      "source": "docs/products/dragonfly/howto/migrate-ext-redis-df-console.rst",
+      "headings": [
+       "Migrate external Redis®* databases to Aiven for Dragonfly®",
+       "Database migration steps"
+      ],
+      "text": "To migrate a Redis database to Aiven for Dragonfly:\n\n1. Log in to the `Aiven Console <https://console.aiven.io/>`_ and select the Aiven for Dragonfly service to which you want to migrate your Redis database.\n2. Navigate to **Service settings** from the sidebar.\n3. Scroll to the **Service management** section and use the ellipsis to view additional menu options.\n4. Select **Import database** to initiate the import process."
+     },
+     {
+      "source": "docs/products/dragonfly/howto/migrate-ext-redis-df-console.rst",
+      "headings": [
+       "Migrate external Redis®* databases to Aiven for Dragonfly®",
+       "Compatibility overview"
+      ],
+      "text": "Before migrating an external Redis database to Aiven for Dragonfly, carefully review your current Redis setup.\n\n* **Review database setup:** Examine your Redis database's data structures, storage patterns, and configurations.Identify any unique features, custom settings, and specific configurations.\n\n* **API compatibility:** While Dragonfly closely mirrors Redis API commands, there may be variations, especially with newer versions of Redis. For detailed insights on command compatibility, refer to the `Dragonfly API compatibility documentation <https://www.dragonflydb.io/docs/command-reference/compatibility>`_."
+     },
+     {
+      "source": "docs/products/dragonfly/howto/migrate-aiven-redis-df-console.rst",
+      "headings": [
+       "Migrate Aiven for Redis®* to Aiven for Dragonfly®",
+       "Database migration steps"
+      ],
+      "text": "1.  Log in to the `Aiven Console <https://console.aiven.io/>`_ and select the Aiven for Dragonfly service to which you want to migrate your Redis database.\n2. Navigate to **Service settings** from the sidebar.\n3. Scroll to the **Service management** section and use the ellipsis to view additional menu options.\n4. Select **Import database** to initiate the import process."
+     },
+     {
+      "source": "docs/products/dragonfly/howto/connect-python.rst",
+      "headings": [
+       "Connect with Python",
+       "Pre-requisites"
+      ],
+      "text": "Install the ``redis-py`` library:\n\n.. code::\n\n   pip install redis"
+     },
+     {
+      "source": "docs/products/dragonfly/howto/connect-go.rst",
+      "headings": [
+       "Connect with Go",
+       "Pre-requisites"
+      ],
+      "text": "First, install the ``go-redis/redis`` library:\n\n.. code::\n\n    go get github.com/go-redis/redis/v8"
+     },
+     {
+      "source": "docs/products/dragonfly/howto/connect-node.rst",
+      "headings": [
+       "Connect with NodeJS",
+       "Pre-requisites"
+      ],
+      "text": "Install the ``ioredis`` library:\n\n.. code::\n\n   npm install --save ioredis"
+     },
+     {
+      "source": "docs/products/dragonfly/howto/connect-redis-cli.rst",
+      "headings": [
+       "Connect with redis-cli",
+       "Variables"
+      ],
+      "text": "Replace the following placeholders in the code sample with the appropriate values:\n\n==================      =============================================================\nVariable                Description\n==================      =============================================================\n``DRAGONFLY_URI``       URL for the Dragonfly connection\n==================      ============================================================="
+     },
+     {
+      "source": "docs/products/dragonfly/concepts/overview.rst",
+      "headings": [
+       "Aiven for Dragonfly® overview"
+      ],
+      "text": "Aiven for Dragonfly is an advanced, **high-scale, and Redis®* compatible in-memory database service** that can be deployed in your preferred cloud environment. It provides lightning-fast data storage and retrieval capabilities, making it ideal for businesses that handle large-scale data operations.\n\n.. important:: \n    Aiven for Dragonfly® is currently a :doc:`limited availability </docs/platform/concepts/beta_services>` service. If you are interested in exploring this offering, reach out to our sales team at sales@Aiven.io for more information and access.\n\nDragonfly is designed to overcome the limitations of Redis Open Source Software (Redis OSS), especially under high-load conditions. While renowned for its speed and adaptability as an in-memory data repository, Redis encounters limitations when handling large-scale data management and achieving high throughput. Dragonfly addresses these challenges by enabling vertical scaling, optimizing hardware resources, and supporting larger memory footprints.\n\nWith Aiven for Dragonfly, businesses can handle workloads exceeding 1TB with more than 10 times the throughput performance of Redis OSS, along with reduced latency. This makes it an ideal solution for enterprises with growing data needs."
+     },
+     {
+      "source": "docs/products/dragonfly/howto/connect-python.rst",
+      "headings": [
+       "Connect with Python",
+       "Variables"
+      ],
+      "text": "Replace the following placeholders in the code sample with the appropriate values:\n\n==================      =============================================================\nVariable                Description\n==================      =============================================================\n``DRAGONFLY_URI``       URL for the Dragonfly connection\n==================      ============================================================="
+     },
+     {
+      "source": "docs/products/dragonfly/howto/connect-go.rst",
+      "headings": [
+       "Connect with Go",
+       "Variables"
+      ],
+      "text": "These are the placeholders you will need to replace in the code sample:\n\n==================      =============================================================\nVariable                Description\n==================      =============================================================\n``DRAGONFLY_URI``       URL for the Dragonfly® connection\n==================      ============================================================="
+     },
+     {
+      "source": "docs/products/dragonfly/howto/connect-node.rst",
+      "headings": [
+       "Connect with NodeJS",
+       "Variables"
+      ],
+      "text": "Replace the following placeholders in the code sample with the appropriate values:\n\n==================      =============================================================\nVariable                Description\n==================      =============================================================\n``DRAGONFLY_URI``       URL for the Dragonfly connection\n==================      ============================================================="
+     }
+    ],
+    "ms": 5772,
+    "input_tokens": 24391,
+    "output_tokens": 619,
+    "plan_used": 0.09
+   },
+   "verdict": {
+    "facts": [],
+    "unsupported": [],
+    "declined": true
+   },
+   "score": 1.0,
+   "correct": true,
+   "evidence_seen": false,
+   "failure": null
+  }
+ ]
+}

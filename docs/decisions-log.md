@@ -134,4 +134,7 @@ The index now has 4,336 chunks; earlier entries name older counts. The golden sc
   not state. In groups 1 and 2 this never happened, which shows how little 20 questions can tell.
 - The run stopped after 80 answers at the 5-hour limit of the Claude plan, and continued with the other 20
   after the reset. No finished answer was asked again.
-- Nothing was changed because of these results. Cost if wrong: a known weakness ships, and is stated.
+- One thing was changed because of these results: the instruction that the server gives to Claude. It only
+  spoke of gaps, not of extra tips around a right answer. Groups 3 and 4 were asked before and after: answers
+  with undocumented details went from 6 of 20 to 2, the mean from 0.93 to 0.96. One answer left out a fact
+  that it had given before. Search is unchanged since the freeze. Cost if wrong: somewhat shorter answers.

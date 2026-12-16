@@ -179,8 +179,10 @@ Claude Opus checked each answer against the docs.
 | Answers with a detail that the docs do not state | **22 of 100** |
 | Mean score, where such details cost points | 0.92 |
 
-So the answers are right, but about one in five adds something from Claude's own knowledge without saying so,
-although the server asks it not to.
+So the answers are right, but about one in five added something from Claude's own knowledge without saying so.
+After this run I made the server's instruction about that clearer. On 20 other questions, such answers went
+from 6 to 2, and one answer left out an expected fact. That is a small sample, and I did not ask the held-out
+questions again.
 
 Know this about the numbers: models wrote all questions and judged the answers. Fresh agents that had not
 seen the code wrote the held-out set, but the agent that built the search wrote the golden one, and no person

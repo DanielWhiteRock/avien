@@ -33,9 +33,50 @@ Scored by a judge from 0 to 1.
 
 | Time | Commit | Set | Label | Mean score | Correct |
 |---|---|---|---|---|---|
+| 2026-12-16 14:07 | `c7a8eae-dirty` | group-4 | after-instruction | 1.00 | 10 of 10 |
+| 2026-12-16 14:06 | `c7a8eae-dirty` | group-3 | after-instruction | 0.93 | 7 of 10 |
+| 2026-12-16 14:05 | `c7a8eae` | group-4 | before-instruction | 0.95 | 8 of 10 |
+| 2026-12-16 14:04 | `c7a8eae` | group-3 | before-instruction | 0.90 | 6 of 10 |
 | 2026-12-16 14:03 | `2830123` | heldout | first_pass | 0.92 | 78 of 100 |
 | 2026-12-16 12:27 | `daab866` | group-2 | first-run | 1.00 | 10 of 10 |
 | 2026-12-16 12:25 | `daab866` | group-1 | first-run | 1.00 | 10 of 10 |
+
+### group-3-03: I got an alert that a shard in my Aiven for OpenSearch index is too large. Losing old logs is fine for us, so how can I get rid of documents older than five days to shrink it?
+
+- missing: The records are deleted permanently (Answer never says the deletion is permanent.)
+
+### group-3-04: How do I point Aiven for Grafana at our company SMTP server from the command line so it can send invites and alert emails?
+
+- not supported: skip_verify may be needed if the company SMTP server uses an internal CA
+
+### group-3-08: In Aiven for ClickHouse, how can I quickly query a public CSV file sitting in an S3 bucket without creating a table for it first?
+
+- not supported: Without credentials, the format and column types can be passed as s3(url, format, structure); the passages only show this form with credentials.
+
+### group-4-05: I gave my Aiven for InfluxDB service a bad name when I created it. Can I rename it now?
+
+- not supported: Once the fork is running and clients use it, you can delete the original service.
+
+### group-4-09: Our app opens thousands of connections to Aiven for PostgreSQL. If we go through the connection pooler, does every client connection still get its own backend process on the server?
+
+- not supported: Transaction mode breaks session state and some prepared-statement usage (specific examples not in passages)
+
+### group-3-02: My Grafana dashboards run GROUP BY time() queries over long ranges on Aiven for InfluxDB. Is there a setting that caps how many time buckets one query can process, and what is it set to by default?
+
+- not supported: Queries that would exceed max_select_buckets will be rejected
+
+### group-3-03: I got an alert that a shard in my Aiven for OpenSearch index is too large. Losing old logs is fine for us, so how can I get rid of documents older than five days to shrink it?
+
+- not supported: The query can be run from OpenSearch Dashboards Dev Tools or with curl against the service URI
+- not supported: Retention patterns that delete whole indices are much cheaper than deleting documents
+
+### group-3-06: Which SASL mechanisms can my clients use to log in to Aiven for Apache Kafka?
+
+- not supported: SASL is off by default.
+
+### group-3-08: In Aiven for ClickHouse, how can I quickly query a public CSV file sitting in an S3 bucket without creating a table for it first?
+
+- not supported: s3Cluster spreads the read across the cluster nodes, suited to large files
 
 ### heldout-004: I've been analysing slow queries on my Postgres service with pg_stat_statements and want to throw away the statistics gathered so far and start over. What do I run?
 

@@ -1,0 +1,1593 @@
+{
+ "set_name": "group-4",
+ "commit": "c7a8eae-dirty",
+ "label": "after-instruction",
+ "created_at": "2026-12-16T14:07:01Z",
+ "config": {
+  "engine": "claude-sonnet-5-5",
+  "judge": "claude-opus-5-5, judge_v1",
+  "correct_from": 0.9
+ },
+ "mean_score": 1.0,
+ "correct": {
+  "value": 1.0,
+  "low": 0.7224671969739421,
+  "high": 0.9999999999999999,
+  "total": 10
+ },
+ "failed": 0,
+ "outcomes": [
+  {
+   "question": {
+    "id": "group-4-01",
+    "question": "Our migration into Aiven for PostgreSQL is done. How do I clear the migration settings off the destination service with the CLI?",
+    "kind": "cli",
+    "product": "postgresql",
+    "answerable": true,
+    "evidence": [
+     {
+      "uri": "docs/products/postgresql/reference/advanced-params.rst",
+      "quote": "Removes the migration option."
+     },
+     {
+      "uri": "docs/products/postgresql/howto/migrate-aiven-db-migrate.rst",
+      "quote": "avn service update --project PROJECT_NAME --remove-option migration DEST_PG_NAME"
+     }
+    ],
+    "key_facts": [
+     "Run avn service update with --remove-option migration on the service"
+    ],
+    "author": "fresh agent",
+    "reviewed_by": null
+   },
+   "answer": {
+    "text": "Use `avn service update` with `--remove-option migration`:\n\n```bash\navn service update --project PROJECT_NAME --remove-option migration DEST_PG_NAME\n```\n\n`DEST_PG_NAME` is your destination Aiven for PostgreSQL service. (Source: `docs/products/postgresql/howto/migrate-aiven-db-migrate.rst`. The option is also listed in `docs/products/postgresql/reference/advanced-params.rst`.)\n\n**Check the migration state first.** Removing the configuration can leave the destination cluster inconsistent unless the migration is in one of these states:\n- `done`, if you used `pg_dump`.\n- `syncing`, if you used logical replication.\n\nDon't run the command while the migration is `running`. Both methods are still copying data from the source to the destination at that point.\n\n**What the command does:**\n- It removes all logical replication-related objects from both the source and destination clusters.\n- With logical replication, it also stops the replication.\n- With `pg_dump`, it has no effect, because that migration is a one-time operation.\n\nThe docs also say that once a migration has completed successfully, you should remove any unused replication slots. They don't give a command for that.\n\nTo check the state before removing the settings, the CLI has `avn service migration-status`. The passage I found for it only says \"Get migration status\", so I haven't confirmed its exact usage.",
+    "searches": [
+     "remove migration settings from Aiven for PostgreSQL destination service CLI after migration completed",
+     "avn service update --remove-option migration"
+    ],
+    "seen": [
+     {
+      "source": "docs/products/postgresql/howto/migrate-aiven-db-migrate.rst",
+      "headings": [
+       "Migrate to Aiven for PostgreSQL® with aiven-db-migrate",
+       "Perform the migration with aiven-db-migrate",
+       "Stop the migration process using the Aiven CLI"
+      ],
+      "text": "Once the migration is finished, you can stop the related process using the :doc:`/docs/tools/cli`.\n\n.. Warning::\n\n    Make sure your migration process is in one of the following state when triggering the removal: \n        \n    * ``done`` if using ``pg_dump``\n    * ``syncing`` if using logical replication\n    \n    Otherwise, removing a migration configuration can leave the destination cluster in an inconsistent state. \n    \nThe migration process can be stopped with:\n\n.. code:: bash\n\n    avn service update --project PROJECT_NAME --remove-option migration DEST_PG_NAME\n\n\nThe above command removes all logical replication-related objects from both source and destination cluster. \nIf using logical replication, the process stops it. It has no effect for the ``pg_dump`` method as it is a one-time operation.\n    \n.. Warning::\n\n    Don't stop the migration process while it is ``running`` state since both the logical replication and ``pg-dump``/``pg-restore`` methods are copying data from the source to the destination cluster.\n    \n    Once migration is completed successfully, unused replication slots should be removed.\n\nThe migration using ``aiven-db-migrate`` can also be :doc:`performed in Python <run-aiven-db-migrate-python>` without requiring the Aiven CLI."
+     },
+     {
+      "source": "docs/products/mysql/howto/migrate-from-external-mysql.rst",
+      "headings": [
+       "Migrate to Aiven for MySQL from an external MySQL",
+       "Stop the replication"
+      ],
+      "text": "If you reach a point where you no longer need the ongoing replication to happen, you can remove the configuration from the destination service via the ``avn service update`` :ref:`Aiven CLI command <avn-cli-service-update>`:\n\n.. code::\n\n   avn service update --project PROJECT_NAME --remove-option migration DEST_NAME"
+     },
+     {
+      "source": "docs/products/redis/howto/migrate-aiven-redis.rst",
+      "headings": [
+       "Migrate from Redis®* to Aiven for Redis®* using the CLI",
+       "Remove migration from configuration"
+      ],
+      "text": "Migration is one-time operation - once the status is ``done``, the migration cannot be restarted. If you need to run migration again, you should first remove it from the configuration, and then configure it again:\n\n.. code::\n  \n   avn service update --project test --remove-option migration redis"
+     },
+     {
+      "source": "docs/products/postgresql/howto/migrate-pg-dump-restore.rst",
+      "headings": [
+       "Migrate to Aiven for PostgreSQL® with pg_dump and pg_restore",
+       "Variables"
+      ],
+      "text": "====================      =======================================================================================\nVariable                  Description\n====================      =======================================================================================\n``SRC_SERVICE_URI``       Service URI for the source PostgreSQL connection\n``DUMP_FOLDER``           Local Folder used to store the source database dump files\n``DEST_PG_NAME``          Name of the destination Aiven for PostgreSQL service\n``DEST_PG_PLAN``          Aiven plan for the destination Aiven for PostgreSQL service\n``DEST_SERVICE_URI``      Service URI for the destination PostgreSQL connection, available from the Aiven Console\n====================      ======================================================================================="
+     },
+     {
+      "source": "docs/products/postgresql/howto/migrate-aiven-db-migrate.rst",
+      "headings": [
+       "Migrate to Aiven for PostgreSQL® with aiven-db-migrate",
+       "Perform the migration with aiven-db-migrate",
+       "Run aiven-db-migrate using the Aiven CLI"
+      ],
+      "text": "You can initiate a migration to an Aiven for PostgreSQL® service with the :doc:`/docs/tools/cli` and the following command, substituting the placeholders accordingly:\n\n.. code:: bash\n\n    avn service update --project PROJECT_NAME -c migration.host=SRC_HOSTNAME   \\\n        -c migration.port=SRC_PORT                                             \\\n        -c migration.ssl=true                                                  \\\n        -c migration.username=SRC_USERNAME                                     \\\n        -c migration.password=SRC_PASSWORD                                     \\\n        -c migration.dbname=DST_DBNAME                                         \\\n        -c migration.ignore_dbs=DB_TO_SKIP                                     \\\n        DEST_PG_NAME\n\n.. Note::\n\n    Using avn CLI shows limited status output, to troubleshoot failures please run ``aiven-db-migrate`` :doc:`directly from Python <run-aiven-db-migrate-python>`."
+     },
+     {
+      "source": "docs/products/postgresql/howto/migrate-aiven-db-migrate.rst",
+      "headings": [
+       "Migrate to Aiven for PostgreSQL® with aiven-db-migrate",
+       "Variables"
+      ],
+      "text": "The following variables need to be substituted in the ``aiven-db-migrate`` calls\n\n==================      =======================================================================\nVariable                Description\n==================      =======================================================================\n``SRC_USERNAME``        Username for source PostgreSQL connection\n``SRC_PASSWORD``        Password for source PostgreSQL connection\n``SRC_HOSTNAME``        Hostname for source PostgreSQL connection\n``SRC_PORT``            Port for source PostgreSQL connection\n``DEST_PG_NAME``        Destination Aiven for PostgreSQL service name\n``DST_DBNAME``          Bootstrap database name for destination PostgreSQL connection\n``DB_TO_SKIP``          Comma separated list of database names for which to skip the migrations\n==================      ======================================================================="
+     },
+     {
+      "source": "docs/products/postgresql/howto/migrate-db-to-aiven-via-console.rst",
+      "headings": [
+       "Migrate PostgreSQL® databases to Aiven using the console"
+      ],
+      "text": "You can migrate PostgreSQL® databases to Aiven using either :doc:`CLI </docs/products/postgresql/howto/migrate-aiven-db-migrate>` (``aiven-db-migrate``) or `Aiven Console <https://console.aiven.io/>`_. This article addresses the latter scenario by providing guidelines on how to use `Aiven Console <https://console.aiven.io/>`_ to migrate PostgreSQL databases to the Aiven platform.\n\n.. seealso::\n\n    For the other migration method (using ``aiven-db-migrate``), see :doc:`Migrate to Aiven for PostgreSQL® with aiven-db-migrate </docs/products/postgresql/howto/migrate-aiven-db-migrate>`."
+     },
+     {
+      "source": "docs/products/postgresql/howto/migrate-db-to-aiven-via-console.rst",
+      "headings": [
+       "Migrate PostgreSQL® databases to Aiven using the console",
+       "About migrating via console"
+      ],
+      "text": "The console migration tool enables you to migrate PostgreSQL databases to managed PostgreSQL clusters in your Aiven organization. You can migrate the following:\n\n* Existing on-premise PostgreSQL databases\n* Cloud-hosted PostgreSQL databases\n* Managed PostgreSQL database clusters on Aiven.\n\nWith the console migration tool, you can migrate your data using either the :ref:`continuous migration method <pg-continuous-migration>` (default and recommended) or the :ref:`one-time snapshot method <pg-dump-migration>` (``pg_dump``)."
+     },
+     {
+      "source": "docs/products/redis/howto/migrate-aiven-redis.rst",
+      "headings": [
+       "Migrate from Redis®* to Aiven for Redis®* using the CLI",
+       "Remove migration from configuration"
+      ],
+      "text": "Migration is one-time operation - once the status is ``done``, the migration cannot be restarted. If you need to run migration again, you should first remove it from the configuration, and then configure it again:\n\n.. code::\n  \n   avn service update --project test --remove-option migration redis"
+     },
+     {
+      "source": "docs/products/mysql/howto/migrate-from-external-mysql.rst",
+      "headings": [
+       "Migrate to Aiven for MySQL from an external MySQL",
+       "Stop the replication"
+      ],
+      "text": "If you reach a point where you no longer need the ongoing replication to happen, you can remove the configuration from the destination service via the ``avn service update`` :ref:`Aiven CLI command <avn-cli-service-update>`:\n\n.. code::\n\n   avn service update --project PROJECT_NAME --remove-option migration DEST_NAME"
+     },
+     {
+      "source": "docs/products/redis/howto/migrate-aiven-redis.rst",
+      "headings": [
+       "Migrate from Redis®* to Aiven for Redis®* using the CLI",
+       "Create a service and perform the migration"
+      ],
+      "text": "1. Check the Aiven configuration options and Redis connection details:\n\n   - For Aiven configuration options, type:\n\n     .. code::\n      \n         avn service types -v\n\n         ...\n         Service type 'redis' options:\n         ...\n         Remove migration\n             => --remove-option migration\n         Hostname or IP address of the server where to migrate data from \n             => -c migration.host=<string>\n         Password for authentication with the server where to migrate data from\n             => -c migration.password=<string>\n         Port number of the server where to migrate data from\n             => -c migration.port=<integer>\n         The server where to migrate data from is secured with SSL\n             => -c migration.ssl=<boolean>  (default=True)\n         User name for authentication with the server where to migrate data from\n             => -c migration.username=<string>\n\n   - for the VPC information, type:\n   \n     .. code::\n\n         avn vpc list --project test\n\n         PROJECT_VPC_ID                        CLOUD_NAME     ...\n         ====================================  =============\n         40ddf681-0e89-4bce-bd89-25e246047731  aws-eu-west-1\n\n     .. Note::\n          Here are your required values for the hostname, port and password of the source Redis service, as well as the VPD ID and cloud name. \n\n2. Create the Aiven for Redis service (if you don't have one yet), and migrate:"
+     },
+     {
+      "source": "docs/products/postgresql/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for PostgreSQL®",
+       "Migration parameters"
+      ],
+      "text": ".. list-table::\n  :header-rows: 1\n\n  * - Parameter\n    - Value Type\n    - Description\n  * - ``--remove-option migration``\n    -\n    - Removes the migration option.\n  * - ``migration.dbname``\n    - string\n    - The database name for bootstrapping the initial connection.\n  * - ``migration.host``\n    - string\n    - The hostname or IP address of the server to migrate data from.\n  * - ``migration.ignore_dbs``\n    - string\n    - The comma-separated list of databases which should be ignored during migration (only supported by MySQL at the moment).\n  * - ``migration.password``\n    - string\n    - The password for server authentication to migrate data from.\n  * - ``migration.port``\n    - integer\n    - The port number of the server to migrate data from.\n  * - ``migration.ssl``\n    - boolean\n    - ``True`` if the server to migrate data from is secured with SSL.\n  * - ``migration.username``\n    - string\n    - The user name for server authentication to migrate data from."
+     },
+     {
+      "source": "docs/products/postgresql/howto/migrate-aiven-db-migrate.rst",
+      "headings": [
+       "Migrate to Aiven for PostgreSQL® with aiven-db-migrate",
+       "Perform the migration with aiven-db-migrate",
+       "Stop the migration process using the Aiven CLI"
+      ],
+      "text": "Once the migration is finished, you can stop the related process using the :doc:`/docs/tools/cli`.\n\n.. Warning::\n\n    Make sure your migration process is in one of the following state when triggering the removal: \n        \n    * ``done`` if using ``pg_dump``\n    * ``syncing`` if using logical replication\n    \n    Otherwise, removing a migration configuration can leave the destination cluster in an inconsistent state. \n    \nThe migration process can be stopped with:\n\n.. code:: bash\n\n    avn service update --project PROJECT_NAME --remove-option migration DEST_PG_NAME\n\n\nThe above command removes all logical replication-related objects from both source and destination cluster. \nIf using logical replication, the process stops it. It has no effect for the ``pg_dump`` method as it is a one-time operation.\n    \n.. Warning::\n\n    Don't stop the migration process while it is ``running`` state since both the logical replication and ``pg-dump``/``pg-restore`` methods are copying data from the source to the destination cluster.\n    \n    Once migration is completed successfully, unused replication slots should be removed.\n\nThe migration using ``aiven-db-migrate`` can also be :doc:`performed in Python <run-aiven-db-migrate-python>` without requiring the Aiven CLI."
+     },
+     {
+      "source": "docs/tools/cli/service.rst",
+      "headings": [
+       "avn service",
+       "Manage service details",
+       "avn service migration-status"
+      ],
+      "text": "Get migration status"
+     },
+     {
+      "source": "docs/tools/cli/service.rst",
+      "headings": [
+       "avn service",
+       "Manage service details",
+       "avn service update"
+      ],
+      "text": "Updates the settings for an Aiven service.\n\n.. list-table::\n  :header-rows: 1\n  :align: left\n\n  * - Parameter\n    - Information\n  * - ``service_name``\n    - The name of the service\n  * - ``--cloud``\n    - The name of the cloud region where to deploy the service; check :ref:`avn-cloud-list <avn-cloud-list>`.\n  * - ``-c KEY=VALUE``\n    - Apply a configuration setting. Run ``avn service types -v`` to view available values.\n  * - ``--disk-space-gib``\n    - Total amount of disk space for data storage (GiB)\n  * - ``--plan``\n    - Aiven subscription plan name. See :ref:`avn_service_plan <avn-service-plan>`.\n  * - ``--power-on``\n    - Power on the service\n  * - ``--power-off``\n    - Power off the service\n  * - ``--maintenance-dow``\n    - Set the automatic maintenance window's day of the week (possible values ``monday``, ``tuesday``, ``wednesday``, ``thursday``, ``friday``, ``saturday``, ``sunday``, ``never``)\n  * - ``--maintenance-time``\n    - Set the automatic maintenance window's start time (``HH:MM:SS``)\n  * - ``--enable-termination-protection``\n    - Enable termination protection\n  * - ``--disable-termination-protection``\n    - Disable termination protection\n  * - ``--project-vpc-id``\n    - The ID of the project VPC to use for the service. The cloud of the project's VPC must match the service's cloud.\n  * - ``--no-project-vpc``\n    - The service will not use any VPC\n  * - ``--force``\n    - Force the action without requiring confirmation\n\n**Example:** Update the service named ``demo-pg``, move it to ``azure-germany-north`` region and enable termination protection.\n\n.. code::\n\n    avn service update demo-pg        \\\n      --cloud azure-germany-north     \\\n      --enable-termination-protection\n\n\n**Example:** Update the service named ``big-service`` to scale it down to the ``Business-4`` plan.\n\n.. code::\n\n    avn service update big-service        \\\n      --plan business-4     \n\n**Example:** Update the service named ``secure-database`` to only accept connections from the range ``10.0.1.0/24`` and the IP ``10.25.10.12``.\n\n.. code::"
+     },
+     {
+      "source": "docs/tools/cli/service/tags.rst",
+      "headings": [
+       "avn service tags",
+       "Manage service tags",
+       "avn service tags update"
+      ],
+      "text": "Update tags associated with an Aiven service.\n\n.. list-table::\n  :header-rows: 1\n  :align: left\n\n  * - Parameter\n    - Information\n  * - ``service_name``\n    - The name of the service\n  * - ``--add-tag``\n    - The service tag to add, in the format ``KEY=VALUE``\n  * - ``--remove-tag``\n    - The service tag key to remove\n\n**Example:** in the ``demo-kafka`` Aiven service, modify the following:\n\n* add the tag with key ``scope`` and value ``userclicks``\n* add the tag with key ``bu`` and value ``emea``\n* remove the tag with key ``team``\n\n.. code::\n\n    avn service tags update demo-kafka  \\\n        --add-tag scope=userclicks      \\\n        --add-tag bu=emea               \\\n        --remove-tag team=frontend"
+     }
+    ],
+    "ms": 5183,
+    "input_tokens": 18485,
+    "output_tokens": 595,
+    "plan_used": 0.09
+   },
+   "verdict": {
+    "facts": [
+     {
+      "fact": "Run avn service update with --remove-option migration on the service",
+      "state": "stated",
+      "why": "Answer gives avn service update --remove-option migration DEST_PG_NAME."
+     }
+    ],
+    "unsupported": [],
+    "declined": false
+   },
+   "score": 1.0,
+   "correct": true,
+   "evidence_seen": true,
+   "failure": null
+  },
+  {
+   "question": {
+    "id": "group-4-02",
+    "question": "My Aiven for Redis service runs inside a project VPC. Is there a setting that lets a Prometheus server on the public internet reach the service's Prometheus endpoint?",
+    "kind": "parameter",
+    "product": "redis",
+    "answerable": true,
+    "evidence": [
+     {
+      "uri": "docs/products/cassandra/reference/advanced-params.rst",
+      "quote": "Allow clients to connect to prometheus from the public internet for service nodes that are in a project VPC or another type of private network"
+     },
+     {
+      "uri": "docs/products/clickhouse/reference/advanced-params.rst",
+      "quote": "Allow clients to connect to prometheus from the public internet for service nodes that are in a project VPC or another type of private network"
+     },
+     {
+      "uri": "docs/products/kafka/kafka-connect/reference/advanced-params.rst",
+      "quote": "Allow clients to connect to prometheus from the public internet for service nodes that are in a project VPC or another type of private network"
+     },
+     {
+      "uri": "docs/products/kafka/reference/advanced-params.rst",
+      "quote": "Allow clients to connect to prometheus from the public internet for service nodes that are in a project VPC or another type of private network"
+     },
+     {
+      "uri": "docs/products/mysql/reference/advanced-params.rst",
+      "quote": "Allow clients to connect to prometheus from the public internet for service nodes that are in a project VPC or another type of private network"
+     },
+     {
+      "uri": "docs/products/opensearch/reference/advanced-params.rst",
+      "quote": "Allow clients to connect to prometheus from the public internet for service nodes that are in a project VPC or another type of private network"
+     },
+     {
+      "uri": "docs/products/redis/reference/advanced-params.rst",
+      "quote": "Allow clients to connect to prometheus from the public internet for service nodes that are in a project VPC or another type of private network"
+     }
+    ],
+    "key_facts": [
+     "Yes: the public_access.prometheus boolean setting allows connections to Prometheus from the public internet for nodes in a project VPC or other private network"
+    ],
+    "author": "fresh agent",
+    "reviewed_by": null
+   },
+   "answer": {
+    "text": "Yes. Aiven for Redis has an advanced parameter, `public_access.prometheus`. It is a boolean, and the docs describe it as: \"Allow clients to connect to prometheus from the public internet for service nodes that are in a project VPC or another type of private network\" (`docs/products/redis/reference/advanced-params.rst`).\n\nTo enable it in the Aiven Console (`docs/platform/howto/integrations/prometheus-metrics.rst`):\n\n1. Open your project and select the Redis service.\n2. Click **Service settings** in the sidebar.\n3. In the **Cloud and network** section, open the actions (**...**) menu.\n4. Choose **More network configurations**.\n5. In the **Network configuration** window, select **Add configuration options**.\n6. Search for `public_access.prometheus` and enable it.\n7. Click **Save configuration**.\n\nThe docs don't say whether you can restrict access to specific source IPs. I'd check that separately before exposing the endpoint.",
+    "searches": [
+     "Prometheus endpoint access from public internet for service in project VPC",
+     "public_access prometheus Aiven for Redis VPC"
+    ],
+    "seen": [
+     {
+      "source": "docs/products/clickhouse/reference/advanced-params.rst",
+      "headings": [
+       "List of advanced parameters",
+       "public_access",
+       "prometheus"
+      ],
+      "text": "*boolean*\n\n**Allow clients to connect to prometheus from the public internet for service nodes that are in a project VPC or another type of private network**"
+     },
+     {
+      "source": "docs/products/opensearch/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for OpenSearch®",
+       "public_access",
+       "prometheus"
+      ],
+      "text": "*boolean*\n\n**Allow clients to connect to prometheus from the public internet for service nodes that are in a project VPC or another type of private network**"
+     },
+     {
+      "source": "docs/products/kafka/kafka-connect/reference/advanced-params.rst",
+      "headings": [
+       "List of advanced parameters",
+       "public_access",
+       "prometheus"
+      ],
+      "text": "*boolean*\n\n**Allow clients to connect to prometheus from the public internet for service nodes that are in a project VPC or another type of private network**"
+     },
+     {
+      "source": "docs/products/redis/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Redis®*",
+       "public_access",
+       "prometheus"
+      ],
+      "text": "*boolean*\n\n**Allow clients to connect to prometheus from the public internet for service nodes that are in a project VPC or another type of private network**"
+     },
+     {
+      "source": "docs/products/mysql/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for MySQL",
+       "public_access",
+       "prometheus"
+      ],
+      "text": "*boolean*\n\n**Allow clients to connect to prometheus from the public internet for service nodes that are in a project VPC or another type of private network**"
+     },
+     {
+      "source": "docs/platform/howto/integrations/prometheus-metrics.rst",
+      "headings": [
+       "Use Prometheus with Aiven",
+       "Enable Prometheus",
+       "Accessing Prometheus in a VPC"
+      ],
+      "text": "If you use a VPC in your project, follow these steps to access Prometheus:\n\n1. Access `Aiven Console <https://console.aiven.io/>`_.\n\n2. Select your project, and select the service you want to monitor using Prometheus.\n\n3. Click **Service settings** from the sidebar. \n\n4. In the **Cloud and network** section, click on the actions (**...**) menu.\n\n5. Choose **More network configurations**.\n\n6. In the **Network configuration** window, select **Add configuration options**.\n\n7. Search for the ``public_access.prometheus`` property and enable it.\n\n8. Click **Save configuration**."
+     },
+     {
+      "source": "docs/products/kafka/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Apache Kafka®",
+       "public_access",
+       "prometheus"
+      ],
+      "text": "*boolean*\n\n**Allow clients to connect to prometheus from the public internet for service nodes that are in a project VPC or another type of private network**"
+     },
+     {
+      "source": "docs/products/cassandra/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Apache Cassandra®",
+       "public_access",
+       "prometheus"
+      ],
+      "text": "*boolean*\n\n**Allow clients to connect to prometheus from the public internet for service nodes that are in a project VPC or another type of private network**"
+     },
+     {
+      "source": "docs/products/cassandra/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Apache Cassandra®",
+       "public_access",
+       "prometheus"
+      ],
+      "text": "*boolean*\n\n**Allow clients to connect to prometheus from the public internet for service nodes that are in a project VPC or another type of private network**"
+     },
+     {
+      "source": "docs/products/redis/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Redis®*",
+       "public_access",
+       "prometheus"
+      ],
+      "text": "*boolean*\n\n**Allow clients to connect to prometheus from the public internet for service nodes that are in a project VPC or another type of private network**"
+     },
+     {
+      "source": "docs/products/redis/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Redis®*",
+       "public_access",
+       "redis"
+      ],
+      "text": "*boolean*\n\n**Allow clients to connect to redis from the public internet for service nodes that are in a project VPC or another type of private network**"
+     },
+     {
+      "source": "docs/products/redis/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Redis®*",
+       "public_access"
+      ],
+      "text": "*object*\n\n**Allow access to selected service ports from the public Internet**"
+     },
+     {
+      "source": "docs/products/mysql/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for MySQL",
+       "public_access",
+       "prometheus"
+      ],
+      "text": "*boolean*\n\n**Allow clients to connect to prometheus from the public internet for service nodes that are in a project VPC or another type of private network**"
+     },
+     {
+      "source": "docs/products/opensearch/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for OpenSearch®",
+       "public_access",
+       "prometheus"
+      ],
+      "text": "*boolean*\n\n**Allow clients to connect to prometheus from the public internet for service nodes that are in a project VPC or another type of private network**"
+     },
+     {
+      "source": "docs/products/kafka/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Apache Kafka®",
+       "public_access",
+       "prometheus"
+      ],
+      "text": "*boolean*\n\n**Allow clients to connect to prometheus from the public internet for service nodes that are in a project VPC or another type of private network**"
+     },
+     {
+      "source": "docs/products/grafana/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Grafana®",
+       "public_access"
+      ],
+      "text": "*object*\n\n**Allow access to selected service ports from the public Internet**"
+     }
+    ],
+    "ms": 4131,
+    "input_tokens": 14503,
+    "output_tokens": 471,
+    "plan_used": 0.09
+   },
+   "verdict": {
+    "facts": [
+     {
+      "fact": "Yes: the public_access.prometheus boolean setting allows connections to Prometheus from the public internet for nodes in a project VPC or other private network",
+      "state": "stated",
+      "why": "Answer names public_access.prometheus boolean allowing public internet access for VPC nodes."
+     }
+    ],
+    "unsupported": [],
+    "declined": false
+   },
+   "score": 1.0,
+   "correct": true,
+   "evidence_seen": true,
+   "failure": null
+  },
+  {
+   "question": {
+    "id": "group-4-03",
+    "question": "If the only node of my Startup-plan Aiven for Redis service is lost, what happens to the service and to the most recent writes?",
+    "kind": "concept",
+    "product": "redis",
+    "answerable": true,
+    "evidence": [
+     {
+      "uri": "docs/products/redis/concepts/high-availability-redis.rst",
+      "quote": "Losing the only node in the service triggers an automatic process of creating a new replacement node. The new node then restores its state from the latest available backup and resumes serving customers."
+     },
+     {
+      "uri": "docs/products/redis/concepts/high-availability-redis.rst",
+      "quote": "the service will be unavailable for the duration of the restore operation. All the write operations made since the last backup are lost."
+     }
+    ],
+    "key_facts": [
+     "A replacement node is created automatically and restored from the latest backup",
+     "The service is unavailable while the restore runs",
+     "Writes made since the last backup are lost"
+    ],
+    "author": "fresh agent",
+    "reviewed_by": null
+   },
+   "answer": {
+    "text": "**What happens to the service**\n\n- Aiven's monitoring detects the failed node and automatically creates a replacement node.\n- The new node restores its state from the latest available backup and then resumes serving clients.\n- The Startup plan has one node and no automatic failover. The service is unavailable while the restore runs.\n- The documents say the replacement time depends mainly on the cloud region and the amount of data to restore. That statement appears in the passage on multi-node plans.\n\nSources: `docs/products/redis/concepts/high-availability-redis.rst` (sections \"Single-node hobbyist and startup service plans\" and \"Failure handling\") and the plan table in the same file.\n\n**What happens to the most recent writes**\n\nAll writes made since the last backup are lost.\n\nThe documents give these details about backups:\n- Aiven for Redis backups are taken every 12 hours (`docs/platform/concepts/service_backups.rst`).\n- With `redis_persistence` set to `rdb`, Redis also does RDB dumps every 10 minutes if any key has changed. These dumps are also made on the backup schedule.\n- With `redis_persistence` set to `off`, no dumps or backups are made. Data can then be lost at any moment if the service restarts or powers off.\n- Aiven does not support AOF persistence for managed Redis.\n- The Startup plan keeps 1 day of backup history.\n\nThe documents don't say whether the 10-minute RDB dumps count as the \"latest available backup\" for this restore. They also don't say exactly how much data you would lose in practice.",
+    "searches": [
+     "Aiven for Redis Startup plan single node failure data loss recovery",
+     "Redis service node lost, new node created, backups restore, latest writes"
+    ],
+    "seen": [
+     {
+      "source": "docs/products/redis/concepts/high-availability-redis.rst",
+      "headings": [
+       "High availability in Aiven for Redis®*",
+       "Single-node hobbyist and startup service plans"
+      ],
+      "text": "Losing the only node in the service triggers an automatic process of creating a new replacement node. The new node then restores its state from the latest available backup and resumes serving customers.\n\nSince there was just a single node providing the service, the service  will be unavailable for the duration of the restore operation. All the write operations made since the last backup are lost."
+     },
+     {
+      "source": "docs/products/opensearch/concepts/high-availability-for-opensearch.rst",
+      "headings": [
+       "High availability in Aiven for OpenSearch®",
+       "Failure handling"
+      ],
+      "text": "**Minor failures**, such as service process crashes or temporary loss of network access, are handled by Aiven automatically in all plans without any major changes to the service deployment. The service automatically restores normal operation once the crashed process is automatically restarted or when the network access is restored.\n\n**Severe failures**, such as loss of a cluster node, require more drastic recovery measures. Aiven platform continuously monitors the health of every node in a cluster. When a node reports failures from its own self-diagnostics or when no response to a health check is returned, Aiven platform starts a replacement node. While the node is being replaced, client requests are rerouted to the other nodes that have replica shards. When the new node joins the cluster, it restores data from the existing nodes or from a backup if no old nodes can be reached anymore, and starts servicing requests when data restoration is completed."
+     },
+     {
+      "source": "docs/products/redis/concepts/high-availability-redis.rst",
+      "headings": [
+       "High availability in Aiven for Redis®*"
+      ],
+      "text": "Aiven for Redis®* is available on a variety of plans, offering different levels of high availability. The selected plan defines the features available, and a summary is provided in the table below:\n\n.. list-table::\n    :header-rows: 1\n    :widths: 20 20 30 30 10\n\n    * - Plan\n      - Node configuration\n      - High availability & failover features\n      - Backup features\n      - Backup history\n    * - **Hobbyist**\n      - Single-node\n      - Limited availability. No automatic failover.\n      - Single backup only for disaster recovery.\n      - N/A\n    * - **Startup**\n      - Single-node\n      - Limited availability. No automatic failover.\n      - Automatic backups to a remote location.\n      - 1 day\n    * - **Business**\n      - Two-node (primary + standby)\n      - High availability with automatic failover to a standby node if the primary fails.\n      - Automatic backups to a remote location.\n      - 3 days\n    * - **Premium**\n      - Three-node (primary + standby + standby)\n      - Enhanced high availability with automatic failover among multiple standby nodes if the primary fails.\n      - Automatic backups to a remote location.\n      - 13 days\n    * - **Custom**\n      - Custom configurations\n      - Custom high availability and failover features based on user requirements.\n      - Custom backup features based on user requirements.\n      - Custom based on user requirements\n\n\n\nCheck out our `Plans & Pricing <https://aiven.io/pricing?product=redis>`_ page for more information."
+     },
+     {
+      "source": "docs/products/redis/concepts/high-availability-redis.rst",
+      "headings": [
+       "High availability in Aiven for Redis®*",
+       "Failure handling"
+      ],
+      "text": "- **Minor failures**: Aiven automatically handles minor failures, such as service process crashes or temporary loss of network access, without any significant changes to the service deployment. In all plans, the service automatically restores regular operation by restarting crashed processes or restoring network access when available.\n- **Severe failures**: In case of severe hardware or software problems, such as losing an entire node, more drastic recovery measures are required. Aiven's monitoring infrastructure automatically detects a failing node when it reports problems with its self-diagnostics or stops communicating altogether. The monitoring infrastructure then schedules the creation of a new replacement node.\n\n\n.. Note::\n        In case of database failover, your service's **Service URI** remains the same—only the IP address changes to point to the new primary node."
+     },
+     {
+      "source": "docs/products/redis/concepts/high-availability-redis.rst",
+      "headings": [
+       "High availability in Aiven for Redis®*",
+       "Highly available business, premium, and custom service plans"
+      ],
+      "text": "If a standby Redis node fails, the primary node continues running normally, serving client applications without interruption. Once the replacement standby node is ready and synchronized with the primary, it begins real-time replication until the system stabilizes.\n\nWhen the failed node is a Redis primary, the combined information from the Aiven monitoring infrastructure and the standby node is used to make a failover decision. The standby node is promoted as the new primary and immediately serves clients. A new replacement node is automatically scheduled and becomes the new standby node.\n\nIf both the primary and standby nodes fail simultaneously, new nodes will be created automatically to take their place as the new primary and standby. However, this process involves some degree of data loss since the primary node is restored from the most recent backup available. Therefore, any writes made to the database since the last backup will be lost.\n\n.. Note::\n        The amount of time it takes to replace a failed node depends mainly on the used **cloud region** and the **amount of data** that needs to be restored. However, in the case of services with two or more node Business, Premium and Custom plans the surviving nodes will keep on serving clients even during the recreation of the other node. All of this is automatic and requires no administrator intervention."
+     },
+     {
+      "source": "docs/products/opensearch/concepts/high-availability-for-opensearch.rst",
+      "headings": [
+       "High availability in Aiven for OpenSearch®",
+       "Single-node Hobbyist and Startup service plans"
+      ],
+      "text": "Losing the only node from the service starts the automatic process of creating a new replacement node. The new node starts up, restores its state from the latest available backup and resumes serving customers.\nSince there was just a single node providing the service, the service will be unavailable for the duration of the restore operation. All the write operations made since the last backup are lost."
+     },
+     {
+      "source": "docs/products/postgresql/concepts/high-availability.rst",
+      "headings": [
+       "High availability",
+       "Failure handling"
+      ],
+      "text": "**Minor failures**, such as service process crashes or temporary loss of network access, are handled automatically by Aiven in all plans without any major changes to the service deployment. The service automatically restores normal operation once the crashed process is automatically restarted or when network access is restored.\n\n**Severe failures**, such as losing a node entirely in case of hardware or severe software problems, require drastic recovery measures. The Aiven monitoring infrastructure automatically detects a failing node both when the node starts reporting issues in the self-diagnostics or when stops communicating. In such cases, the monitoring infrastructure automatically schedules a new replacement node to be created.\n\n.. Note::\n    In the event of database failover, the **Service URI** of your service remains the same; only the IP address will change to point to the new primary node."
+     },
+     {
+      "source": "docs/products/postgresql/concepts/high-availability.rst",
+      "headings": [
+       "High availability",
+       "Single-node Hobbyist and Startup service plans"
+      ],
+      "text": "Hobbyist and Startup plans provide a single node; when it's lost, Aiven immediately starts the automatic process of creating a new replacement node. The new node starts up, restores its state from the latest available backup, and resumes serving customers.\n\nSince there is just a single node providing the service, the service is unavailable for the duration of the restoration. In addition, any write operations made since the backup of the latest :doc:`WAL </docs/products/postgresql/reference/terminology>` file are lost. Typically, this time window is limited to either five minutes of time or one :doc:`WAL </docs/products/postgresql/reference/terminology>` file.\n\nMore information about on PostgreSQL upgrade and failover procedures is available at :doc:`the dedicated page <upgrade-failover>`."
+     },
+     {
+      "source": "docs/products/redis/concepts/high-availability-redis.rst",
+      "headings": [
+       "High availability in Aiven for Redis®*",
+       "Single-node hobbyist and startup service plans"
+      ],
+      "text": "Losing the only node in the service triggers an automatic process of creating a new replacement node. The new node then restores its state from the latest available backup and resumes serving customers.\n\nSince there was just a single node providing the service, the service  will be unavailable for the duration of the restore operation. All the write operations made since the last backup are lost."
+     },
+     {
+      "source": "docs/products/redis/concepts/high-availability-redis.rst",
+      "headings": [
+       "High availability in Aiven for Redis®*",
+       "Highly available business, premium, and custom service plans"
+      ],
+      "text": "If a standby Redis node fails, the primary node continues running normally, serving client applications without interruption. Once the replacement standby node is ready and synchronized with the primary, it begins real-time replication until the system stabilizes.\n\nWhen the failed node is a Redis primary, the combined information from the Aiven monitoring infrastructure and the standby node is used to make a failover decision. The standby node is promoted as the new primary and immediately serves clients. A new replacement node is automatically scheduled and becomes the new standby node.\n\nIf both the primary and standby nodes fail simultaneously, new nodes will be created automatically to take their place as the new primary and standby. However, this process involves some degree of data loss since the primary node is restored from the most recent backup available. Therefore, any writes made to the database since the last backup will be lost.\n\n.. Note::\n        The amount of time it takes to replace a failed node depends mainly on the used **cloud region** and the **amount of data** that needs to be restored. However, in the case of services with two or more node Business, Premium and Custom plans the surviving nodes will keep on serving clients even during the recreation of the other node. All of this is automatic and requires no administrator intervention."
+     },
+     {
+      "source": "docs/products/dragonfly/concepts/ha-dragonfly.rst",
+      "headings": [
+       "High availability in Aiven for Dragonfly®",
+       "Single-node startup service plans"
+      ],
+      "text": "Losing the only node in the service triggers an automatic process of creating a new replacement node. The new node then restores its state from the latest available backup and resumes serving customers.\n\nSince there was just a single node providing the service, the service will be unavailable for the duration of the restore operation. All the write operations made since the last backup are lost."
+     },
+     {
+      "source": "docs/products/opensearch/concepts/high-availability-for-opensearch.rst",
+      "headings": [
+       "High availability in Aiven for OpenSearch®",
+       "Single-node Hobbyist and Startup service plans"
+      ],
+      "text": "Losing the only node from the service starts the automatic process of creating a new replacement node. The new node starts up, restores its state from the latest available backup and resumes serving customers.\nSince there was just a single node providing the service, the service will be unavailable for the duration of the restore operation. All the write operations made since the last backup are lost."
+     },
+     {
+      "source": "docs/products/postgresql/concepts/high-availability.rst",
+      "headings": [
+       "High availability",
+       "Single-node Hobbyist and Startup service plans"
+      ],
+      "text": "Hobbyist and Startup plans provide a single node; when it's lost, Aiven immediately starts the automatic process of creating a new replacement node. The new node starts up, restores its state from the latest available backup, and resumes serving customers.\n\nSince there is just a single node providing the service, the service is unavailable for the duration of the restoration. In addition, any write operations made since the backup of the latest :doc:`WAL </docs/products/postgresql/reference/terminology>` file are lost. Typically, this time window is limited to either five minutes of time or one :doc:`WAL </docs/products/postgresql/reference/terminology>` file.\n\nMore information about on PostgreSQL upgrade and failover procedures is available at :doc:`the dedicated page <upgrade-failover>`."
+     },
+     {
+      "source": "docs/products/redis/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Redis®*",
+       "redis_persistence"
+      ],
+      "text": "*string*\n\n**Redis persistence** When persistence is 'rdb', Redis does RDB dumps each 10 minutes if any key is changed. Also RDB dumps are done according to backup schedule for backup purposes. When persistence is 'off', no RDB dumps and backups are done, so data can be lost at any moment if service is restarted for any reason, or if service is powered off. Also service can't be forked."
+     },
+     {
+      "source": "docs/products/postgresql/concepts/high-availability.rst",
+      "headings": [
+       "High availability",
+       "Highly available Business and Premium service plans"
+      ],
+      "text": "When the failed node is a PostgreSQL **standby** node, the primary node keeps running normally and provides a normal service level to the client applications. Once the new replacement standby node is ready and synchronised with the primary node, it starts replicating the primary node in real time as the situation reverts back to normal.\n\nWhen the failed node is a PostgreSQL **primary** node, the combined information from the Aiven monitoring infrastructure and the standby node is used to make a failover decision. The standby node is then promoted as the new primary and immediately starts serving clients. A new replacement node is automatically scheduled and becomes the new standby node.\n\nIf all the **primary** and **standby nodes** fail at the same time, new nodes are automatically scheduled for creation to become the new primary and standby. The primary node is restored from the latest available backup, which could involve some degree of data loss. Any write operations made since the backup of the latest :doc:`WAL </docs/products/postgresql/reference/terminology>` file are lost. Typically, this time window is limited to either five minutes of time or one :doc:`WAL </docs/products/postgresql/reference/terminology>` file.\n\n.. Note::\n    The amount of time it takes to replace a failed node depends mainly on the selected cloud region and the amount of data to be restored. However, in the case of partial loss of the cluster, the surviving node keeps on serving clients even during the recreation of the other node. All of this is automatic and requires no administrator intervention.\n\n**Premium** plans operate in a similar way as **Business** plans. The main difference comes when one of the **standby** or **primary** nodes fails. Premium plans have an additional, redundant standby node available, providing platform availability even in the event of losing two nodes. In cases where the primary node fails, Aiven monitoring tool, using :doc:`PGLookout </docs/products/postgresql/reference/terminology>`, determines which of the standby nodes is the furthest along in replication (has the least potential for data loss) and does a controlled failover to that node.\n\n.. Note::"
+     },
+     {
+      "source": "docs/platform/concepts/service_backups.rst",
+      "headings": [
+       "Backups at Aiven",
+       "Backup profile per service",
+       "Aiven for Redis™*"
+      ],
+      "text": "Aiven for Redis backups are taken every 12 hours.\n\nFor persistence, Aiven supports Redis Database Backup (RDB).\n\nYou can control the persistence feature using ``redis_persistence`` under **Advanced configuration** in `Aiven Console <https://console.aiven.io/>`_ (the service's **Service settings** page):\n\n* When ``redis_persistence`` is set to ``rdb``, Redis does RDB dumps every 10 minutes if any key is changed. Also, RDB dumps are done according to the backup schedule for backup purposes.\n* When ``redis_persistence`` is ``off``, no RDB dumps or backups are done, so data can be lost at any moment if the service is restarted for any reason or if the service is powered off. This also means the service can't be forked.\n\n.. note::\n\n    AOF persistence is currently not supported by Aiven for the managed Redis service."
+     }
+    ],
+    "ms": 5870,
+    "input_tokens": 17892,
+    "output_tokens": 650,
+    "plan_used": 0.09
+   },
+   "verdict": {
+    "facts": [
+     {
+      "fact": "A replacement node is created automatically and restored from the latest backup",
+      "state": "stated",
+      "why": "Answer says replacement node is created automatically and restored from latest backup."
+     },
+     {
+      "fact": "The service is unavailable while the restore runs",
+      "state": "stated",
+      "why": "Answer says service is unavailable while the restore runs."
+     },
+     {
+      "fact": "Writes made since the last backup are lost",
+      "state": "stated",
+      "why": "Answer says all writes since the last backup are lost."
+     }
+    ],
+    "unsupported": [],
+    "declined": false
+   },
+   "score": 1.0,
+   "correct": true,
+   "evidence_seen": true,
+   "failure": null
+  },
+  {
+   "question": {
+    "id": "group-4-04",
+    "question": "I'm sending Aiven service metrics to AWS CloudWatch. Where do I choose which CloudWatch namespace they end up in?",
+    "kind": "how_to",
+    "product": "integrations",
+    "answerable": true,
+    "evidence": [
+     {
+      "uri": "docs/integrations/cloudwatch/cloudwatch-metrics.rst",
+      "quote": "**CloudWatch Namespace** where your metrics can be organized in different spaces."
+     },
+     {
+      "uri": "docs/integrations/cloudwatch.rst",
+      "quote": "You can specify the namespace where your metrics should be send or one will be created for you."
+     }
+    ],
+    "key_facts": [
+     "Set the CloudWatch Namespace field when creating the AWS CloudWatch Metrics integration endpoint"
+    ],
+    "author": "fresh agent",
+    "reviewed_by": null
+   },
+   "answer": {
+    "text": "You choose the namespace when you create the **AWS CloudWatch Metrics** integration endpoint. You don't set it on the individual service.\n\n1. In the Aiven web console, click **Integration endpoints**.\n2. Choose **AWS CloudWatch Metrics**, then **Add a new endpoint** or **Create new**.\n3. Fill in the **CloudWatch Namespace** field. The same form asks for the endpoint name, your AWS Access Key and Secret Key, and your AWS Region.\n4. Click **Create**.\n\nYou only do this once. When you enable the integration on a service, you pick the endpoint by name. That service's metrics then go to the endpoint's namespace.\n\nThe docs say you can specify the namespace or \"one will be created for you\". They don't say what name is generated if you leave the field empty.\n\nSources:\n- `docs/integrations/cloudwatch/cloudwatch-metrics.rst` (https://github.com/aiven/devportal/blob/9848c927b389232adede0edcf0a4b6d8acab0a63/docs/integrations/cloudwatch/cloudwatch-metrics.rst)\n- `docs/integrations/cloudwatch.rst` (https://github.com/aiven/devportal/blob/9848c927b389232adede0edcf0a4b6d8acab0a63/docs/integrations/cloudwatch.rst)",
+    "searches": [
+     "CloudWatch Metrics integration namespace"
+    ],
+    "seen": [
+     {
+      "source": "docs/integrations/cloudwatch/cloudwatch-metrics.rst",
+      "headings": [
+       "Send metrics to Amazon CloudWatch",
+       "Configure the integration"
+      ],
+      "text": "Your first step is to create the endpoint to be used between the Aiven service and the AWS CloudWatch. This setup only needs to be done once.\n\n1. Click **Integration endpoints** in the web console, then choose **AWS CloudWatch Metrics** and **Add a new endpoint** or **Create new**.\n\n.. image:: /images/integrations/aiven-integrations.png\n   :alt: Screenshot of Aiven Integrations\n\n2. Configure the settings for the new endpoint:\n\n   * **Endpoint name** is how you will refer to the AWS CloudWatch metrics integration when linking it to an Aiven service.\n  \n   * **CloudWatch Namespace** where your metrics can be organized in different spaces. \n  \n   * Your AWS credentials: **Access Key** and **Secret Key**.\n  \n   * Your AWS account **Region**.\n\n3. To save this endpoint, click in **Create**."
+     },
+     {
+      "source": "docs/integrations/cloudwatch/cloudwatch-metrics.rst",
+      "headings": [
+       "Send metrics to Amazon CloudWatch",
+       "Send metrics from an Aiven service to AWS CloudWatch"
+      ],
+      "text": "Follow the steps in this section for each of the services whose metrics should be sent to your AWS CloudWatch.\n\n1. From the **Overview** page of your service, select **Integrations** and choose the **Amazon CloudWatch Metrics** option.\n\n.. image:: /images/integrations/cloudwatch-overview-integrations.png\n   :alt: Screenshot of system integrations including AWS CloudWatch Metrics\n\n5. Choose the endpoint by the **Endpoint name** you created earlier from the dropdown and choose **Continue**.\n\n6. Customize which metrics you want to send to the CloudWatch. To do this, toggle a metric group or individual metric field.\n\n   .. image:: /images/integrations/cloudwatch-metrics-list.png\n      :alt: Screenshot of CloudWatch Metrics Aiven list\n\n7. Go to your AWS account and check the **CloudWatch** service. You can go to the **Metrics** section to see your Aiven service metrics data. It may take a few minutes until the data arrives.\n\n.. seealso:: Learn more about :doc:`/docs/integrations/cloudwatch`."
+     },
+     {
+      "source": "docs/integrations/cloudwatch/cloudwatch-metrics.rst",
+      "headings": [
+       "Send metrics to Amazon CloudWatch"
+      ],
+      "text": "Aiven enables you to send your service metrics to your `Amazon (AWS) CloudWatch <https://aws.amazon.com/cloudwatch/>`_. This article covers all the steps to enable this integration for your Aiven service."
+     },
+     {
+      "source": "docs/integrations/cloudwatch.rst",
+      "headings": [
+       "Amazon CloudWatch and Aiven",
+       "CloudWatch metrics"
+      ],
+      "text": "You can send the metrics from any or all of your Aiven services to CloudWatch. You can specify the namespace where your metrics should be send or one will be created for you. \n\nFind out :doc:`how to send your Aiven service metrics to AWS CloudWatch </docs/integrations/cloudwatch/cloudwatch-metrics>`."
+     },
+     {
+      "source": "docs/integrations/cloudwatch.rst",
+      "headings": [
+       "Amazon CloudWatch and Aiven"
+      ],
+      "text": "`Amazon CloudWatch (AWS) <https://aws.amazon.com/cloudwatch/>`_ is an AWS monitoring service that helps to observe your applications and infrastructure resources. Aiven provides integrations that enable you to include Aiven service data into Amazon CloudWatch metrics and logs."
+     },
+     {
+      "source": "docs/integrations.rst",
+      "headings": [
+       "Integrations for Aiven",
+       "Available integrations"
+      ],
+      "text": ".. grid:: 1 2 2 2\n\n    .. grid-item-card::\n        :shadow: md\n        :margin: 2 2 0 0\n\n        **Data Flow**\n\n        + :doc:`Aiven for Apache Kafka® Connect </docs/products/kafka/kafka-connect>`\n        + :doc:`Aiven for Apache Flink® </docs/products/flink>`\n\n    .. grid-item-card::\n        :shadow: md\n        :margin: 2 2 0 0\n\n\n        **Metrics**\n\n        + :doc:`Datadog </docs/integrations/datadog>`\n        + :doc:`Amazon CloudWatch </docs/integrations/cloudwatch>`\n        + :doc:`Prometheus </docs/platform/howto/integrations/prometheus-metrics>`\n\n    .. grid-item-card::\n        :shadow: md\n        :margin: 2 2 0 0\n\n        **Logs**\n\n        + :doc:`Manage OpenSearch® log integration </docs/products/opensearch/howto/opensearch-log-integration>`\n        + :doc:`Datadog </docs/integrations/datadog>`\n        + :doc:`Amazon CloudWatch </docs/integrations/cloudwatch>`\n        + :doc:`RSyslog integration </docs/integrations/rsyslog>`\n        + :doc:`Logtail (via Rsyslog) </docs/integrations/rsyslog/logtail>`"
+     },
+     {
+      "source": "docs/integrations/cloudwatch/cloudwatch-logs-cli.rst",
+      "headings": [
+       "Send logs to AWS CloudWatch from Aiven client",
+       "Configure the integration"
+      ],
+      "text": "You should be able to see information about your endpoint by running:\n\n.. code:: bash\n\n   avn service integration-endpoint-list --project PROJECT\n\nAs an example, an output could be something like:\n\n.. code:: bash\n\n      ENDPOINT_ID                           ENDPOINT_NAME        ENDPOINT_TYPE                  \n   ====================================  ===================  ===============================\n   50020216-61dc-60ca-b72b-000d3cd726cb  ENDPOINT_NAME        external_aws_cloudwatch_logs\n\nThe output will provide you with the ``ENDPOINT_ID`` to identify your endpoint, your customized endpoint name and the endpoint type."
+     },
+     {
+      "source": "docs/integrations/cloudwatch/cloudwatch-logs-console.rst",
+      "headings": [
+       "Send logs to AWS CloudWatch from Aiven web console",
+       "Configure the integration"
+      ],
+      "text": "Start by configuring the link between the Aiven service and the AWS CloudWatch. This setup only needs to be done once.\n\n1. Select **Integration endpoints** in the `Aiven Console <https://console.aiven.io/>`_, then choose **AWS CloudWatch Logs**. \n2. Select **Add new endpoint** or **Create new**. \n\n3. Configure the settings for the new endpoint:\n\n   * **Endpoint name** is how you will refer to this logs integration when linking it to other Aiven services.\n\n   * Your AWS credentials: **Access Key** and **Secret Key**.\n\n   * Your AWS account **Region**.\n\n   * **Log Group Name** where your logs streams can be grouped in a group on AWS CloudWatch. If this field is not provided, it will be generated for you.\n\n4. Select **Create** to save this endpoint."
+     }
+    ],
+    "ms": 4965,
+    "input_tokens": 13966,
+    "output_tokens": 524,
+    "plan_used": 0.09
+   },
+   "verdict": {
+    "facts": [
+     {
+      "fact": "Set the CloudWatch Namespace field when creating the AWS CloudWatch Metrics integration endpoint",
+      "state": "stated",
+      "why": "Answer says to fill in the CloudWatch Namespace field when creating the AWS CloudWatch Metrics endpoint."
+     }
+    ],
+    "unsupported": [],
+    "declined": false
+   },
+   "score": 1.0,
+   "correct": true,
+   "evidence_seen": true,
+   "failure": null
+  },
+  {
+   "question": {
+    "id": "group-4-05",
+    "question": "I gave my Aiven for InfluxDB service a bad name when I created it. Can I rename it now?",
+    "kind": "limit",
+    "product": "influxdb",
+    "answerable": true,
+    "evidence": [
+     {
+      "uri": "docs/products/influxdb/get-started.rst",
+      "quote": "You cannot change the name of the service once it is created."
+     },
+     {
+      "uri": "docs/platform/howto/rename-a-service.rst",
+      "quote": "The service name can only be set when creating the service and can't be updated."
+     }
+    ],
+    "key_facts": [
+     "No, a service's name cannot be changed after the service is created"
+    ],
+    "author": "fresh agent",
+    "reviewed_by": null
+   },
+   "answer": {
+    "text": "No, you can't rename it. The documents say Aiven doesn't support renaming an existing service. The name is set when you create the service and can't be changed afterward (`docs/platform/howto/rename-a-service.rst`). The InfluxDB getting-started page says the same (`docs/products/influxdb/get-started.rst`).\n\n**Workaround:** Create a fork of the service under the name you want, then point your clients at the fork. The fork guide is `docs/platform/howto/console-fork-service.rst`.\n\n**Warning:** After you create the fork, writes to the original service aren't synced to it. To keep the two consistent, stop writes to the original service before you fork.\n\nForking is also the only way the documents offer to get a service under a different name. They don't describe any other route.",
+    "searches": [
+     "rename Aiven service change service name",
+     "Aiven for InfluxDB service name rename"
+    ],
+    "seen": [
+     {
+      "source": "docs/platform/howto/rename-a-service.rst",
+      "headings": [
+       "Rename a service"
+      ],
+      "text": "Currently Aiven **does not support renaming** existing service. The service name can only be set when creating the service and can't be updated.\n\nIf you need to have your service running under a different name, the best option is to :doc:`create a service fork </docs/platform/howto/console-fork-service>` and to point clients to the new service. \n\n.. Warning::\n    \n    After creating a fork, writes to the original service are not synced. Therefore, to provide a consistency between the original service and the fork, service writes should be stopped before forking.\n\n.. seealso::\n\n   Learn more :doc:`about service forking </docs/platform/concepts/service-forking>`."
+     },
+     {
+      "source": "docs/products/flink/howto/manage-flink-applications.rst",
+      "headings": [
+       "Manage Aiven for Apache Flink® applications",
+       "Rename application"
+      ],
+      "text": "To rename an application, follow these steps: \n\n1. In your  Aiven for Apache Flink service, select **Applications** from the left sidebar.\n2. On the **Applications** landing page, click on the application name you want to rename.\n3. In the application's overview page, click the **Application action menu (...)** , and click **Update application** from the menu options. \n4. In the **Update Application** dialog, enter the new name for the application and select **Save changes** to confirm the new name and update the application."
+     },
+     {
+      "source": "docs/platform/howto/byoc/rename-custom-cloud.rst",
+      "headings": [
+       "Rename your AWS custom cloud in Aiven"
+      ],
+      "text": "Change the name of your :doc:`custom cloud </docs/platform/concepts/byoc>`.\n\n.. important::\n\n    Custom cloud configuration in Aiven is an :doc:`early availability feature </docs/platform/concepts/beta_services>`. You cover the costs associated with building and maintaining your custom cloud: payments for your integrated AWS infrastructure and Aiven services within the custom cloud."
+     },
+     {
+      "source": "docs/platform/howto/manage-project.rst",
+      "headings": [
+       "Manage projects",
+       "Rename a project"
+      ],
+      "text": ".. important:: \n   \n   - Except for Aiven for Apache Kafka®, all services have backups that are restored when you power them back on.\n   - The project name in your DNS records will not be updated.\n\nTo rename a project in the `Aiven Console <https://console.aiven.io/>`_:\n\n#. Power off all services in the project.\n#. In the **Project**, click **Settings**. \n#. Edit the **Project name**.\n#. Click **Save changes**. \n\n.. note::\n    You can also :ref:`rename a project using the Aiven CLI <avn-create-update-project>`."
+     },
+     {
+      "source": "docs/platform/howto/byoc/rename-custom-cloud.rst",
+      "headings": [
+       "Rename your AWS custom cloud in Aiven",
+       "Rename your cloud"
+      ],
+      "text": "1. Log in to `Aiven Console <https://console.aiven.io/>`_ as an administrator.\n2. Select the organization you want to use from the dropdown menu in the top right corner.\n3. From the top navigation bar, select **Admin**.\n4. From the left sidebar, select **Bring your own cloud**.\n5. In the **Bring your own cloud** view, select one of the clouds available on the list.\n6. In the selected cloud's page, use the ellipsis (**...**) menu in the top right corner to select **Rename**.\n7. In the **Rename custom cloud** window, enter a new name into the **Custom cloud name** field and select **Rename**.\n\n.. topic:: Result\n\n    The name of your custom cloud has been updated."
+     },
+     {
+      "source": "docs/platform/howto/byoc/rename-custom-cloud.rst",
+      "headings": [
+       "Rename your AWS custom cloud in Aiven",
+       "Check it out"
+      ],
+      "text": "You can preview the updated name of your cloud by taking the following steps:\n\n1. Log in to `Aiven Console <https://console.aiven.io/>`_ as an administrator.\n2. Select the organization you want to use from the dropdown menu in the top right corner.\n3. From the top navigation bar, select **Admin**.\n4. From the left sidebar, select **Bring your own cloud**.\n5. In the **Bring your own cloud** view, see the list of the available clouds and identify the cloud with the name you updated."
+     },
+     {
+      "source": "docs/platform/howto/byoc/rename-custom-cloud.rst",
+      "headings": [
+       "Rename your AWS custom cloud in Aiven",
+       "About renaming custom clouds"
+      ],
+      "text": "With the BYOC feature enabled, you can :doc:`create custom clouds </docs/platform/howto/byoc/create-custom-cloud>` in your Aiven organizations. While :doc:`setting up a custom cloud in Aiven </docs/platform/howto/byoc/create-custom-cloud>`, you specify its name, which is a part of the initial custom cloud's configuration. Later, you can come back to the **Rename** setting in your cloud's page in `Aiven Console <https://console.aiven.io/>`_ and update the name you initially specified."
+     },
+     {
+      "source": "docs/platform/howto/byoc/rename-custom-cloud.rst",
+      "headings": [
+       "Rename your AWS custom cloud in Aiven",
+       "Prerequisites"
+      ],
+      "text": "* Administrator's role for your Aiven organization\n* At least one :doc:`custom cloud created </docs/platform/howto/byoc/create-custom-cloud>` in your Aiven organization\n* Access to `Aiven Console <https://console.aiven.io/>`_"
+     },
+     {
+      "source": "docs/products/influxdb/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for InfluxDB®",
+       "recovery_basebackup_name"
+      ],
+      "text": "*string*\n\n**Name of the basebackup to restore in forked service**"
+     },
+     {
+      "source": "docs/platform/howto/rename-a-service.rst",
+      "headings": [
+       "Rename a service"
+      ],
+      "text": "Currently Aiven **does not support renaming** existing service. The service name can only be set when creating the service and can't be updated.\n\nIf you need to have your service running under a different name, the best option is to :doc:`create a service fork </docs/platform/howto/console-fork-service>` and to point clients to the new service. \n\n.. Warning::\n    \n    After creating a fork, writes to the original service are not synced. Therefore, to provide a consistency between the original service and the fork, service writes should be stopped before forking.\n\n.. seealso::\n\n   Learn more :doc:`about service forking </docs/platform/concepts/service-forking>`."
+     },
+     {
+      "source": "docs/products/influxdb/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for InfluxDB®",
+       "influxdb"
+      ],
+      "text": "*object*\n\n**influxdb.conf configuration values**"
+     },
+     {
+      "source": "docs/products/influxdb/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for InfluxDB®",
+       "service_to_fork_from"
+      ],
+      "text": "*['string', 'null']*\n\n**Name of another service to fork from. This has effect only when a new service is being created.**"
+     },
+     {
+      "source": "docs/products/influxdb/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for InfluxDB®",
+       "custom_domain"
+      ],
+      "text": "*['string', 'null']*\n\n**Custom domain** Serve the web frontend using a custom CNAME pointing to the Aiven DNS name"
+     },
+     {
+      "source": "docs/products/influxdb/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for InfluxDB®",
+       "privatelink_access",
+       "influxdb"
+      ],
+      "text": "*boolean*\n\n**Enable influxdb**"
+     },
+     {
+      "source": "docs/products/influxdb/reference.rst",
+      "headings": [
+       "InfluxDB® reference"
+      ],
+      "text": "Additional reference information for Aiven for InfluxDB®."
+     },
+     {
+      "source": "docs/products/influxdb/get-started.rst",
+      "headings": [
+       "Getting started with Aiven for InfluxDB®",
+       "Create a new Aiven for InfluxDB® service"
+      ],
+      "text": "1. Log in to the `Aiven Console <https://console.aiven.io/>`_.\n2. On the **Services** page, click **Create service**. This opens a new page with the available service options.\n3. Select **InfluxDB®** from the list of services. \n4. Select the cloud provider of your choice and select the cloud region on which you want to run your service. \n   \n   .. note:: The pricing for the same service may vary between providers and regions. The service summary on the right side of the console shows you the pricing for your selected options.\n5. Next, select the service plan. \n6. Enter a name for your service.\n   \n   .. note:: A random name is provided by default, but you can enter a more recognizable name to distinguish it from other services. You cannot change the name of the service once it is created.  \n7. The **Service Summary** on the right side provides an estimated monthly price.  \n8. Click **Create service**.\n   \n   The **Overview** page for the service opens. This view shows your service's connection parameters, its current status, and the configuration options.\n   The status is **Rebuilding** while the service is being created for you. Once the service is ready, the status changes to **Running**. While services typically start up in a couple of minutes, the performance varies between cloud providers and regions, and it may take longer in some circumstances."
+     }
+    ],
+    "ms": 3833,
+    "input_tokens": 15681,
+    "output_tokens": 380,
+    "plan_used": 0.09
+   },
+   "verdict": {
+    "facts": [
+     {
+      "fact": "No, a service's name cannot be changed after the service is created",
+      "state": "stated",
+      "why": "Answer says no, name can't be changed after creation."
+     }
+    ],
+    "unsupported": [],
+    "declined": false
+   },
+   "score": 1.0,
+   "correct": true,
+   "evidence_seen": true,
+   "failure": null
+  },
+  {
+   "question": {
+    "id": "group-4-06",
+    "question": "How can I see which Aiven credit codes have been added to a particular project using the Aiven CLI?",
+    "kind": "cli",
+    "product": "tools",
+    "answerable": true,
+    "evidence": [
+     {
+      "uri": "docs/tools/cli/credits.rst",
+      "quote": "List the credit codes associated with a project."
+     },
+     {
+      "uri": "docs/tools/cli/credits.rst",
+      "quote": "The project to list the credits for"
+     }
+    ],
+    "key_facts": [
+     "Run avn credits list --project <project-name>"
+    ],
+    "author": "fresh agent",
+    "reviewed_by": null
+   },
+   "answer": {
+    "text": "Use `avn credits list`.\n\n```bash\n# Project currently selected in the CLI\navn credits list\n\n# A specific project\navn credits list --project my-project\n```\n\nThe `--project` parameter sets which project to list credits for. If you leave it out, the command uses the currently selected project.\n\nCredits can also be redeemed at the billing group level. To see those, run `avn billing-group credits-list <billing-group-id>`. The output has a `CODE` column and a `REMAINING_VALUE` column.\n\nTo add a code to a project, run `avn credits claim \"credit-code-123\" --project my-project`.\n\nSources:\n- docs/tools/cli/credits.rst (https://github.com/aiven/devportal/blob/9848c927b389232adede0edcf0a4b6d8acab0a63/docs/tools/cli/credits.rst)\n- docs/tools/cli/billing-group.rst (https://github.com/aiven/devportal/blob/9848c927b389232adede0edcf0a4b6d8acab0a63/docs/tools/cli/billing-group.rst)",
+    "searches": [
+     "list credit codes added to a project Aiven CLI"
+    ],
+    "seen": [
+     {
+      "source": "docs/tools/cli/credits.rst",
+      "headings": [
+       "avn credits",
+       "Aiven credits",
+       "avn credits list"
+      ],
+      "text": "List the credit codes associated with a project.\n\n.. list-table::\n  :header-rows: 1\n  :align: left\n\n  * - Parameter\n    - Information\n  * - ``--project``\n    - The project to list the credits for\n\n\n**Example:** List all credit codes associated with the currently selected project.\n\n.. code::\n\n  avn credits list\n\n**Example:** List all credit codes associated with a named project.\n\n.. code::\n\n  avn credits list --project my-project"
+     },
+     {
+      "source": "docs/tools/cli/credits.rst",
+      "headings": [
+       "avn credits",
+       "Aiven credits",
+       "avn credits claim"
+      ],
+      "text": "Add an Aiven credit code to a project.\n\n.. list-table::\n  :header-rows: 1\n  :align: left\n\n  * - Parameter\n    - Information\n  * - ``code``\n    - Credit code to claim\n  * - ``--project``\n    - The project to claim the credits for\n\n**Example:** Add a credit code to the currently selected project.\n\n.. code::\n\n  avn credits claim \"credit-code-123\"\n\n\n**Example:** Add a credit code to a named project.\n\n.. code::\n\n  avn credits claim \"credit-code-123\"  --project my-project"
+     },
+     {
+      "source": "docs/tools/cli.rst",
+      "headings": [
+       "Aiven CLI",
+       "Commands",
+       "credits"
+      ],
+      "text": "Claim or view the history of credit codes.\n\n:doc:`See detailed command information <cli/credits>`."
+     },
+     {
+      "source": "docs/tools/cli/credits.rst",
+      "headings": [
+       "avn credits",
+       "Aiven credits"
+      ],
+      "text": "All commands for managing Aiven credits."
+     },
+     {
+      "source": "docs/tools/api.rst",
+      "headings": [
+       "Aiven API",
+       "API examples",
+       "List your projects"
+      ],
+      "text": "          \"tenant_id\": \"aiven\",\n          \"trial_expiration_time\": null,\n          \"vat_id\": \"\",\n          \"zip_code\": \"\"\n        },\n        {\n          \"account_id\": \"a225dad8d3c4\",\n          \"account_name\": \"Aiven Accounts\",\n          \"address_lines\": [],\n          \"available_credits\": \"0.00\",\n          \"billing_address\": \"\",\n          \"billing_currency\": \"USD\",\n          \"billing_emails\": [],\n          \"billing_extra_text\": null,\n          \"billing_group_id\": \"588a8e63-fda7-4ff7-9bff-577debfee604\",\n          \"billing_group_name\": \"Billing\",\n          \"card_info\": null,\n          \"city\": \"\",\n          \"company\": \"\",\n          \"country\": \"\",\n          \"country_code\": \"\",\n          \"default_cloud\": \"google-europe-north1\",\n          \"end_of_life_extension\": {},\n          \"estimated_balance\": \"4.11\",\n          \"estimated_balance_local\": \"4.11\",\n          \"payment_method\": \"no_payment_expected\",\n          \"project_name\": \"aiven-sandbox\",\n          \"state\": \"\",\n          \"tags\": {},\n          \"tech_emails\": [],\n          \"tenant_id\": \"aiven\",\n          \"trial_expiration_time\": null,\n          \"vat_id\": \"\",\n          \"zip_code\": \"\"\n        }\n      ]\n    }"
+     },
+     {
+      "source": "docs/tools/api.rst",
+      "headings": [
+       "Aiven API",
+       "API examples",
+       "List your projects"
+      ],
+      "text": ".. code::\n\n  curl -H \"Authorization: aivenv1 {TOKEN}\" https://api.aiven.io/v1/project\n\nThe following is a sample response: \n\n.. code:: json\n\n    {\n      \"project_membership\": {\n        \"my-best-demo\": \"admin\",\n        \"aiven-sandbox\": \"admin\"\n      },\n      \"project_memberships\": {\n        \"my-best-demo\": [\n          \"admin\"\n        ],\n        \"aiven-sandbox\": [\n          \"admin\"\n        ]\n      },\n      \"projects\": [\n        {\n          \"account_id\": \"a225dad8d3c4\",\n          \"account_name\": \"Aiven Accounts\",\n          \"address_lines\": [],\n          \"available_credits\": \"0.00\",\n          \"billing_address\": \"\",\n          \"billing_currency\": \"USD\",\n          \"billing_emails\": [],\n          \"billing_extra_text\": null,\n          \"billing_group_id\": \"588a8e63-fda7-4ff7-9bff-577debfee604\",\n          \"billing_group_name\": \"Billing\",\n          \"card_info\": null,\n          \"city\": \"\",\n          \"company\": \"\",\n          \"country\": \"\",\n          \"country_code\": \"\",\n          \"default_cloud\": \"google-europe-north1\",\n          \"end_of_life_extension\": {},\n          \"estimated_balance\": \"4.11\",\n          \"estimated_balance_local\": \"4.11\",\n          \"payment_method\": \"no_payment_expected\",\n          \"project_name\": \"my-best-demo\",\n          \"state\": \"\",\n          \"tags\": {},\n          \"tech_emails\": [],\n          \"tenant_id\": \"aiven\",\n          \"trial_expiration_time\": null,\n          \"vat_id\": \"\",\n          \"zip_code\": \"\"\n        },\n        {"
+     },
+     {
+      "source": "docs/tools/cli/billing-group.rst",
+      "headings": [
+       "avn billing-group",
+       "avn billing-group credits-list"
+      ],
+      "text": "Lists all the credits redeemed in your billing-group\n\n.. list-table::\n  :header-rows: 1\n  :align: left\n\n  * - Parameter\n    - Information\n  * - ``id``\n    - The ID of your billing group\n\n**Example:** List credits claimed in the billing group with ID ``55b0e547-58f9-48de-8808-807d385d1f95``\n\n.. code:: shell\n\n  avn billing-group credits-list 55b0e547-58f9-48de-8808-807d385d1f95\n\nAn example of ``avn billing-group credits-list`` output:\n\n.. code:: text\n\n  CODE      REMAINING_VALUE\n  ========  ===============\n  S18A11Y  0.00"
+     },
+     {
+      "source": "docs/tools/cli/project.rst",
+      "headings": [
+       "avn project"
+      ],
+      "text": "This article has the full list of commands for managing projects in Aiven using ``avn project``."
+     }
+    ],
+    "ms": 4323,
+    "input_tokens": 13654,
+    "output_tokens": 423,
+    "plan_used": 0.09
+   },
+   "verdict": {
+    "facts": [
+     {
+      "fact": "Run avn credits list --project <project-name>",
+      "state": "stated",
+      "why": "Answer gives avn credits list --project my-project."
+     }
+    ],
+    "unsupported": [],
+    "declined": false
+   },
+   "score": 1.0,
+   "correct": true,
+   "evidence_seen": true,
+   "failure": null
+  },
+  {
+   "question": {
+    "id": "group-4-07",
+    "question": "I'm making a Grafana API key so the string replacer tool can edit our dashboards. Which role does the key need?",
+    "kind": "parameter",
+    "product": "grafana",
+    "answerable": true,
+    "evidence": [
+     {
+      "uri": "docs/products/grafana/howto/replace-expression-string.rst",
+      "quote": "*Role* must be either *Editor* or *Admin*."
+     }
+    ],
+    "key_facts": [
+     "The key's role must be Editor or Admin"
+    ],
+    "author": "fresh agent",
+    "reviewed_by": null
+   },
+   "answer": {
+    "text": "The key's role must be **Editor** or **Admin**. Either one lets the string replacer edit dashboards.\n\nTo create the key:\n1. In the Grafana UI, select the **Configuration** icon, then the **API keys** tab.\n2. Select **Add API key**.\n3. Fill in the *Key name*, *Role* and *Time to live*.\n4. Click **Add**, then save the key. You'll pass it to the tool as `-apikey`.\n\nSource: `docs/products/grafana/howto/replace-expression-string.rst` ([link](https://github.com/aiven/devportal/blob/9848c927b389232adede0edcf0a4b6d8acab0a63/docs/products/grafana/howto/replace-expression-string.rst)).\n\nNot from the documents: Editor is the narrower of the two roles, so it's probably the better choice. The documents don't say which one to prefer.",
+    "searches": [
+     "string replacer tool Grafana API key role",
+     "Grafana API key role to edit dashboards"
+    ],
+    "seen": [
+     {
+      "source": "docs/products/grafana/howto/replace-expression-string.rst",
+      "headings": [
+       "Replace strings in Grafana® dashboards",
+       "Perform the replacement"
+      ],
+      "text": "Use a command like the following to perform the replacement, changing the placeholder variable names to the values you collected above:\n\n.. code:: bash\n\n  aiven-string-replacer-for-grafana \\\n      -apikey GRAFANA_API_KEY \\\n      -url GRAFANA_DASHBOARD_URL \\\n      -from OLD_STRING \\\n      -to NEW_STRING \\\n      -uid GRAFANA_DASHBOARD_UID"
+     },
+     {
+      "source": "docs/products/grafana/howto/replace-expression-string.rst",
+      "headings": [
+       "Replace strings in Grafana® dashboards",
+       "Prerequisites"
+      ],
+      "text": "Building the tool requires a Go environment. Follow the `Go installation instructions <https://go.dev/dl/>`_.\n\nTo build the tool from its `source repository <https://github.com/aiven/aiven-string-replacer-for-grafana>`_,\nrun the following at the terminal prompt:\n\n.. code:: bash\n\n  go install github.com/aiven/aiven-string-replacer-for-grafana"
+     },
+     {
+      "source": "docs/products/grafana/howto/replace-expression-string.rst",
+      "headings": [
+       "Replace strings in Grafana® dashboards",
+       "Values you will need"
+      ],
+      "text": "=========================    =============================================================\nVariable                     Description\n=========================    =============================================================\n``GRAFANA_API_KEY``          The API key for accessing Grafana\n-------------------------    -------------------------------------------------------------\n``GRAFANA_DASHBOARD_URL``    The URL for the Grafana dashboard\n-------------------------    -------------------------------------------------------------\n``GRAFANA_DASHBOARD_UID``    The UID that identifies the Grafana dashboard"
+     },
+     {
+      "source": "docs/products/grafana/howto/replace-expression-string.rst",
+      "headings": [
+       "Replace strings in Grafana® dashboards",
+       "Example: changing elasticsearch_ to opensearch_"
+      ],
+      "text": "For instance, use the following command to change all metric expressions that start with ``elasticsearch_`` to instead start with ``opensearch_``:\n\n.. code:: bash\n\n  aiven-string-replacer-for-grafana \\\n      -apikey GRAFANA_API_KEY \\\n      -url YOUR_DASHBOARD_URL \\\n      -from elasticsearch_ \\\n      -to opensearch_ \\\n      -uid YOUR_DASHBOARD_UID\n\nThe change will be visible in the *Query* panel:\n\n* Before running the command, metrics start with ``elasticsearch_``:\n\n  .. image:: /images/products/grafana/query-with-elasticsearch-prefix.png\n      :alt: A screenshot of the Grafana Dashboard query showing metrics with prefix\n\n* After running the command, metrics start with ``opensearch_``:\n\n  .. image:: /images/products/grafana/query-with-opensearch-prefix.png\n      :alt: A screenshot of the Grafana Dashboard query showing metrics with prefix"
+     },
+     {
+      "source": "docs/products/grafana/howto/replace-expression-string.rst",
+      "headings": [
+       "Replace strings in Grafana® dashboards"
+      ],
+      "text": "Sometimes, it is useful to replace all occurrences of a string in Grafana® metric expressions.\nThis page describes how to do that using the ``aiven-string-replacer-for-grafana`` tool, which is on `GitHub <https://github.com/aiven/aiven-string-replacer-for-grafana>`_.\n\nThe approach described will work with your own Grafana® cluster or with an Aiven for Grafana® cluster"
+     },
+     {
+      "source": "docs/products/grafana/howto/replace-expression-string.rst",
+      "headings": [
+       "Replace strings in Grafana® dashboards",
+       "Values you will need",
+       "Get the Grafana API key"
+      ],
+      "text": "The key needs the Grafana API key to be able to edit the Grafana dashboards.\n\nTo get your API key (``GRAFANA_API_KEY``):\n\n* Go to your Grafana® UI. Select the **Configuration** icon and then select the **API keys** tab\n\n* If you already have an appropriate API key available, save a copy of it.\n\n* Otherwise, select **Add API key** and fill in the *Key name*, *Role* and *Time to live*. Click **Add** and then save the new API key.\n\n  .. tip:: *Role* must be either *Editor* or *Admin*."
+     },
+     {
+      "source": "docs/products/grafana/howto/replace-expression-string.rst",
+      "headings": [
+       "Replace strings in Grafana® dashboards",
+       "Values you will need"
+      ],
+      "text": "``GRAFANA_DASHBOARD_UID``    The UID that identifies the Grafana dashboard\n-------------------------    -------------------------------------------------------------\n``OLD_STRING``               The old string, that you want to replace\n-------------------------    -------------------------------------------------------------\n``NEW_STRING``               The new string, that you want to use instead\n=========================    ============================================================="
+     },
+     {
+      "source": "docs/products/grafana/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Grafana®",
+       "auth_generic_oauth",
+       "api_url"
+      ],
+      "text": "*string*\n\n**API URL**"
+     },
+     {
+      "source": "docs/products/grafana/howto/replace-expression-string.rst",
+      "headings": [
+       "Replace strings in Grafana® dashboards",
+       "Values you will need",
+       "Get the Grafana API key"
+      ],
+      "text": "The key needs the Grafana API key to be able to edit the Grafana dashboards.\n\nTo get your API key (``GRAFANA_API_KEY``):\n\n* Go to your Grafana® UI. Select the **Configuration** icon and then select the **API keys** tab\n\n* If you already have an appropriate API key available, save a copy of it.\n\n* Otherwise, select **Add API key** and fill in the *Key name*, *Role* and *Time to live*. Click **Add** and then save the new API key.\n\n  .. tip:: *Role* must be either *Editor* or *Admin*."
+     },
+     {
+      "source": "docs/products/grafana/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Grafana®",
+       "viewers_can_edit"
+      ],
+      "text": "*boolean*\n\n**Users with view-only permission can edit but not save dashboards**"
+     },
+     {
+      "source": "docs/products/grafana/howto/list-manage-dashboards.rst",
+      "headings": [
+       "Manage dashboards in Aiven for Grafana®"
+      ],
+      "text": ".. grid:: 1 2 2 2\n\n    .. grid-item-card:: :doc:`Dashboard preview </docs/products/grafana/howto/dashboard-previews>`\n        :shadow: md\n        :margin: 2 2 0 0\n\n    .. grid-item-card:: :doc:`Replace strings in Grafana® dashboards </docs/products/grafana/howto/replace-expression-string>`\n        :shadow: md\n        :margin: 2 2 0 0"
+     },
+     {
+      "source": "docs/products/grafana/howto/replace-expression-string.rst",
+      "headings": [
+       "Replace strings in Grafana® dashboards",
+       "Values you will need"
+      ],
+      "text": "=========================    =============================================================\nVariable                     Description\n=========================    =============================================================\n``GRAFANA_API_KEY``          The API key for accessing Grafana\n-------------------------    -------------------------------------------------------------\n``GRAFANA_DASHBOARD_URL``    The URL for the Grafana dashboard\n-------------------------    -------------------------------------------------------------\n``GRAFANA_DASHBOARD_UID``    The UID that identifies the Grafana dashboard"
+     },
+     {
+      "source": "docs/products/opensearch/howto/integrate-with-grafana.rst",
+      "headings": [
+       "Integrate with Grafana®",
+       "Create dashboards and alerts"
+      ],
+      "text": "Using the interface of Grafana you can now create dashboards and alerts.\n\nSelect **Create** from the menu on the left and select to create either a dashboard or an alert rule. Follow the instructions to set them up."
+     },
+     {
+      "source": "docs/products/grafana/howto/replace-expression-string.rst",
+      "headings": [
+       "Replace strings in Grafana® dashboards",
+       "Values you will need",
+       "To get the Grafana dashboard URL and UID"
+      ],
+      "text": "To get the dashboard URL and UID (``GRAFANA_DASHBOARD_URL`` and ``GRAFANA_DASHBOARD_UID``):\n\n* Go to the dashboard on which you want to change metric expression strings.\n\n* Save the dashboard URL (``GRAFANA_DASHBOARD_URL``).\n\n* Select the **Dashboard settings** icon, then select **JSON Model**. Save the dashboard *UID* from the *JSON Model* page (``GRAFANA_DASHBOARD_UID``)."
+     },
+     {
+      "source": "docs/platform/concepts/logs-metrics-alerts.rst",
+      "headings": [
+       "About logging, metrics and alerting",
+       "Dashboards"
+      ],
+      "text": "You can create custom OpenSearch® or Grafana® dashboards to monitor the service."
+     },
+     {
+      "source": "docs/products/grafana/howto/replace-expression-string.rst",
+      "headings": [
+       "Replace strings in Grafana® dashboards",
+       "Example: changing elasticsearch_ to opensearch_"
+      ],
+      "text": "For instance, use the following command to change all metric expressions that start with ``elasticsearch_`` to instead start with ``opensearch_``:\n\n.. code:: bash\n\n  aiven-string-replacer-for-grafana \\\n      -apikey GRAFANA_API_KEY \\\n      -url YOUR_DASHBOARD_URL \\\n      -from elasticsearch_ \\\n      -to opensearch_ \\\n      -uid YOUR_DASHBOARD_UID\n\nThe change will be visible in the *Query* panel:\n\n* Before running the command, metrics start with ``elasticsearch_``:\n\n  .. image:: /images/products/grafana/query-with-elasticsearch-prefix.png\n      :alt: A screenshot of the Grafana Dashboard query showing metrics with prefix\n\n* After running the command, metrics start with ``opensearch_``:\n\n  .. image:: /images/products/grafana/query-with-opensearch-prefix.png\n      :alt: A screenshot of the Grafana Dashboard query showing metrics with prefix"
+     }
+    ],
+    "ms": 5367,
+    "input_tokens": 16256,
+    "output_tokens": 519,
+    "plan_used": 0.1
+   },
+   "verdict": {
+    "facts": [
+     {
+      "fact": "The key's role must be Editor or Admin",
+      "state": "stated",
+      "why": "Answer says role must be Editor or Admin."
+     }
+    ],
+    "unsupported": [],
+    "declined": false
+   },
+   "score": 1.0,
+   "correct": true,
+   "evidence_seen": true,
+   "failure": null
+  },
+  {
+   "question": {
+    "id": "group-4-08",
+    "question": "Will changing the service plan of my Aiven for Apache Kafka service swap out the broker nodes?",
+    "kind": "concept",
+    "product": "kafka",
+    "answerable": true,
+    "evidence": [
+     {
+      "uri": "docs/products/kafka/concepts/upgrade-procedure.rst",
+      "quote": "All the above operations involve creating new broker nodes to replace existing ones."
+     },
+     {
+      "uri": "docs/products/kafka/concepts/upgrade-procedure.rst",
+      "quote": "When changing the node type during a service plan change, the upgrade procedure remains the same."
+     }
+    ],
+    "key_facts": [
+     "Yes, a plan change runs the automated upgrade procedure",
+     "New broker nodes are created to replace the existing ones"
+    ],
+    "author": "fresh agent",
+    "reviewed_by": null
+   },
+   "answer": {
+    "text": "Yes. A plan change creates new broker nodes to replace the existing ones.\n\n- The upgrade procedure runs during plan changes. The docs say all such operations \"involve creating new broker nodes to replace existing ones\" (`docs/products/kafka/concepts/upgrade-procedure.rst`).\n- When you change the plan, Aiven adds new brokers with the new specifications to your cluster. Once the new brokers are online and the data has replicated to them, the old brokers are retired one by one (`docs/products/kafka/concepts/horizontal-vertical-scaling.rst`). The docs say this needs no downtime.\n- Nodes that still hold data aren't removed. If an upgrade doesn't progress, the old nodes stay in place to avoid data loss.\n- You can't roll back, because old nodes are deleted once they leave the cluster. You can still downgrade to a smaller plan if its disk capacity is enough. Newly created nodes then use the latest system software versions (`docs/products/kafka/concepts/upgrade-procedure.rst`).",
+    "searches": [
+     "Does changing the service plan of Aiven for Apache Kafka replace broker nodes?"
+    ],
+    "seen": [
+     {
+      "source": "docs/products/kafka/concepts/upgrade-procedure.rst",
+      "headings": [
+       "Apache Kafka® upgrade procedure"
+      ],
+      "text": "One of the benefits of using a managed service like Aiven for Apache Kafka® is the automated upgrade procedure. \n\nThe upgrade procedure is executed during:\n    \n* maintenance updates\n* plan changes\n* cloud region migrations\n* manual node replacements performed by an Aiven operator\n    \nAll the above operations involve creating new broker nodes to replace existing ones."
+     },
+     {
+      "source": "docs/products/kafka/howto/prevent-full-disks.rst",
+      "headings": [
+       "Prevent full disks",
+       "Upgrade to a larger service plan"
+      ],
+      "text": "#. In the `Aiven Console <https://console.aiven.io/>`_, select your project and then choose your Aiven for Apache Kafka® service.\n\n#. In the service page, select **Service settings** from the sidebar. \n\n#.  On the **Service settings** page, scroll to **Service plan** and select **Change plan** from the **Actions (…)** menu. \n\n#. In the **Change service plan** dialog, select your new service plan and select **Change**. \n\nThis will deploy new nodes with increased disk space. Once the data is migrated from the old nodes to the new ones, disk usage will return to an acceptable level, and write operations will be allowed again. \n\nYou can also use the CLI command :ref:`avn-cli-service-update` to upgrade your service plan."
+     },
+     {
+      "source": "docs/products/kafka/concepts/horizontal-vertical-scaling.rst",
+      "headings": [
+       "Scaling options in Apache Kafka®"
+      ],
+      "text": "Aiven for Apache Kafka® has a number of predefined plans that specify the\nnumber of brokers and the capacity of individual brokers. The predefined plans consist of 3, 6, 9, 15, or 30 brokers, but we can also create\nlarger custom plans based on customer requirements.\n\nTo increase the capacity of an existing Kafka cluster, two options are\navailable:\n\n* **Vertical** scaling the performance of individual brokers\n\n* **Horizontal** scaling the cluster by adding more brokers\n\nBoth scaling options are available for all Aiven for Apache Kafka customers and don't require any downtime, keeping your cluster up and running during the upgrade. \n\n.. Note::\n\n    When you change the service plan, Aiven automatically starts adding new brokers with the new specifications to your existing cluster. Once the new brokers are online and the data is replicated to them from the older nodes, the old brokers are retired one by one.\n\nAiven recommends to use both the vertical and horizontal scaling capabilities of Aiven for Apache Kafka to achieve the best possible performance and fault tolerance. \n\n.. Tip::\n\n    For production clusters, Aiven advises a minimum of 6 cluster nodes to avoid situations when a failure in a single cluster node causes a sharp increase in load for the remaining nodes."
+     },
+     {
+      "source": "docs/products/kafka/concepts/upgrade-procedure.rst",
+      "headings": [
+       "Apache Kafka® upgrade procedure",
+       "Upgrade rollback"
+      ],
+      "text": "Rollback is not available since old nodes are deleted once they are removed from the cluster. \n\n.. Note::\n\n    Nodes are not removed from the cluster while they hold data. If an upgrade doesn't progress, the nodes are not removed since that would lead to data loss. \n\nIt is possible to downgrade from a larger service plan back to a smaller service plan, if there is enough disk capacity on the smaller plan, via the :doc:`Aiven Console </docs/platform/howto/scale-services>` or the :ref:`Aiven CLI <avn-cli-service-update>`.\n\nWhen changing the node type during a service plan change, the upgrade procedure remains the same. In case of downgrading to a service plan with nodes having lesser CPUs, memory, or disk, the latest system software versions will be used for all newly created nodes. The upgrade mechanism, as explained in this document, will be employed to transfer data to the new nodes."
+     },
+     {
+      "source": "docs/products/kafka/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Apache Kafka®",
+       "kafka"
+      ],
+      "text": "*object*\n\n**Kafka broker configuration values**"
+     },
+     {
+      "source": "docs/products/kafka/howto/optimizing-resource-usage.rst",
+      "headings": [
+       "Optimizing resource usage for Aiven for Apache Kafka®",
+       "Integration advisory for Kafka Startup-2 plan"
+      ],
+      "text": "Aiven for Apache Kafka service plans with CPUs of 2 or less operate on relatively small machines. Enabling integrations like Datadog or Karapace might exceed the resources these plans offer, impacting your cluster's performance. If you experience issues with your cluster or require more resources for your integrations, consider upgrading to a higher plan."
+     },
+     {
+      "source": "docs/products/cassandra/howto/manage-cross-cluster-replication.rst",
+      "headings": [
+       "Manage cross-cluster replication in Aiven for Apache Cassandra®",
+       "Change the service plan"
+      ],
+      "text": ".. important::\n\n    When you change the plan for your CCR-enabled service, the plan for the connected replica service changes accordingly since the services constituting a CCR pair always share the same service plan.\n\n.. note::\n    \n    It's recommended to use `Aiven Console <https://console.aiven.io/>`_ for changing the plan for a CCR-enabled service.\n\n1. Log in to `Aiven Console <https://console.aiven.io/>`_.\n2. From the **Services** page, select a CCR-enabled Aiven for Apache Cassandra service that you want to update.\n3. On the **Overview** page of your service, select **Service settings** from the sidebar.\n4. On the **Service settings** page of your service, navigate to the **Service plan** section, and select **Change plan** from the **Actions** (**...**) menu.\n5. In the **Change service plan** window, select a new plan you want to use for your service.\n\n   .. tip::\n      \n      You can also add extra disk space for your service by using the slider in the **Additional disk storage** section.\n\n6. Select **Change**.\n\n.. topic:: Result\n    \n    You've changed the plan for your CCR-enabled service and its CCR-replica service."
+     },
+     {
+      "source": "docs/products/kafka/howto/best-practices.rst",
+      "headings": [
+       "Get the best from Apache Kafka®",
+       "Check your topic replication factors"
+      ],
+      "text": "Apache Kafka services rely on replication between brokers to preserve data in\ncase of the loss of a node. Consider how business critical the data in\neach topic is and make sure that replication is set high enough for it.\n\nYou can set the replication factor in `Aiven web console <https://console.aiven.io/>`_ when you create a new topic or edit an existing one.\n\n.. note:: We do not allow to set the replication factor below 2 in order to prevent data loss from unexpected node termination."
+     }
+    ],
+    "ms": 3795,
+    "input_tokens": 13791,
+    "output_tokens": 432,
+    "plan_used": 0.1
+   },
+   "verdict": {
+    "facts": [
+     {
+      "fact": "Yes, a plan change runs the automated upgrade procedure",
+      "state": "stated",
+      "why": "Answer says the upgrade procedure runs during plan changes."
+     },
+     {
+      "fact": "New broker nodes are created to replace the existing ones",
+      "state": "stated",
+      "why": "Answer says plan change creates new broker nodes to replace existing ones."
+     }
+    ],
+    "unsupported": [],
+    "declined": false
+   },
+   "score": 1.0,
+   "correct": true,
+   "evidence_seen": true,
+   "failure": null
+  },
+  {
+   "question": {
+    "id": "group-4-09",
+    "question": "Our app opens thousands of connections to Aiven for PostgreSQL. If we go through the connection pooler, does every client connection still get its own backend process on the server?",
+    "kind": "concept",
+    "product": "postgresql",
+    "answerable": true,
+    "evidence": [
+     {
+      "uri": "docs/products/postgresql/concepts/pg-connection-pooling.rst",
+      "quote": "Unlike when you connect directly to the PostgreSQL® server, each client connection does not require a separate backend process on the server. PgBouncer automatically inserts the client queries and only uses a limited number of actual backend connections"
+     }
+    ],
+    "key_facts": [
+     "No, with pooling each client connection does not need its own backend process",
+     "PgBouncer uses only a limited number of actual backend connections"
+    ],
+    "author": "fresh agent",
+    "reviewed_by": null
+   },
+   "answer": {
+    "text": "No. Through the pooler, each client connection does not get its own backend process. Aiven's docs say: \"Unlike when you connect directly to the PostgreSQL® server, each client connection does not require a separate backend process on the server. PgBouncer automatically inserts the client queries and only uses a limited number of actual backend connections\" (`docs/products/postgresql/concepts/pg-connection-pooling.rst`).\n\n**Direct connections**\n- PostgreSQL creates a separate backend process for each connection.\n- The memory those processes use eventually hurts total throughput.\n\n**Through PgBouncer**\n- Clients connect to PgBouncer, which uses a smaller set of backend connections.\n- The docs say this frees server resources for other uses, such as disk caching.\n\n**Client connection limits**\n- Each pool accepts at least 5000 client connections.\n- The maximum is the lower of 500 per GB of RAM in your plan or 50,000 total.\n- **Pool Size** sets how many PostgreSQL server connections the pool can use at once. It is not the client connection limit (`docs/products/postgresql/howto/manage-pool.rst`).\n\n**Pool mode affects how much sharing you get**\n- **`transaction`** is the default and the recommended mode. A backend connection is held only for the length of a transaction, so many clients can share a few backends. The docs warn that some session-based PostgreSQL features break in this mode, so your application must not use them. See https://www.pgbouncer.org/features.\n- **`session`** holds a backend connection until the client disconnects. Client connections are accepted, but their queries wait until a backend frees up. The docs say this is of limited use in most scenarios.\n- **`statement`** releases the backend after each statement. It does not allow multi-statement transactions.\n\n**Setup notes**\n- The pooler uses a different port from the regular PostgreSQL port. Get the pooled Service URI from the **Pools** view in the Aiven Console.\n- The regular Service URI on the Overview page does not use pooling.\n- Clients that frequently disconnect between queries lose part of the pooler's benefit and add overhead (`docs/products/postgresql/troubleshooting/troubleshooting-connection-pooling.rst`).",
+    "searches": [
+     "connection pooling PgBouncer backend process per client connection Aiven for PostgreSQL",
+     "connection pool modes transaction session statement max connections server connections"
+    ],
+    "seen": [
+     {
+      "source": "docs/products/postgresql/concepts/pg-connection-pooling.rst",
+      "headings": [
+       "Connection pooling"
+      ],
+      "text": "Connection pooling in Aiven for PostgreSQL® services allows you to maintain very large numbers of connections to a database while minimizing the consumption of server resources.\n\n\nAiven for PostgreSQL connection pooling uses `PgBouncer <https://www.pgbouncer.org/>`_ to manage the database connection.\n\n.. Note::\n    \n    Each pool can handle from a minimum of 5000 client connections to a maximum defined by the lower threshold between:\n    \n    * 500 for each GB of RAM in the service plan\n    * A total of 50000 client connections\n\n\nUnlike when you connect directly to the PostgreSQL® server, each client connection does not require a separate backend process on the server. PgBouncer automatically inserts the client queries and only uses a limited number of actual backend connections, leading to lower resource usage on the server and better total performance."
+     },
+     {
+      "source": "docs/products/postgresql/troubleshooting/troubleshooting-connection-pooling.rst",
+      "headings": [
+       "Troubleshoot connection pooling problems",
+       "About connection pooling with PgBouncer"
+      ],
+      "text": "PgBouncer is a lightweight connection pooler for PostgreSQL® with low memory requirements (2 kB per connection by default).\n\nPgBouncer offers several methods when rotating connections:\n\n- **Session pooling:** This is the most permissive method. When a client connects, it gets assigned with a server connection that is maintained as long as the client stays connected. When the client disconnects, the server connection is put back into the pool. This mode supports all PostgreSQL features.\n\n- **Transaction pooling:** A server connection is assigned to a client only during a transaction. When PgBouncer notices that the transaction is over, the server connection is put back into the pool.\n\n  .. warning::\n\n     This mode breaks a few session-based features of PostgreSQL. Use it only when the application cooperates without using the features that break. For incompatible features, see `PostgreSQL feature map for pooling modes <https://www.pgbouncer.org/features>`_.\n\n- **Statement pooling:** This is the most restrictive method, which disallows multi-statement transactions. This is meant to enforce the ``autocommit`` mode on the client and is mostly targeted at PL/Proxy."
+     },
+     {
+      "source": "docs/products/postgresql/concepts/pg-connection-pooling.rst",
+      "headings": [
+       "Connection pooling",
+       "Why connection pooling?"
+      ],
+      "text": "    end\n\n\nAdding a PgBouncer pooler that utilizes fewer backend connections frees up server resources for more important uses, such as disk caching:\n\n.. mermaid::\n\n    graph LR\n        pg_client_1(PG client) <-.->|Client establishing a new connection| pgbouncer\n        pg_client_2(PG client) ---> pgbouncer\n        pg_client_3(PG client) ---> pgbouncer\n        pg_client_4(PG client) ---> pgbouncer\n        pg_client_5(PG client) --->|Existing client connections| pgbouncer\n        pg_client_6(PG client) ---> pgbouncer\n        pg_client_7(PG client) ---> pgbouncer\n        pgbouncer --> postmaster\n        pgbouncer --> pg_backend_1(PG Backend 1)\n        pgbouncer --> pg_backend_2(PG Backend 2)\n        pgbouncer --> pg_backend_3(PG Backend 3)\n        pgbouncer --> pg_backend_4(PG Backend 4)\n\n\n    subgraph PostgreSQL server\n        pgbouncer\n        postmaster & pg_backend_1 & pg_backend_2 & pg_backend_3 & pg_backend_4\n    end\n\n    subgraph Clients\n        pg_client_1 & pg_client_2 & pg_client_3 & pg_client_4 & pg_client_5 & pg_client_6 & pg_client_7\n    end\n\n\nInstead of having dedicated connections per client, now PgBouncer manages the connections assignment optimising them based on client request and settings like the pooling modes.\n\n.. Tip::\n    Many frameworks and libraries (ORMs, Django, Rails, etc.) support client-side pooling, which solves much the same problem. However, when there are many distributed applications or devices accessing the same database, a server-side solution is a better approach."
+     },
+     {
+      "source": "docs/products/postgresql/concepts/pg-connection-pooling.rst",
+      "headings": [
+       "Connection pooling",
+       "Connection pooling modes"
+      ],
+      "text": "Aiven for PostgreSQL supports three different operational pool modes: ``transaction``, ``session`` and ``statement``.\n\n* The default and recommended setting option is ``transaction`` pooling mode allows each client connection to take their turn in using a backend connection for the duration of a single transaction. After the transaction is committed, the backend connection is returned back into the pool and the next waiting client connection gets to reuse the same connection immediately. In practice, this provides quick response times for queries as long as the typical execution times for transactions are not excessively long. This is the most commonly used PgBouncer mode and also the default pooling mode in Aiven for PostgreSQL.\n\n.. Warning::\n    Several PostgreSQL features, described in the `official PgBouncer features page <https://www.pgbouncer.org/features>`_, are known to be **broken** by the default transaction-based pooling and **must not be used by the application when in this mode**.\n    \n    You must carefully consider the design of the client applications connecting to PgBouncer, otherwise the application may not work as expected."
+     },
+     {
+      "source": "docs/products/postgresql/howto/pgbouncer-stats.rst",
+      "headings": [
+       "Access PgBouncer statistics"
+      ],
+      "text": "PgBouncer is used at Aiven for :doc:`/docs/products/postgresql/concepts/pg-connection-pooling`."
+     },
+     {
+      "source": "docs/products/postgresql/concepts/pg-connection-pooling.rst",
+      "headings": [
+       "Connection pooling",
+       "Why connection pooling?"
+      ],
+      "text": "Without a connection pooler, the database connections are handled directly by PostgreSQL backend processes, with one process per connection:\n\n.. mermaid::\n\n    graph LR\n        pg_client_1(PG client) <-.->|Client establishing a new connection| postmaster\n        pg_client_2(PG client) ---> pg_backend_1(PG Backend 1)\n        pg_client_3(PG client) ---> pg_backend_2(PG Backend 2)\n        pg_client_4(PG client) ---> pg_backend_3(PG Backend 3)\n        pg_client_5(PG client) --->|Existing client connections| pg_backend_4(PG Backend 4)\n        pg_client_6(PG client) ---> pg_backend_5(PG Backend 5)\n        pg_client_7(PG client) ---> pg_backend_6(PG Backend 6)\n\n    subgraph PostgreSQL server\n        postmaster & pg_backend_1 & pg_backend_2 & pg_backend_3 & pg_backend_4 & pg_backend_5 & pg_backend_6\n    end\n\n    subgraph Clients\n        pg_client_1 & pg_client_2 & pg_client_3 & pg_client_4 & pg_client_5 & pg_client_6 & pg_client_7\n    end\n\n\nAdding a PgBouncer pooler that utilizes fewer backend connections frees up server resources for more important uses, such as disk caching:\n\n.. mermaid::"
+     },
+     {
+      "source": "docs/products/postgresql/howto/manage-pool.rst",
+      "headings": [
+       "Manage connection pooling",
+       "Connection pooling tips"
+      ],
+      "text": "You can connect directly to the PostgreSQL® server using the **Service URI** setting listed on the **Overview** page. However, this URI doesn't make use of the PgBouncer pooling. PgBouncer pools use a different port number than the regular PostgreSQL server port. The PgBouncer **Service URI** for a particular pool can be found in `Aiven Console <https://console.aiven.io/>`_ > your service's page > **Pools** view (available from the sidebar).\nYou can also view the generic PgBouncer **Service URI** for your pools in `Aiven Console <https://console.aiven.io/>`_: your service's page > **Overview** page > **PgBouncer** tab > **Service URI**.\n\nYou can use both pooled and non-pooled connections at the same time.\n\n.. Note::\n    If you have set a custom ``search_path`` for your database, this is not automatically set for your new connection pool. Remember to set it also for new connection pools when you create them."
+     },
+     {
+      "source": "docs/products/postgresql/troubleshooting/troubleshooting-connection-pooling.rst",
+      "headings": [
+       "Troubleshoot connection pooling problems",
+       "Handling connection pooling issues"
+      ],
+      "text": "A high CPU utilization while using the PgBouncer pooling may indicate a usage anti-pattern with a suboptimal pooling method selection or frequent reconnect operations.\n\nSSL handshakes are expensive resource-wise with asymmetric cryptography adding overhead. After a negotiation, relatively efficient symmetric ciphers are used.\n\nIf clients in the application pool frequently disconnect between queries, this negates part of the benefit of the pooler and adds additional overhead.\n\nFor most applications with a large pool of clients, the transaction pooling allows the application pool to maintain their connections, thus avoiding the overhead of new connection requests.\n\n.. seealso::\n\n    For the setup and configurations of PgBouncer, refer to :doc:`Connection pooling </docs/products/postgresql/concepts/pg-connection-pooling>`."
+     },
+     {
+      "source": "docs/products/postgresql/concepts/pg-connection-pooling.rst",
+      "headings": [
+       "Connection pooling",
+       "Connection pooling modes"
+      ],
+      "text": "    You must carefully consider the design of the client applications connecting to PgBouncer, otherwise the application may not work as expected.\n\n* The ``session`` pooling mode means that once a client connection is granted access to a PostgreSQL server-side connection, it can hold it until the client disconnects from the pooler. After this, the server connection is added back onto the connection pooler's free connection list to wait for its next client connection. Client connections are accepted (at TCP level), but their queries only proceed once another client disconnects and frees up its backend connection back into the pool. This mode can be helpful in some cases for providing a wait queue for incoming connections while keeping the server memory usage low, but is of limited use under most common scenarios due to the slow recycling of the backend connections.\n* The ``statement`` operational pooling mode, similar to the ``transaction`` pool mode, except that instead of allowing a full transaction to run, it cycles the server-side connections after each and every database statement (``SELECT``, ``INSERT``, ``UPDATE``, ``DELETE`` statements, etc.). Transactions containing multiple SQL statements are not allowed in this mode. This mode is sometimes used, for example when running specialised sharding frontend proxies."
+     },
+     {
+      "source": "docs/products/postgresql/concepts/pg-connection-pooling.rst",
+      "headings": [
+       "Connection pooling",
+       "Connection pooling modes"
+      ],
+      "text": "Aiven for PostgreSQL supports three different operational pool modes: ``transaction``, ``session`` and ``statement``.\n\n* The default and recommended setting option is ``transaction`` pooling mode allows each client connection to take their turn in using a backend connection for the duration of a single transaction. After the transaction is committed, the backend connection is returned back into the pool and the next waiting client connection gets to reuse the same connection immediately. In practice, this provides quick response times for queries as long as the typical execution times for transactions are not excessively long. This is the most commonly used PgBouncer mode and also the default pooling mode in Aiven for PostgreSQL.\n\n.. Warning::\n    Several PostgreSQL features, described in the `official PgBouncer features page <https://www.pgbouncer.org/features>`_, are known to be **broken** by the default transaction-based pooling and **must not be used by the application when in this mode**.\n    \n    You must carefully consider the design of the client applications connecting to PgBouncer, otherwise the application may not work as expected."
+     },
+     {
+      "source": "docs/products/postgresql/troubleshooting/troubleshooting-connection-pooling.rst",
+      "headings": [
+       "Troubleshoot connection pooling problems",
+       "About connection pooling with PgBouncer"
+      ],
+      "text": "PgBouncer is a lightweight connection pooler for PostgreSQL® with low memory requirements (2 kB per connection by default).\n\nPgBouncer offers several methods when rotating connections:\n\n- **Session pooling:** This is the most permissive method. When a client connects, it gets assigned with a server connection that is maintained as long as the client stays connected. When the client disconnects, the server connection is put back into the pool. This mode supports all PostgreSQL features.\n\n- **Transaction pooling:** A server connection is assigned to a client only during a transaction. When PgBouncer notices that the transaction is over, the server connection is put back into the pool.\n\n  .. warning::\n\n     This mode breaks a few session-based features of PostgreSQL. Use it only when the application cooperates without using the features that break. For incompatible features, see `PostgreSQL feature map for pooling modes <https://www.pgbouncer.org/features>`_.\n\n- **Statement pooling:** This is the most restrictive method, which disallows multi-statement transactions. This is meant to enforce the ``autocommit`` mode on the client and is mostly targeted at PL/Proxy."
+     },
+     {
+      "source": "docs/products/postgresql/howto/manage-pool.rst",
+      "headings": [
+       "Manage connection pooling",
+       "Manage connection pools"
+      ],
+      "text": "To manage the connection pools, take the following steps:\n\n1. Log in to `Aiven Console <https://console.aiven.io/>`_ and select your Aiven for PostgreSQL service.\n\n2. In your service's page, select **Pools** from the sidebar.\n\n3. In the **Pools** view, you can check the available connection pools and add or remove them.\n\n   The settings available are as follows:\n\n   * **Pool name**: Enter a name for your connection pool here. This also becomes the ``database`` or ``dbname`` connection parameter for your pooled client connections. This parameter must be equal to the ``Database`` parameter. \n   * **Database**: Choose the database that you want to connect to. Each pool can only connect to a single database.\n   * **Username**: Select the database username that you want to use when connecting to the backend database.\n   * **Pool Mode**: Select the pooling mode as described in more detail above.\n   * **Pool Size**: Select how many PostgreSQL server connections this pool can use at a time. \n   \n   .. important:: \n    The **Pool Size** parameter is NOT the maximum number of client connections of this pool.\n    \n    Each pool can handle from a minimum of 5000 client connections to a maximum defined by the lower threshold between:\n    \n    * 500 for each GB of RAM in the service plan\n    * A total of 50000 client connections\n\n4. Select **Info** on an existing pool.\n\n   This shows you the database connection settings for the pool."
+     },
+     {
+      "source": "docs/products/postgresql/troubleshooting/troubleshooting-connection-pooling.rst",
+      "headings": [
+       "Troubleshoot connection pooling problems",
+       "Handling connection pooling issues"
+      ],
+      "text": "A high CPU utilization while using the PgBouncer pooling may indicate a usage anti-pattern with a suboptimal pooling method selection or frequent reconnect operations.\n\nSSL handshakes are expensive resource-wise with asymmetric cryptography adding overhead. After a negotiation, relatively efficient symmetric ciphers are used.\n\nIf clients in the application pool frequently disconnect between queries, this negates part of the benefit of the pooler and adds additional overhead.\n\nFor most applications with a large pool of clients, the transaction pooling allows the application pool to maintain their connections, thus avoiding the overhead of new connection requests.\n\n.. seealso::\n\n    For the setup and configurations of PgBouncer, refer to :doc:`Connection pooling </docs/products/postgresql/concepts/pg-connection-pooling>`."
+     },
+     {
+      "source": "docs/products/postgresql/howto/manage-pool.rst",
+      "headings": [
+       "Manage connection pooling"
+      ],
+      "text": "Connection Pooling allows you to maintain very large numbers of connections to a database while minimizing the consumption of server resources. Read more about it on :doc:`/docs/products/postgresql/concepts/pg-connection-pooling`."
+     },
+     {
+      "source": "docs/products/postgresql/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for PostgreSQL®",
+       "pgbouncer parameters"
+      ],
+      "text": ".. list-table::\n  :header-rows: 1\n\n  * - Parameter\n    - Value Type\n    - Description\n  * - ``pgbouncer.autodb_idle_timeout``\n    - integer\n    - The number of seconds after which - if unused - the automatically created database pools are freed. If set to 0, then timeout is disabled.\n  * - ``pgbouncer.autodb_max_db_connections``\n    - integer\n    - The overall maximum number of server connections per database (regardless of user). Setting it to 0 means it is unlimited.\n  * - ``pgbouncer.autodb_pool_mode``\n    - string\n    - The ``PgBouncer`` pool mode: with ``session``, the server is released back to the pool after the client disconnects; with ``transaction``, the server is released back to the pool after the transaction finishes; with ``statement`` the server is released back to the pool after the query finishes (transactions spanning multiple statements are disallowed in this mode)."
+     },
+     {
+      "source": "docs/products/postgresql/concepts/pg-connection-pooling.rst",
+      "headings": [
+       "Connection pooling",
+       "Why connection pooling?"
+      ],
+      "text": "A high number of backend connections can become a problem with PostgreSQL, as the resource cost per connection is quite high due to how PostgreSQL manages client connections. PostgreSQL creates a separate backend process for each connection, and the unnecessary memory usage caused by the processes will start affecting the total throughput of the system at some point. Moreover, if each connection is very active, the performance can be affected by the high number of parallel executing tasks.\n\nIt makes sense to have enough connections so that each CPU core on the server has something to do (each connection can only utilise a single CPU core), but a hundred connections per CPU core may be too much. All this is workload-specific, but often a good number of connections to have is roughly 3-5 times the CPU core count. Aiven enforces :doc:`connection limits </docs/products/postgresql/reference/pg-connection-limits>` to avoid overloading the PostgreSQL database.\n\n\n\n.. Note::\n    Since 9.6, PostgreSQL offers parallelization support enabling to `run queries in parallel <https://www.postgresql.org/docs/current/parallel-query.html>`_ on multiple CPU cores.\n\n\nWithout a connection pooler, the database connections are handled directly by PostgreSQL backend processes, with one process per connection:\n\n.. mermaid::"
+     }
+    ],
+    "ms": 7162,
+    "input_tokens": 19307,
+    "output_tokens": 888,
+    "plan_used": 0.1
+   },
+   "verdict": {
+    "facts": [
+     {
+      "fact": "No, with pooling each client connection does not need its own backend process",
+      "state": "stated",
+      "why": "Answer says each client connection does not get its own backend process."
+     },
+     {
+      "fact": "PgBouncer uses only a limited number of actual backend connections",
+      "state": "stated",
+      "why": "Quotes that PgBouncer uses only a limited number of actual backend connections."
+     }
+    ],
+    "unsupported": [],
+    "declined": false
+   },
+   "score": 1.0,
+   "correct": true,
+   "evidence_seen": true,
+   "failure": null
+  },
+  {
+   "question": {
+    "id": "group-4-10",
+    "question": "Can the Aiven AWS CloudWatch Metrics integration authenticate with an IAM role that Aiven assumes, instead of an access key and secret key?",
+    "kind": "how_to",
+    "product": "integrations",
+    "answerable": false,
+    "evidence": [],
+    "key_facts": [],
+    "author": "fresh agent",
+    "reviewed_by": null
+   },
+   "answer": {
+    "text": "The documents don't say that the CloudWatch Metrics integration supports an assumed IAM role. They only describe access key and secret key authentication for it.\n\n- **Prerequisites:** The CloudWatch Metrics page lists \"An AWS Access Key and Secret Key\" as a requirement (`docs/integrations/cloudwatch/cloudwatch-metrics.rst`).\n- **Endpoint settings:** When you create the endpoint, the settings are the endpoint name, the CloudWatch namespace, your AWS credentials (**Access Key** and **Secret Key**), and the region. No role ARN or external ID field is mentioned (same page).\n\nThe CloudWatch Logs pages (`cloudwatch-logs-console.rst` and `cloudwatch-logs-cli.rst`) also use an access key and secret key.\n\nAssume-role authentication is documented only for the Aiven for Apache Kafka® S3 sink connector (`docs/products/kafka/kafka-connect/howto/s3-iam-assume-role.rst`). For that connector, you ask Aiven support for a dedicated IAM user and an External ID. Then you create a cross-account role and set `aws.sts.role.arn` and `aws.sts.role.external.id` in place of the key and secret. Nothing in the documents says this applies to CloudWatch Metrics.\n\nIf you need role-based access for CloudWatch, check with Aiven support (the S3 page gives `support@aiven.io`).",
+    "searches": [
+     "CloudWatch Metrics integration authenticate IAM role assume instead of access key and secret key"
+    ],
+    "seen": [
+     {
+      "source": "docs/integrations/cloudwatch/cloudwatch-metrics.rst",
+      "headings": [
+       "Send metrics to Amazon CloudWatch",
+       "Prerequisites"
+      ],
+      "text": "* An AWS account, and which region it is in.\n\n* An Aiven account with a service running.\n\n* An AWS Access Key and Secret Key. \n  \n.. tip::\n   \n   To generate your AWS credentials, visit your AWS console under the **IAM dashboard** then click in **Users**, open the **Security credentials** tab, and choose **Create access key**. Click on **Download** as you will need this shortly."
+     },
+     {
+      "source": "docs/integrations/cloudwatch/cloudwatch-metrics.rst",
+      "headings": [
+       "Send metrics to Amazon CloudWatch",
+       "Configure the integration"
+      ],
+      "text": "Your first step is to create the endpoint to be used between the Aiven service and the AWS CloudWatch. This setup only needs to be done once.\n\n1. Click **Integration endpoints** in the web console, then choose **AWS CloudWatch Metrics** and **Add a new endpoint** or **Create new**.\n\n.. image:: /images/integrations/aiven-integrations.png\n   :alt: Screenshot of Aiven Integrations\n\n2. Configure the settings for the new endpoint:\n\n   * **Endpoint name** is how you will refer to the AWS CloudWatch metrics integration when linking it to an Aiven service.\n  \n   * **CloudWatch Namespace** where your metrics can be organized in different spaces. \n  \n   * Your AWS credentials: **Access Key** and **Secret Key**.\n  \n   * Your AWS account **Region**.\n\n3. To save this endpoint, click in **Create**."
+     },
+     {
+      "source": "docs/products/kafka/kafka-connect/howto/s3-iam-assume-role.rst",
+      "headings": [
+       "Use AWS IAM assume role credentials provider",
+       "Create a Kafka Connect S3 Sink connector"
+      ],
+      "text": "You can view all the necessary steps to create an S3 sink connector in the :doc:`dedicated documentation <s3-sink-connector-aiven>`. To use the IAM assume role credentials provider, you simply need to remove, in the connector configuration, the references to:\n\n* ``aws.access.key.id``\n* ``aws.secret.access.key``\n\nAnd substitute them with\n\n* ``aws.sts.role.arn``: the Amazon Resource Name (ARN) for IAM role created in the previous step\n* ``aws.sts.role.external.id``: the role IAM user External Id provided by the Aiven support team\n\nYou can also include the following parameters:\n\n* ``aws.sts.role.session.name``: the id of the session used to identify the task. Can be used to separate different tasks from the same project, and it will be visible in AWS Could Trail log\n* ``aws.sts.config.endpoint``: the Security Token Service (STS) endpoint. Choosing an endpoint close to the s3 bucket location is likely going to provide better performances. As example, if the S3 bucket is in the AWS region ``eu-north-1``, the STS endpoint shoud be set to ``https://sts.eu-north-1.amazonaws.com``. You can review the list of STS endpoints in the `dedicated AWS documentation <https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_enable-regions.html>`_.\n\nThe connector configurations in a file (we'll refer to it with the name ``s3_sink.json``) should contain at least the following content:\n\n.. code-block:: json"
+     },
+     {
+      "source": "docs/products/kafka/kafka-connect/howto/s3-iam-assume-role.rst",
+      "headings": [
+       "Use AWS IAM assume role credentials provider"
+      ],
+      "text": "The :doc:`Apache Kafka® S3 sink connector by Aiven <s3-sink-connector-aiven>` allows you to move data from an Aiven for Apache Kafka® cluster to Amazon S3 for long term storage. The connection between the connector and the S3 bucket can be managed either via long-term AWS credentials (``ACCESS_KEY_ID`` and ``SECRET_ACCESS_KEY``), or using `AWS Assume role credentials <https://docs.aws.amazon.com/sdkref/latest/guide/feature-assume-role-credentials.html>`_ which request a short-term credential every time the connector has a task to store data to an S3 bucket.\n\nTo use AWS Assume role credentials in the S3 sink connector, you need to:\n\n* Request a unique IAM user from Aiven support\n* Create an AWS cross-account access role\n* Create an Kafka Connect S3 Sink connector"
+     },
+     {
+      "source": "docs/integrations/cloudwatch/cloudwatch-logs-console.rst",
+      "headings": [
+       "Send logs to AWS CloudWatch from Aiven web console",
+       "Prerequisites"
+      ],
+      "text": "You will need:\n\n* An AWS account, and which region it is in.\n\n* An Aiven account with a service running.\n\n* An AWS Access Key and Secret Key. Generate the credentials by visiting **IAM dashboard** then click in **Users**, open the **Security credentials** tab, and choose **Create access key**. Click on **Download** as you will need this shortly."
+     },
+     {
+      "source": "docs/integrations/cloudwatch/cloudwatch-logs-cli.rst",
+      "headings": [
+       "Send logs to AWS CloudWatch from Aiven client",
+       "Prerequisites"
+      ],
+      "text": "This is what you'll need to send your logs from the AWS CloudWatch using the :doc:`Aiven client </docs/tools/cli>`.\n\n* Aiven client installed.\n\n* An Aiven account with a service running.\n\n* An AWS account, and which region it is in. \n\n* An AWS Access Key and Secret Key. Generate the credentials by visiting **IAM dashboard** then click in **Users**, open the **Security credentials** tab, and choose **Create access key**. Click on **Download** as you will need this shortly. \n\n.. important::\n\n   Your AWS credentials should have appropriate access rights. According to the official AWS documentation, the access rights required for the credentials are:\n\n   * \"logs:DescribeLogStreams\" which lists the log streams for the specified log group endpoint.\n   * \"logs:CreateLogGroup\" which creates a log group with the specified name endpoint.\n   * \"logs:CreateLogStream\" which creates a log stream for the specified log group.\n   * \"logs:PutLogEvents\" which uploads a batch of log events to the specified log stream.\n\n   .. seealso:: Find more information about `CloudWatch API <https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_Operations.html>`_."
+     },
+     {
+      "source": "docs/integrations/cloudwatch/cloudwatch-metrics.rst",
+      "headings": [
+       "Send metrics to Amazon CloudWatch"
+      ],
+      "text": "Aiven enables you to send your service metrics to your `Amazon (AWS) CloudWatch <https://aws.amazon.com/cloudwatch/>`_. This article covers all the steps to enable this integration for your Aiven service."
+     },
+     {
+      "source": "docs/products/kafka/kafka-connect/howto/s3-iam-assume-role.rst",
+      "headings": [
+       "Use AWS IAM assume role credentials provider",
+       "Request a unique IAM user from Aiven support"
+      ],
+      "text": "Every customer in Aiven has a dedicated IAM user. Therefore, there are no shared credentials and roles among customers, and a `cross-account role <https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html>`_ provides access to one Aiven project only. You can request an IAM user and the `External ID <https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-user_externalid.html>`_ (the role unique identifier) by contacting the Aiven support at ``support@aiven.io``.\n\nThe following is a sample IAM user and External ID:\n\n* IAM user: ``arn:aws:iam::012345678901:user/sample-project-user``\n* External ID: ``2f401145-06a0-4938-8e05-2d67196a0695``"
+     }
+    ],
+    "ms": 4963,
+    "input_tokens": 14312,
+    "output_tokens": 572,
+    "plan_used": 0.1
+   },
+   "verdict": {
+    "facts": [],
+    "unsupported": [],
+    "declined": true
+   },
+   "score": 1.0,
+   "correct": true,
+   "evidence_seen": false,
+   "failure": null
+  }
+ ]
+}
