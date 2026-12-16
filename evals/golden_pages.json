@@ -1,0 +1,300 @@
+{
+ "seed": 20261216,
+ "pages": [
+  {
+   "uri": "docs/products/grafana/reference/advanced-params.rst",
+   "section": "Advanced parameters for Aiven for Grafana® > public_access > grafana",
+   "product": "grafana"
+  },
+  {
+   "uri": "docs/products/flink/reference/advanced-params.rst",
+   "section": "Advanced parameters for Aiven for Apache Flink® > number_of_task_slots",
+   "product": "flink"
+  },
+  {
+   "uri": "docs/products/redis/reference/advanced-params.rst",
+   "section": "Advanced parameters for Aiven for Redis®* > redis_pubsub_client_output_buffer_limit",
+   "product": "redis"
+  },
+  {
+   "uri": "docs/products/kafka/kafka-connect/reference/advanced-params.rst",
+   "section": "List of advanced parameters > kafka_connect > connector_client_config_override_policy",
+   "product": "kafka"
+  },
+  {
+   "uri": "docs/products/mysql/reference/advanced-params.rst",
+   "section": "Advanced parameters for Aiven for MySQL > binlog_retention_period",
+   "product": "mysql"
+  },
+  {
+   "uri": "docs/products/kafka/kafka-mirrormaker/reference/advanced-params.rst",
+   "section": "List of advanced parameters > service_log",
+   "product": "kafka"
+  },
+  {
+   "uri": "docs/products/clickhouse/reference/advanced-params.rst",
+   "section": "List of advanced parameters > project_to_fork_from",
+   "product": "clickhouse"
+  },
+  {
+   "uri": "docs/products/cassandra/reference/advanced-params.rst",
+   "section": "Advanced parameters for Aiven for Apache Cassandra® > service_to_fork_from",
+   "product": "cassandra"
+  },
+  {
+   "uri": "docs/products/influxdb/reference/advanced-params.rst",
+   "section": "Advanced parameters for Aiven for InfluxDB® > influxdb > max_row_limit",
+   "product": "influxdb"
+  },
+  {
+   "uri": "docs/products/postgresql/reference/advanced-params.rst",
+   "section": "Advanced parameters for Aiven for PostgreSQL® > General parameters",
+   "product": "postgresql"
+  },
+  {
+   "uri": "docs/products/m3db/reference/advanced-params.rst",
+   "section": "Advanced parameters for Aiven for M3DB > limits > max_recently_queried_series_lookback",
+   "product": "m3db"
+  },
+  {
+   "uri": "docs/products/opensearch/reference/advanced-params.rst",
+   "section": "Advanced parameters for Aiven for OpenSearch® > opensearch > indices_recovery_max_concurrent_file_chunks",
+   "product": "opensearch"
+  },
+  {
+   "uri": "docs/products/kafka/reference/advanced-params.rst",
+   "section": "Advanced parameters for Aiven for Apache Kafka® > kafka > sasl_oauthbearer_jwks_endpoint_url",
+   "product": "kafka"
+  },
+  {
+   "uri": "docs/integrations/rsyslog/loggly.rst",
+   "section": "Log integration with Loggly > Define the Loggly integration endpoint",
+   "product": "integrations"
+  },
+  {
+   "uri": "docs/products/mysql/concepts/mysql-memory-usage.rst",
+   "section": "Understand MySQL memory usage > The InnoDB buffer pool",
+   "product": "mysql"
+  },
+  {
+   "uri": "docs/marketplace-setup.rst",
+   "section": "Set up marketplace subscriptions",
+   "product": "marketplace-setup.rst"
+  },
+  {
+   "uri": "docs/products/m3db/concepts/namespaces-aggregation.rst",
+   "section": "About M3DB namespaces and aggregation > Aggregated namespace",
+   "product": "m3db"
+  },
+  {
+   "uri": "docs/products/cassandra.rst",
+   "section": "Aiven for Apache Cassandra®",
+   "product": "products"
+  },
+  {
+   "uri": "docs/platform/howto/use-billing-groups.rst",
+   "section": "Manage billing groups > Delete billing groups",
+   "product": "platform"
+  },
+  {
+   "uri": "docs/products/opensearch/howto/list-opensearch-security.rst",
+   "section": "OpenSearch® Security management in Aiven for OpenSearch®",
+   "product": "opensearch"
+  },
+  {
+   "uri": "docs/products/grafana/concepts/grafana-features.rst",
+   "section": "Aiven for Grafana® features > Secure network connectivity",
+   "product": "grafana"
+  },
+  {
+   "uri": "docs/products/flink/concepts/checkpoints.rst",
+   "section": "Checkpoints",
+   "product": "flink"
+  },
+  {
+   "uri": "docs/products/dragonfly/howto/migrate-aiven-redis-df-console.rst",
+   "section": "Migrate Aiven for Redis®* to Aiven for Dragonfly® > Compatibility overview",
+   "product": "dragonfly"
+  },
+  {
+   "uri": "docs/products/influxdb/concepts/continuous-queries.rst",
+   "section": "Continuous queries",
+   "product": "influxdb"
+  },
+  {
+   "uri": "docs/products/kafka/howto/get-topic-partition-details.rst",
+   "section": "Get partition details of an Apache Kafka® topic > With Aiven CLI",
+   "product": "kafka"
+  },
+  {
+   "uri": "docs/tutorials/anomaly-detection.rst",
+   "section": "Streaming anomaly detection with Apache Flink®, Apache Kafka® and PostgreSQL® > Set up the IoT metrics streaming dataset > Check the data in Apache Kafka",
+   "product": "tutorials"
+  },
+  {
+   "uri": "docs/community/documentation/tips-tricks/anonymous-links.rst",
+   "section": "Create anonymous links",
+   "product": "community"
+  },
+  {
+   "uri": "docs/integrations.rst",
+   "section": "Integrations for Aiven > Available integrations",
+   "product": "integrations.rst"
+  },
+  {
+   "uri": "docs/products/clickhouse/howto/manage-databases-tables.rst",
+   "section": "Manage ClickHouse® databases and tables > Create a database",
+   "product": "clickhouse"
+  },
+  {
+   "uri": "docs/products/redis/howto/connect-node.rst",
+   "section": "Connect with NodeJS > Code",
+   "product": "redis"
+  },
+  {
+   "uri": "docs/products/cassandra/howto/connect-cqlsh-cli.rst",
+   "section": "Connect with cqlsh > Code",
+   "product": "cassandra"
+  },
+  {
+   "uri": "docs/get-started.rst",
+   "section": "Get started with Aiven",
+   "product": "get-started.rst"
+  },
+  {
+   "uri": "docs/products/postgresql/reference/terminology.rst",
+   "section": "Terminology for PostgreSQL®",
+   "product": "postgresql"
+  },
+  {
+   "uri": "docs/tools.rst",
+   "section": "Aiven tools > Tools",
+   "product": "tools.rst"
+  },
+  {
+   "uri": "docs/tools/cli/service/connector.rst",
+   "section": "avn service connector > Manage Apache Kafka® Connect connectors details > avn service connector schema",
+   "product": "tools"
+  },
+  {
+   "uri": "docs/products/kafka/howto/prevent-full-disks.rst",
+   "section": "Prevent full disks > Upgrade to a larger service plan",
+   "product": "kafka"
+  },
+  {
+   "uri": "docs/products/kafka/howto/fake-sample-data.rst",
+   "section": "Sample dataset generator for Aiven for Apache Kafka® > Fake data generator on Docker",
+   "product": "kafka"
+  },
+  {
+   "uri": "docs/platform/concepts/service-power-cycle.rst",
+   "section": "Service power cycle",
+   "product": "platform"
+  },
+  {
+   "uri": "docs/platform/howto/saml/add-azure-idp.rst",
+   "section": "Add Microsoft Azure Active Directory as an identity provider > Troubleshooting",
+   "product": "platform"
+  },
+  {
+   "uri": "docs/products/postgresql/howto/run-aiven-db-migrate-python.rst",
+   "section": "Migrate between PostgreSQL® instances using aiven-db-migrate in Python",
+   "product": "postgresql"
+  },
+  {
+   "uri": "docs/products/m3db/howto/write-python.rst",
+   "section": "Write data to M3DB with Python > Code",
+   "product": "m3db"
+  },
+  {
+   "uri": "docs/products/m3db/howto/write-php.rst",
+   "section": "Write data to M3DB with PHP > Pre-requisites",
+   "product": "m3db"
+  },
+  {
+   "uri": "docs/platform/howto/saml/add-auth0-idp.rst",
+   "section": "Add Auth0 as an identity provider > Configure SAML on Auth0",
+   "product": "platform"
+  },
+  {
+   "uri": "docs/platform/concepts/authentication-tokens.rst",
+   "section": "Authentication tokens > Considerations for working with tokens > Limit token expiry",
+   "product": "platform"
+  },
+  {
+   "uri": "docs/products/mysql/howto/create-tables-without-primary-keys.rst",
+   "section": "Create new tables without primary keys",
+   "product": "mysql"
+  },
+  {
+   "uri": "docs/products/redis/get-started.rst",
+   "section": "Get started with Aiven for Redis®*",
+   "product": "redis"
+  },
+  {
+   "uri": "docs/products/redis/concepts/overview.rst",
+   "section": "Aiven for Redis®* overview > Features and benefits of Aiven for Redis®*",
+   "product": "redis"
+  },
+  {
+   "uri": "docs/products/kafka/kafka-connect/howto/mongodb-sink-mongo.rst",
+   "section": "Create a sink connector from Apache Kafka® to MongoDB > Setup a MongoDB sink connector with Aiven Console > Define a Kafka Connect configuration file",
+   "product": "kafka"
+  },
+  {
+   "uri": "docs/products/kafka/howto/optimizing-resource-usage.rst",
+   "section": "Optimizing resource usage for Aiven for Apache Kafka® > Strategies to minimize resource usage",
+   "product": "kafka"
+  },
+  {
+   "uri": "docs/products/postgresql/concepts/pg-shared-buffers.rst",
+   "section": "Aiven for PostgreSQL® shared buffers > Inspecting the database cache performance",
+   "product": "postgresql"
+  },
+  {
+   "uri": "docs/products/mysql/howto/connect-from-mysql-workbench.rst",
+   "section": "Connect to Aiven for MySQL® with MySQL Workbench > Add a database user",
+   "product": "mysql"
+  },
+  {
+   "uri": "docs/products/flink/concepts/flink-applications.rst",
+   "section": "Aiven for Apache Flink® applications > Limitations",
+   "product": "flink"
+  },
+  {
+   "uri": "docs/tools/cli/service/m3.rst",
+   "section": "avn service m3 > Manage Aiven for M3 namespaces > avn service m3 namespace update",
+   "product": "tools"
+  },
+  {
+   "uri": "docs/platform/reference/password-policy.rst",
+   "section": "Password policy > Password requirements",
+   "product": "platform"
+  },
+  {
+   "uri": "docs/platform/howto/vnet-peering-azure.rst",
+   "section": "Set up Azure virtual network peering > Peer your network with the VPC > 14. wait until the Aiven peering connection is active",
+   "product": "platform"
+  },
+  {
+   "uri": "docs/products/postgresql/howto/pagila.rst",
+   "section": "Sample dataset for PostgreSQL®: Pagila > Sample queries",
+   "product": "postgresql"
+  },
+  {
+   "uri": "docs/tools/cli/user/user-access-token.rst",
+   "section": "avn user access-token > Manage access tokens > avn user access-token create",
+   "product": "tools"
+  },
+  {
+   "uri": "docs/platform/concepts/service_backups.rst",
+   "section": "Backups at Aiven > Backup profile per service > Aiven for InfluxDB®",
+   "product": "platform"
+  },
+  {
+   "uri": "docs/platform/concepts/free-trial.rst",
+   "section": "30-day trials > Trial features and limitations",
+   "product": "platform"
+  }
+ ]
+}

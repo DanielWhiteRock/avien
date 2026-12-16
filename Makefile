@@ -1,4 +1,4 @@
-.PHONY: up down verify-ingest seed-embeddings check lint types layers limits test logs logs-check
+.PHONY: up down verify-ingest seed-embeddings check lint types layers limits test logs logs-check eval eval-summary
 
 up:
 	docker compose up -d --build
@@ -18,6 +18,22 @@ seed-embeddings:
 	docker exec aiven-rag-app rag export-seed /tmp/seed \
 		--docs-commit $$(docker exec aiven-rag-app cat /docs/.git/HEAD)
 	docker cp aiven-rag-app:/tmp/seed/. seeds/embeddings
+
+# Score the search with the golden questions; exit 1 below evals/thresholds.json.
+# make eval SET=heldout LABEL=first_pass
+SET ?= golden
+LABEL ?=
+COMMIT = $(shell git rev-parse --short HEAD)$(shell git diff --quiet HEAD -- src seeds || echo -dirty)
+eval:
+	docker exec aiven-rag-app rm -rf /tmp/out
+	docker cp -q evals/. aiven-rag-app:/tmp/evals
+	docker exec aiven-rag-app rag eval /tmp/evals/$(SET).jsonl --out /tmp/out \
+		--commit "$(COMMIT)" --label "$(LABEL)" --thresholds /tmp/evals/thresholds.json; \
+		code=$$?; docker cp -q aiven-rag-app:/tmp/out/. eval_reports && exit $$code
+
+# All reports on one page: eval_reports/SUMMARY.md
+eval-summary:
+	uv run rag eval-summary eval_reports
 
 check: lint types layers limits test
 

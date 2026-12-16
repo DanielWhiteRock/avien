@@ -15,6 +15,7 @@ from rag.domain.ingest_types import (
     IngestSummary,
     IngestTarget,
 )
+from rag.entrypoints.cli_eval import add_eval_commands
 from rag.entrypoints.cli_search import add_search_commands
 from rag.entrypoints.settings import Settings
 from rag.entrypoints.wiring import DOCS_COLLECTION, Container
@@ -161,6 +162,7 @@ def build_parser() -> argparse.ArgumentParser:
     export.add_argument("folder", type=Path)
     export.add_argument("--docs-commit", default="")
     add_search_commands(add)
+    add_eval_commands(add)
     return parser
 
 
