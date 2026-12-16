@@ -7,6 +7,7 @@ from collections.abc import Callable, Sequence
 import psycopg
 
 from rag.entrypoints.settings import Settings
+from rag.infrastructure.embedding.onnx import OnnxEmbedder
 from rag.infrastructure.logging import configure_logging
 from rag.infrastructure.postgres.migrate import migrate
 
@@ -26,6 +27,12 @@ def run_health(settings: Settings, _: argparse.Namespace) -> int:
     return 0
 
 
+def run_embed_check(settings: Settings, _: argparse.Namespace) -> int:
+    vector = OnnxEmbedder(settings.model_dir, settings.embed_threads).embed_query("ready?")
+    print(f"{len(vector)} dimensions, ok")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="rag", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -35,6 +42,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     add("migrate", run_migrate, "create or update the database schema")
     add("health", run_health, "check the database")
+    add("embed-check", run_embed_check, "load the embedding model and embed one sentence")
     return parser
 
 

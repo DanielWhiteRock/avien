@@ -73,3 +73,7 @@ strict = true
 python_version = "3.12"
 files = ["src", "scripts", "tests"]
 plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["onnxruntime.*", "sentence_transformers.*"]
+ignore_missing_imports = true
