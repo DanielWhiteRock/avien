@@ -15,6 +15,10 @@ Latest golden run: 50 questions, commit `5300cf3`. 0 of them were reviewed by a 
 
 Search time: p50 95 ms, p95 134 ms.
 
+Held-out, first pass: evidence@8 **0.92** (0.85 to 0.96, 90 questions).
+
+Difference to golden: 0.01, within 0.10.
+
 | Kind | Found at 8 |
 |---|---|
 | cli | 3 of 3 |
@@ -29,8 +33,102 @@ Scored by a judge from 0 to 1.
 
 | Time | Commit | Set | Label | Mean score | Correct |
 |---|---|---|---|---|---|
+| 2026-12-16 14:03 | `2830123` | heldout | first_pass | 0.92 | 78 of 100 |
 | 2026-12-16 12:27 | `daab866` | group-2 | first-run | 1.00 | 10 of 10 |
 | 2026-12-16 12:25 | `daab866` | group-1 | first-run | 1.00 | 10 of 10 |
+
+### heldout-004: I've been analysing slow queries on my Postgres service with pg_stat_statements and want to throw away the statistics gathered so far and start over. What do I run?
+
+- not supported: Collection restarts straight away after the reset.
+
+### heldout-007: My OpenSearch aggregation queries are hitting a bucket limit. If I never set search.max_buckets on my Aiven for OpenSearch service, what limit is in effect?
+
+- not supported: Higher search.max_buckets values use more heap memory
+
+### heldout-009: How do I move table data from one Aiven for ClickHouse service into a different ClickHouse service?
+
+- not supported: The source hostname, port, username and password can be found in the source service's connection details.
+
+### heldout-012: If I migrate my Aiven for PostgreSQL service to another region, how much downtime should I expect?
+
+- not supported: Connections will drop at the primary switchover (passages tie the interruption to DNS propagation)
+- not supported: The total migration duration depends on how much data has to replicate
+
+### heldout-019: My Kafka JDBC source connector runs in incrementing mode on a students table. If someone updates a student's name without changing the id, will that change show up in Kafka?
+
+- not supported: timestamp+incrementing mode will catch updates to existing rows
+- not supported: The table needs a timestamp column the database updates on every row change, otherwise updates are missed
+- not supported: In MySQL this is done with ON UPDATE CURRENT_TIMESTAMP
+- not supported: Log-based CDC such as Debezium would capture updates and deletes
+
+### heldout-020: After running terraform apply to peer my AWS VPC with an Aiven project VPC, what state should the peering connection reach, and roughly how long does it take?
+
+- not supported: Aiven polls for the AWS peering acceptance and moves the state to ACTIVE once it detects it (the AWS guide doesn't say this; only the Azure and Transit Gateway guides describe polling).
+
+### heldout-022: Can I use Grafana dashboard previews on an Aiven for Grafana Hobbyist plan?
+
+- not supported: The claim that resource intensity is why previews are unavailable on Hobbyist/Startup-1; the docs never give a reason for the restriction.
+
+### heldout-027: Clients on a slow link get 'Bad handshake' errors from my Aiven for MySQL service. Which setting controls how long the server waits for the connect packet?
+
+- not supported: connect_timeout can be changed in the Aiven Console advanced configuration, or with the Aiven CLI or API
+
+### heldout-028: Adding a primary key to a big table on Aiven for MySQL fails with an error saying creating index 'PRIMARY' needed more bytes of modification log than allowed. How do I get the ALTER TABLE through?
+
+- not supported: The log fills up with writes that arrive while a long index build runs online on a big table.
+
+### heldout-033: I'm creating a JDBC source connector from Aiven for PostgreSQL to Kafka that should only pick up new rows by an ever-increasing id. Which connector config properties set that up?
+
+- not supported: timestamp+incrementing mode catches updates to existing rows (passages don't describe timestamp behavior)
+
+### heldout-034: After a failover in my Aiven for Dragonfly service, do I have to change the connection URI in my application?
+
+- not supported: On the Startup plan, the URI stays the same after a node is replaced and restored from backup
+
+### heldout-042: For Aiven for ClickHouse, which option lets clients reach the HTTPS interface through a DNS name that resolves to the service's private IP addresses?
+
+- not supported: private_access.clickhouse covers the native TCP interface
+
+### heldout-043: Can I turn on tiered storage for a log-compacted topic in Aiven for Apache Kafka?
+
+- not supported: Tiered storage can be used with a topic that has a time- or size-based delete retention policy.
+
+### heldout-047: I'm setting up OpenID Connect login for Aiven for OpenSearch. What URL goes into connect_url?
+
+- not supported: In the Aiven Console, the connect_url value is the same as the one entered in the IdP URL field.
+
+### heldout-050: How many seconds of downtime should I expect when an Aiven for Dragonfly service fails over to its standby node?
+
+- not supported: Clients need to reconnect and re-resolve DNS after failover.
+
+### heldout-052: My Aiven Terraform deployment keeps failing and support wants a debug log saved to a file. Which environment variables do I need to set?
+
+- not supported: The debug log can contain sensitive data such as API request details or the Aiven API token
+- not supported: The log file grows quickly
+
+### heldout-059: My Aiven for ClickHouse service runs in a project VPC. How can I let MySQL-protocol clients connect to it from the public internet?
+
+- not supported: The `clickhouse` public_access toggle corresponds to the native TCP interface.
+
+### heldout-062: I built a Grafana panel on my Aiven for PostgreSQL data, but my table has no time column and Grafana wants one. What can I put in the query instead?
+
+- not supported: Using NOW() works for stat, gauge, bar and table panels but won't give a real time axis.
+
+### heldout-073: Does Aiven email the organization before the payment card used by a billing group expires?
+
+- not supported: The card's expiry date can be checked under Billing → Payment methods → Payment cards in the Aiven Console.
+
+### heldout-078: I forked one of my Aiven services and the copy has none of the integrations the original had. Is that expected?
+
+- not supported: Integrations don't carry over because the fork restores from backup and doesn't communicate with the original (causal link not in docs).
+
+### heldout-081: I'm creating a remote syslog endpoint to ship Aiven logs to Sumo Logic. Which values can I put in place of YOUR_DEPLOYMENT in the collector server name?
+
+- not supported: An EU Sumo Logic account would use syslog.collection.eu.sumologic.com (docs don't map deployments to regions).
+
+### heldout-092: My Flink PostgreSQL CDC source fails with "must be superuser to create FOR ALL TABLES publication". How do I fix it on Aiven for PostgreSQL?
+
+- not supported: Then redeploy or restart your Flink application (Flink docs do not mention restarting after creating the publication)
 
 ## Questions not found
 
@@ -74,6 +172,7 @@ Came back instead:
 
 | Time | Commit | Set | Label | evidence@8 | MRR |
 |---|---|---|---|---|---|
+| 2026-12-16 13:54 | `f23614d` | heldout | first_pass | 0.92 | 0.71 |
 | 2026-12-16 13:41 | `5300cf3` | golden | after-review | 0.93 | 0.70 |
 | 2026-12-16 12:09 | `7e2ec64` | golden | tuned | 0.93 | 0.71 |
 | 2026-12-16 11:06 | `942043f-dirty` | golden | first_baseline | 0.73 | 0.53 |

@@ -157,21 +157,36 @@ No environment variable is required, so there is nowhere to get one from. To cha
 | `POSTGRES_PASSWORD` | `rag` | Set it before the first start. The database has no port outside Docker |
 | `DOCS_COMMIT` | `9848c92…` | Version of Aiven's docs. Another version needs embeddings that are not in `seeds/` |
 
-## How good is the search?
+## How good is it?
 
-**The right passage is among the 8 that Claude gets for 42 of 45 questions** (93%, 95% interval 82 to 98%),
-and it is the first one for 26. The set has 50 questions from pages drawn at random; 5 of them have no
-answer in the docs. [eval_reports/SUMMARY.md](eval_reports/SUMMARY.md) lists every question that is not found,
-and `make eval` measures again.
+**Does search find the right passage?** Counted as found when one of the 8 passages that Claude receives
+contains the sentence with the answer.
 
-Read that score as optimistic. The agent that built the search also wrote these questions, we compared 12
-variants of the search on them, and no person has reviewed them yet.
+| Questions | Found | 95% interval |
+|---|---|---|
+| Golden set, used for tuning | 42 of 45 (93%) | 82 to 98% |
+| Held-out set, asked once after the build was frozen | **83 of 90 (92%)** | 85 to 96% |
 
-Claude's whole answers are tested too. Fresh agents that had not seen the code wrote two new groups of 10
-questions, each with one that the docs do not answer. Claude Sonnet answered them through this server, and
-Claude Opus scored the answers. **All 20 were correct.** The judge also caught all 10 wrong answers that we
-gave it on purpose. Twenty questions are a small sample: the true rate could be as low as 84%.
-`make eval-answers SET=group-1` repeats this with your own Claude login.
+The right passage is the first one in 60% of the cases.
+
+**Are Claude's answers right?** Claude Sonnet answered the 100 held-out questions through this server, and
+Claude Opus checked each answer against the docs.
+
+| | |
+|---|---|
+| Expected facts stated | 137 of 137, none contradicted |
+| Questions without an answer in the docs | 10 of 10 declined |
+| Answers with a detail that the docs do not state | **22 of 100** |
+| Mean score, where such details cost points | 0.92 |
+
+So the answers are right, but about one in five adds something from Claude's own knowledge without saying so,
+although the server asks it not to.
+
+Know this about the numbers: models wrote all questions and judged the answers. Fresh agents that had not
+seen the code wrote the held-out set, but the agent that built the search wrote the golden one, and no person
+has reviewed them yet. [eval_reports/SUMMARY.md](eval_reports/SUMMARY.md) lists every question that search
+missed and every answer that lost points. `make eval` repeats the search scores, and
+`make eval-answers SET=group-1` scores 10 answers with your own Claude login.
 
 ## If it had to grow
 
@@ -202,6 +217,7 @@ Unchanged documents are already skipped, and in a changed document only new chun
 - A web page that needs JavaScript or a login gives an error or little text.
 - Long documents take a while: my laptop embeds about 7 full chunks of 450 tokens per second, and up to
   twice as many short ones.
+- I ran this on an Intel Mac. On Apple silicon Docker builds it for that processor; I could not test that.
 - Word files (`.docx`) are not read. Export them as PDF or text.
 - Text files in an old encoding other than Western European become unreadable. UTF-8 and UTF-16 work, and
   web pages may name their encoding.

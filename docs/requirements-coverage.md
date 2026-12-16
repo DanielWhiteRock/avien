@@ -55,7 +55,7 @@ Every requirement in the assignment, how it is met, and the proof. The last colu
 
 | Criterion | What we do about it |
 |---|---|
-| Runs from the README on the first try | Rehearsal; only Docker needed; Intel and ARM images built |
+| Runs from the README on the first try | Rehearsal; only Docker needed; Built on the reviewer's own machine, so for its own processor |
 | "Retrieval quality on a few documents we bring" | Markdown, RST, HTML, text and PDF; [a test set that is not Aiven's](../tests/quality/test_foreign_documents.py) |
 | Code clarity and structure | Layers checked by a tool, small files, strict types |
 | Honesty about limits | Limits section in the README; the first held-out score published as it is |
@@ -81,7 +81,7 @@ Every requirement in the assignment, how it is met, and the proof. The last colu
 | Error messages reach Claude | The SDK hides ordinary exceptions; we tested it | Known errors use `ToolError` |
 | Seeded vectors need no explanation | They could look like skipping the local model | Disclosed, with a command that rebuilds them |
 | The Claude Code snippet also works in Claude Desktop | Desktop may not find `docker` on its path | A separate snippet. Not tested, and the README says so |
-| Testing on this Intel Mac is enough | Reviewers may use Apple silicon | An ARM image was built and checked under emulation |
+| Testing on this Intel Mac is enough | Reviewers may use Apple silicon | An ARM image builds, but the embedding model was not run on ARM |
 | A URL is a web page | It may be a GitHub link | File links work; repository links get an explanation |
 | A web UI was needed | The assignment never asks for one | Removed |
 
@@ -92,5 +92,6 @@ because it does ask to "measure, and explain".
 
 ## Open risks
 
-- The ARM image is tested under emulation, not on a real Apple silicon Mac.
+- Nothing was run on a real Apple silicon Mac. The image builds on the machine that runs it; for ARM we only
+  checked, under emulation, that it builds and starts.
 - Answer quality depends on the reviewer's Claude model, which we do not control.

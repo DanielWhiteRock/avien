@@ -63,5 +63,11 @@ the docs and marks claims that neither the passages nor the evidence support.
 **What would you do next?** MCP over HTTP, so that one process serves everybody; then a webhook for
 changed docs. [The scaling document](design/11-scaling-path.md).
 
+**Is it overfitted to your questions?** Search found 93% on the tuned set and 92% on 100 new questions that
+were asked once after the freeze.
+
+**What is its weakest point?** About one answer in five adds a detail that the docs do not state. The facts
+asked for were all right, 137 of 137.
+
 **What are you least sure about?** Scores come from questions that models wrote. Real users ask worse
 questions. And the docs are from January 2024.

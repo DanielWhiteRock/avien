@@ -125,3 +125,13 @@ each with a test that failed first:
 
 The index now has 4,336 chunks; earlier entries name older counts. The golden score did not change: 42 of
 45. Not fixed, and listed as limits: old non-Western encodings and Word files.
+
+## 2026-12-16 — The held-out set, asked once
+
+- Frozen at tag `freeze-1`; the questions were committed before they were asked. Search found 83 of 90, golden
+  42 of 45: a difference of one point, so tuning on golden did not mislead us.
+- Answers scored 0.92 on average. Every expected fact was stated. All lost points are details that the docs do
+  not state. In groups 1 and 2 this never happened, which shows how little 20 questions can tell.
+- The run stopped after 80 answers at the 5-hour limit of the Claude plan, and continued with the other 20
+  after the reset. No finished answer was asked again.
+- Nothing was changed because of these results. Cost if wrong: a known weakness ships, and is stated.
