@@ -8,7 +8,7 @@ Every requirement in the assignment, how it is met, and the proof. The last colu
 | The assignment says | How we meet it | Proof | Task |
 |---|---|---|---|
 | "Ingest the whole repo (the Markdown and RST content), not a subset" | All 845 `.md` and `.rst` files at the repository's last commit | `rag verify`: 845 of 845; [no text is lost](../tests/quality/test_corpus_chunks.py) | 3, 9 |
-| "It is a few million tokens" | We count 0.95 million in those files with bge's tokenizer. The gap is stated in the README | Script output in the decisions log | 12 |
+| "It is a few million tokens" | We count 0.95 million in those files with bge's tokenizer. The gap is stated in [assumptions and limits](assumptions_limitions.md) | Script output in the decisions log | 12 |
 | "the server has to retrieve well" | Hybrid search, tuned on measured results | [Scores](../eval_reports/SUMMARY.md) | 13, 14, 17 |
 | "questions whose answers live in specific pages, for example a configuration parameter, a limit, or a step in a how-to guide" | Those are the question kinds in both sets. Parameters are tied to their product; hidden variables are resolved | [Scores by kind](../eval_reports/SUMMARY.md) | 3, 13 |
 
@@ -43,12 +43,12 @@ Every requirement in the assignment, how it is met, and the proof. The last colu
 | Source, `Dockerfile`, `docker-compose.yml` | In the repository | 1 |
 | README: running "in under 10 minutes, without asking you questions" | 2 min 31 s from an empty Docker, downloads included | 12, 16 |
 | README: "how the schema is created" | Migrations run by the `setup` container; stated | 12 |
-| README: "exact MCP config snippet" for "Claude Desktop / Claude Code" | Both. Desktop needs the full path to `docker` | 12 |
-| README: "Required environment variables and where to get them" | None required; optional ones listed | 12 |
+| README: "exact MCP config snippet" for "Claude Desktop / Claude Code" | Claude Code in the README; Desktop, which needs the full path to `docker`, in the [extended README](../readme_extended.md) | 12 |
+| README: "Required environment variables and where to get them" | None required, as the README says; optional ones are in the [extended README](../readme_extended.md) | 12 |
 | README: "short example session" | Real questions with real output | 12 |
 | Live demo and code walk-through | `docs/demo.md`, rehearsed | 16 |
-| "explain what you would change" at 10x content, 10x requests, frequent changes | Design document 11, summarised in the README | 12 |
-| "If something is unclear, make a reasonable assumption and write it down in the README" | The list below | 12 |
+| "explain what you would change" at 10x content, 10x requests, frequent changes | [Design document 11](design/11-scaling-path.md), linked from the README | 12 |
+| "If something is unclear, make a reasonable assumption and write it down in the README" | The main ones in the README, the rest in [assumptions and limits](assumptions_limitions.md) | 12 |
 | Email to both reviewers, subject "Home assignment - \<your-name\>", with repository access | Daniel sends it | 18 |
 
 ## Evaluation criteria
@@ -58,7 +58,7 @@ Every requirement in the assignment, how it is met, and the proof. The last colu
 | Runs from the README on the first try | Rehearsal; only Docker needed; Built on the reviewer's own machine, so for its own processor |
 | "Retrieval quality on a few documents we bring" | Markdown, RST, HTML, text and PDF; [a test set that is not Aiven's](../tests/quality/test_foreign_documents.py) |
 | Code clarity and structure | Layers checked by a tool, small files, strict types |
-| Honesty about limits | Limits section in the README; the first held-out score published as it is |
+| Honesty about limits | Main limits in the README, all in [assumptions and limits](assumptions_limitions.md); the first held-out score published as it is |
 | Quality of reasoning | Decisions log with measurements and the cost of being wrong |
 
 ## Assumptions
@@ -80,7 +80,7 @@ Every requirement in the assignment, how it is met, and the proof. The last colu
 | Reviewers would put files in `./inbox` | They will type any path on their disk | The error gives Claude the exact folder to copy to; tested with Claude Code |
 | Error messages reach Claude | The SDK hides ordinary exceptions; we tested it | Known errors use `ToolError` |
 | Seeded vectors need no explanation | They could look like skipping the local model | Disclosed, with a command that rebuilds them |
-| The Claude Code snippet also works in Claude Desktop | Desktop may not find `docker` on its path | A separate snippet. Not tested, and the README says so |
+| The Claude Code snippet also works in Claude Desktop | Desktop may not find `docker` on its path | A separate snippet. Not tested, and both README pages say so |
 | Testing on this Intel Mac is enough | Reviewers may use Apple silicon | An ARM image builds, but the embedding model was not run on ARM |
 | A URL is a web page | It may be a GitHub link | File links work; repository links get an explanation |
 | A web UI was needed | The assignment never asks for one | Removed |
