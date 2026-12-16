@@ -34,7 +34,7 @@ files and run commands.
 | Leaked credentials | There are none: the server uses no key. The answer evaluation uses the developer's own Claude login, on the host only | Built |
 | Tampered model file | Pinned revision and checksum at build | Built |
 | Container privileges | Non-root user; Postgres not published to the host | Built |
-| Vulnerable libraries | Lockfile and an audit in `make check` | Built |
+| Vulnerable libraries | Lockfile, and `make audit` before a release | Built |
 | Several users or tenants | Authentication, and a tenant column with row-level security | Paper |
 
 ## Personal data

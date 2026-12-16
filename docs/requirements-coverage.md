@@ -1,23 +1,23 @@
 # Requirements coverage
 
-Every requirement in the assignment, how the design meets it, and the plan task that proves it.
-"Proof" describes a check that will exist; nothing is built yet.
+Every requirement in the assignment, how it is met, and the proof. The last column is the task in the
+[plan](superpowers/plans/2026-12-16-rag-mcp.md).
 
 ## Knowledge base
 
 | The assignment says | How we meet it | Proof | Task |
 |---|---|---|---|
-| "Ingest the whole repo (the Markdown and RST content), not a subset" | All 845 `.md` and `.rst` files at the repository's last commit | `rag verify`: 845 of 845, no text left out | 3, 9 |
+| "Ingest the whole repo (the Markdown and RST content), not a subset" | All 845 `.md` and `.rst` files at the repository's last commit | `rag verify`: 845 of 845; [no text is lost](../tests/quality/test_corpus_chunks.py) | 3, 9 |
 | "It is a few million tokens" | We count 0.95 million in those files with bge's tokenizer. The gap is stated in the README | Script output in the decisions log | 12 |
-| "the server has to retrieve well" | Hybrid search, tuned on measured results | Golden and held-out scores | 13, 14, 17 |
-| "questions whose answers live in specific pages, for example a configuration parameter, a limit, or a step in a how-to guide" | Those are the question kinds in both sets. Parameters are tied to their product; hidden variables are resolved | Scores split by kind | 3, 13 |
+| "the server has to retrieve well" | Hybrid search, tuned on measured results | [Scores](../eval_reports/SUMMARY.md) | 13, 14, 17 |
+| "questions whose answers live in specific pages, for example a configuration parameter, a limit, or a step in a how-to guide" | Those are the question kinds in both sets. Parameters are tied to their product; hidden variables are resolved | [Scores by kind](../eval_reports/SUMMARY.md) | 3, 13 |
 
 ## Tools
 
 | The assignment says | How we meet it | Proof | Task |
 |---|---|---|---|
 | `ingest` accepts text | `text` + `name` | MCP test over stdio | 11 |
-| `ingest` accepts a file path | Files in `./inbox`; for any other path the error tells Claude where to copy it | Claude Code session that starts from a path outside the inbox | 8, 11 |
+| `ingest` accepts a file path | Files in `./inbox`; for any other path the error tells Claude where to copy it | [Claude Code session](../scripts/claude_smoke.sh) that starts from a path outside the inbox | 8, 11 |
 | `ingest` accepts a URL | Web pages, raw files, GitHub file links, PDFs | Tests against a local HTTP server | 8 |
 | "documents larger than a single embedding context" | Chunks of at most 450 tokens | Property test; a 175 KB page from the corpus | 5 |
 | `search` returns "the most relevant chunks with their source" | Passages with path, URL, headings | MCP test | 10, 11 |
@@ -27,12 +27,12 @@ Every requirement in the assignment, how the design meets it, and the plan task 
 
 | The assignment says | How we meet it | Proof | Task |
 |---|---|---|---|
-| "Works with Claude Code over stdio" | `docker exec -i aiven-rag-app rag mcp` | Scripted `claude -p` session | 11 |
+| "Works with Claude Code over stdio" | `docker exec -i aiven-rag-app rag mcp` | [Scripted session](../scripts/claude_smoke.sh) | 11 |
 | "local open source model that runs inside the container" | bge-small-en-v1.5, in the image | Runs with the network off | 6 |
 | "No API key should be required" | None exists | `.env` is optional | 12 |
 | Hosted provider "is optional" | Not built; `Embedder` is the place for it | — | — |
 | "PostgreSQL with the pgvector extension" | `pgvector/pgvector:pg16` | Integration tests | 7 |
-| "one command brings up both the database and the server" | `docker compose up -d --build` | Clean-machine rehearsal | 1, 16 |
+| "one command brings up both the database and the server" | `docker compose up -d --build` | Started from an empty Docker in 2 min 31 s | 1, 16 |
 | "Data must persist across restarts" | Named volume | Ingest, `down`, `up`, search | 9 |
 | "Keep other external dependencies to what you can justify" | Each is justified in design document 08 | Review | 1 |
 
@@ -41,7 +41,7 @@ Every requirement in the assignment, how the design meets it, and the plan task 
 | The assignment says | How we meet it | Task |
 |---|---|---|
 | Source, `Dockerfile`, `docker-compose.yml` | In the repository | 1 |
-| README: running "in under 10 minutes, without asking you questions" | Timed rehearsal from an empty Docker cache | 12, 16 |
+| README: running "in under 10 minutes, without asking you questions" | 2 min 31 s from an empty Docker, downloads included | 12, 16 |
 | README: "how the schema is created" | Migrations run by the `setup` container; stated | 12 |
 | README: "exact MCP config snippet" for "Claude Desktop / Claude Code" | Both. Desktop needs the full path to `docker` | 12 |
 | README: "Required environment variables and where to get them" | None required; optional ones listed | 12 |
@@ -56,12 +56,12 @@ Every requirement in the assignment, how the design meets it, and the plan task 
 | Criterion | What we do about it |
 |---|---|
 | Runs from the README on the first try | Rehearsal; only Docker needed; Intel and ARM images built |
-| "Retrieval quality on a few documents we bring" | Markdown, RST, HTML, text and PDF; a test set that is not Aiven's |
+| "Retrieval quality on a few documents we bring" | Markdown, RST, HTML, text and PDF; [a test set that is not Aiven's](../tests/quality/test_foreign_documents.py) |
 | Code clarity and structure | Layers checked by a tool, small files, strict types |
 | Honesty about limits | Limits section in the README; the first held-out score published as it is |
 | Quality of reasoning | Decisions log with measurements and the cost of being wrong |
 
-## Assumptions, to be copied into the README
+## Assumptions
 
 1. **Docs version.** The repository is marked as Aiven's former documentation; its last commit is from
    January 2024. We use it because the assignment names it. Answers can differ from today's docs.
@@ -77,21 +77,20 @@ Every requirement in the assignment, how the design meets it, and the plan task 
 
 | We had assumed | Problem | Now |
 |---|---|---|
-| Reviewers would put files in `./inbox` | They will type any path on their disk | The error will give Claude the exact folder to copy to; task 11 tests it with Claude Code |
+| Reviewers would put files in `./inbox` | They will type any path on their disk | The error gives Claude the exact folder to copy to; tested with Claude Code |
 | Error messages reach Claude | The SDK hides ordinary exceptions; we tested it | Known errors use `ToolError` |
 | Seeded vectors need no explanation | They could look like skipping the local model | Disclosed, with a command that rebuilds them |
-| The Claude Code snippet also works in Claude Desktop | Desktop may not find `docker` on its path | A separate snippet, to be tested in task 12 |
-| Testing on this Intel Mac is enough | Reviewers may use Apple silicon | An ARM image will be built and checked under emulation in task 16 |
+| The Claude Code snippet also works in Claude Desktop | Desktop may not find `docker` on its path | A separate snippet. Not tested, and the README says so |
+| Testing on this Intel Mac is enough | Reviewers may use Apple silicon | An ARM image was built and checked under emulation |
 | A URL is a web page | It may be a GitHub link | File links work; repository links get an explanation |
 | A web UI was needed | The assignment never asks for one | Removed |
 
 ## Beyond the assignment
 
 The assignment does not ask for question sets, a judge, traces or a completeness check. They are here
-because it does ask to "measure, and explain". If time is short, the judge goes first.
+because it does ask to "measure, and explain".
 
 ## Open risks
 
-- The 10-minute start is not measured yet. The model download alone took about two minutes here.
 - The ARM image is tested under emulation, not on a real Apple silicon Mac.
 - Answer quality depends on the reviewer's Claude model, which we do not control.

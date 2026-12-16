@@ -1,4 +1,4 @@
-.PHONY: up down verify-ingest seed-embeddings check lint types layers limits test logs logs-check eval eval-answers eval-summary
+.PHONY: up down verify-ingest seed-embeddings check lint types layers limits test logs logs-check audit eval eval-answers eval-summary
 
 up:
 	docker compose up -d --build
@@ -39,6 +39,11 @@ eval-answers:
 # All reports on one page: eval_reports/SUMMARY.md
 eval-summary:
 	uv run rag eval-summary eval_reports
+
+# Known vulnerabilities in the locked dependencies. Needs the network.
+audit:
+	uv export --frozen --no-dev --no-emit-project -q -o /tmp/aiven-rag-requirements.txt
+	uvx pip-audit --disable-pip -r /tmp/aiven-rag-requirements.txt
 
 check: lint types layers limits test
 

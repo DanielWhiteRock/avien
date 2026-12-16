@@ -18,8 +18,9 @@ cd aiven-rag-mcp
 docker compose up -d --build
 ```
 
-The command returns when the docs are indexed and the server is ready. Most of the first start is
-downloading base images and the embedding model (about 130 MB). To see that nothing is missing:
+The command returns when the docs are indexed and the server is ready. From an empty Docker, downloads
+included, that took **2 minutes 31 seconds** on my Intel laptop. Later starts take seconds and work
+offline with `docker compose up -d`. To see that nothing is missing:
 
 ```bash
 docker exec aiven-rag-app rag verify
