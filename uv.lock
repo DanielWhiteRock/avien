@@ -41,6 +41,7 @@ dev = [
     { name = "reportlab" },
     { name = "ruff" },
     { name = "testcontainers" },
+    { name = "types-reportlab" },
 ]
 
 [package.metadata]
@@ -75,6 +76,7 @@ dev = [
     { name = "reportlab", specifier = ">=4.0" },
     { name = "ruff", specifier = ">=0.17" },
     { name = "testcontainers", extras = ["postgres"], specifier = ">=4.15" },
+    { name = "types-reportlab", specifier = ">=5.1.0.20261204" },
 ]
 
 [[package]]
@@ -1692,6 +1694,15 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/ee/9f/c5201d42a484c061e528825fc8e2d565f5abd50a4ced6fb7d29c4ec99b2b/truststore-0.10.5.tar.gz", hash = "sha256:30d36967ccaded5cbb38d602c433f53600036c79d502f4533a49b60a03bbefcd", size = 28091, upload-time = "2026-10-12T22:27:31.808Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/51/e9/3a7820be2bb0fe53b6bc9c3be26d3d1158004e4c3ab953aa6840b955b1e9/truststore-0.10.5-py3-none-any.whl", hash = "sha256:9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c", size = 19017, upload-time = "2026-10-12T22:27:30.377Z" },
+]
+
+[[package]]
+name = "types-reportlab"
+version = "5.1.0.20261204"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/75/8d/b0ec896852e111a8bde65741ef2debec7fe10af5ff3b97aae839e927f025/types_reportlab-5.1.0.20261204.tar.gz", hash = "sha256:61f6f971571646127b01eab297c27ced0cc3b3c741eb71712409a48d5f0002c2", size = 73988, upload-time = "2026-12-04T02:37:55.053Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/d6/56/a1fc6f77ba3a6416176b1ac26474c4b6983c33c08f00c3d1d00aec2328aa/types_reportlab-5.1.0.20261204-py3-none-any.whl", hash = "sha256:0e8379676ee70780524ca931129972522e4e680b6a7a1b9242ebaf26a92d5d00", size = 114081, upload-time = "2026-12-04T02:37:53.839Z" },
 ]
 
 [[package]]

@@ -45,6 +45,7 @@ dev = [
     "reportlab>=4.0",
     "ruff>=0.17",
     "testcontainers[postgres]>=4.15",
+    "types-reportlab>=5.1.0.20261204",
 ]
 
 [tool.pytest.ini_options]
