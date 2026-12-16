@@ -43,7 +43,9 @@ chance. It stays because of bare names: vectors miss `TopicAuthorizationFailedEr
 **Why a small embedding model?** We planned the larger one. The small one found 41 questions against 40, is a
 third of the size, and is more than twice as fast.
 
-**Why no reranker?** One more question found, for over a second per search.
+**Why no reranker?** Measured on the shipped search with 63 questions: the right passage is first 44 times
+instead of 38, but in the 8 that Claude reads equally often, 60. It costs 0.2 to 1.4 seconds per search. For
+a client that shows one result I would add it.
 
 **Why no vector index?** A full scan of 4,330 vectors takes under 20 ms and never misses. At ten times the
 content I would add HNSW and check it against the full scan.

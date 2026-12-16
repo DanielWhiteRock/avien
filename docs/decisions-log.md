@@ -102,3 +102,9 @@ Results and rules are in `design/09-technology-and-tradeoffs.md`.
 - The first trial found a fault in the evaluation, not in the search: the judge was not shown the headings
   that Claude gets, and called a true claim unsupported. Fixed before the first group.
 - Groups 3 and 4 are written but not used. They are for the next change to the search.
+
+## 2026-12-16 — Reranker, measured again
+
+- Daniel asked why there is none. The first measurement was on a setup that we no longer ship, so it was
+  repeated on the current one. It still finds no additional passage and stays out. Cost if wrong: one class
+  behind an existing port.
