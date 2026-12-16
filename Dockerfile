@@ -21,6 +21,7 @@ RUN uv sync --frozen --no-dev --no-install-project
 
 COPY --from=model /model ./models/bge-base-en-v1.5
 
+COPY seeds ./seeds
 COPY src ./src
 RUN uv sync --frozen --no-dev --no-editable
 

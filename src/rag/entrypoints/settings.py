@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     seed_dir: Path = Path("/app/seeds/embeddings")
     search_top_k: int = Field(default=8, ge=1, le=20)
     search_candidates: int = Field(default=50, ge=1, le=500)
+    weak_below: float = Field(default=0.0, ge=0, le=1)
     reranker: Literal["none", "cross-encoder"] = "none"
     max_document_bytes: int = Field(default=10_485_760, gt=0)
     embed_threads: int = Field(default=4, ge=1)

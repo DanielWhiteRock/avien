@@ -97,6 +97,18 @@ class PostgresLedger:
             )
         return self._counts(run_id)
 
+    def vanished(self, run_id: UUID) -> list[str]:
+        with self._database.connection() as conn:
+            rows = conn.execute(
+                "select s.uri from sources s "
+                "join ingest_runs wrote on wrote.id = s.last_ingest_run_id "
+                "join ingest_runs this on this.id = %(run)s and this.target = wrote.target "
+                "where not exists (select from ingest_files f "
+                "where f.ingest_run_id = this.id and f.uri = s.uri) order by s.uri",
+                {"run": run_id},
+            ).fetchall()
+        return [row["uri"] for row in rows]
+
     def failures(self, run_id: UUID) -> dict[str, str]:
         with self._database.connection() as conn:
             rows = conn.execute(

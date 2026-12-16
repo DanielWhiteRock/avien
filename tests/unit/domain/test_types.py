@@ -39,6 +39,10 @@ def test_query_length_is_limited(text: str) -> None:
         SearchQuery(text=text, origin=SearchOrigin.MCP)
 
 
+def test_query_loses_characters_that_postgres_refuses() -> None:
+    assert SearchQuery(text="a\x00b", origin=SearchOrigin.MCP).text == "ab"
+
+
 @pytest.mark.parametrize("top_k", [0, 21])
 def test_top_k_is_limited(top_k: int) -> None:
     with pytest.raises(ValidationError):

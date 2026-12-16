@@ -1,4 +1,4 @@
-.PHONY: up down check lint types layers limits test logs logs-check
+.PHONY: up down verify-ingest seed-embeddings check lint types layers limits test logs logs-check
 
 up:
 	docker compose up -d --build
@@ -6,6 +6,18 @@ up:
 # Stops the stack and deletes its data.
 down:
 	docker compose down -v
+
+# Every docs file is in the index and no text was lost; exit 1 otherwise.
+verify-ingest:
+	docker exec aiven-rag-app rag verify
+
+# Compute every embedding with the model in the container (about 15 minutes) and write the
+# seed file. Needed after a change to the chunker or the model. Deletes the index first.
+seed-embeddings:
+	docker exec aiven-rag-app rag reindex --no-seed --yes
+	docker exec aiven-rag-app rag export-seed /tmp/seed \
+		--docs-commit $$(docker exec aiven-rag-app cat /docs/.git/HEAD)
+	docker cp aiven-rag-app:/tmp/seed/. seeds/embeddings
 
 check: lint types layers limits test
 

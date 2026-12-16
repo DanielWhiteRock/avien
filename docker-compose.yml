@@ -48,10 +48,10 @@ services:
       - docs:/docs
       - ./scripts/fetch_docs.sh:/fetch_docs.sh:ro
 
-  # One-shot: creates the schema.
+  # One-shot: creates the schema and indexes the docs, with embeddings from seeds/.
   setup:
     <<: *server
-    command: ["rag", "migrate"]
+    command: ["rag", "setup"]
     depends_on:
       postgres:
         condition: service_healthy

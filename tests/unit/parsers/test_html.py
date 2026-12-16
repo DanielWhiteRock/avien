@@ -66,3 +66,20 @@ def test_title_tag_is_used_without_a_heading() -> None:
 def test_page_that_needs_javascript_is_refused() -> None:
     with pytest.raises(NoTextFound, match="JavaScript"):
         parse("<body><div id='root'></div><script>app()</script></body>")
+
+
+@pytest.mark.parametrize(
+    "heading",
+    [
+        '19.3.&nbsp;Settings<a href="#x">#</a>',
+        '19.3. Settings<a href="#x" title="Link">​</a>',
+        '19.3. Settings <a class="headerlink" href="#x">¶</a>',
+    ],
+)
+def test_anchor_links_are_not_part_of_a_heading(heading: str) -> None:
+    doc = parse(f"<h1>T</h1><h2>{heading}</h2><p>x</p>")
+    assert doc.sections[-1].heading_path == ("T", "19.3. Settings")
+
+
+def test_links_in_headings_keep_their_text() -> None:
+    assert parse('<h1><a href="/k">Kafka</a> guide</h1><p>x</p>').title == "Kafka guide"

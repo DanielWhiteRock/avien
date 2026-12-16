@@ -1,6 +1,6 @@
 """Storage, split by who needs it: searching cannot write sources."""
 
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from typing import Protocol
 from uuid import UUID
 
@@ -46,7 +46,7 @@ class SourceReader(Protocol):
 
 
 class PassageReader(Protocol):
-    def load(self, ids: Sequence[UUID], query_vector: Vector) -> dict[UUID, PassageRecord]: ...
+    def load(self, ids: Sequence[UUID], query_vector: Vector) -> Mapping[UUID, PassageRecord]: ...
 
 
 class IngestLedger(Protocol):
@@ -62,6 +62,9 @@ class IngestLedger(Protocol):
     def close(
         self, run_id: UUID, *, chunks: int, reused: int, computed: int
     ) -> dict[FileStatus, int]: ...
+
+    def vanished(self, run_id: UUID) -> list[str]:
+        """Sources written by runs of the same target whose file is not in this run."""
 
     def failures(self, run_id: UUID) -> dict[str, str]: ...
 

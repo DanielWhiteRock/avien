@@ -1,0 +1,8 @@
+{
+  "model": "BAAI/bge-base-en-v1.5",
+  "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+  "dimension": 768,
+  "count": 4350,
+  "docs_commit": "9848c927b389232adede0edcf0a4b6d8acab0a63",
+  "licence": "derived from Aiven's docs, CC BY 4.0"
+}

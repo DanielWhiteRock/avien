@@ -24,6 +24,7 @@ class SearchQuery(FrozenModel):
     @field_validator("text")
     @classmethod
     def _not_blank(cls, text: str) -> str:
+        text = text.replace("\x00", "")
         if not text.strip():
             raise ValueError("the query is empty")
         return text

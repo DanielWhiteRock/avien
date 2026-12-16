@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "aiven-rag": {
+      "command": "docker",
+      "args": ["exec", "-i", "aiven-rag-app", "rag", "mcp"]
+    }
+  }
+}

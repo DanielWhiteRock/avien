@@ -32,7 +32,7 @@ create table ingest_runs (
 
 create table sources (
     id uuid primary key,
-    uri text not null unique,
+    uri text collate "C" not null unique,
     kind text not null check (kind in ('file', 'url', 'text')),
     collection text not null,
     title text not null,
@@ -52,7 +52,7 @@ create index on sources (collection, uri);
 create table ingest_files (
     id uuid primary key,
     ingest_run_id uuid not null references ingest_runs (id) on delete cascade,
-    uri text not null,
+    uri text collate "C" not null,
     status text not null check (
         status in ('pending', 'indexed', 'unchanged', 'merged', 'empty', 'failed')
     ),

@@ -100,5 +100,7 @@ class IngestSummary(FrozenModel):
     embeddings_reused: int
     embeddings_computed: int
     failures: dict[str, str]
+    removed: tuple[str, ...] = ()
+    """Sources of earlier runs whose file is gone, or is now part of another page."""
     uris: tuple[str, ...]
     """The first few sources of the run, so that a caller can name what it ingested."""

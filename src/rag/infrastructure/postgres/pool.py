@@ -15,6 +15,7 @@ type Row = dict[str, Any]
 type Connection = psycopg.Connection[Row]
 
 _HELP = "The database cannot be reached. Start the stack with: docker compose up -d"
+_NOT_READY = "The database is empty. Setup has not finished; see: docker compose logs setup"
 
 # The pool logs every failed attempt by itself; the error we raise says it once.
 logging.getLogger("psycopg.pool").setLevel(logging.ERROR)
@@ -52,6 +53,8 @@ class Database:
                 yield conn
         except (PoolTimeout, psycopg.OperationalError) as error:
             raise DatabaseUnavailable(_HELP) from error
+        except psycopg.errors.UndefinedTable as error:
+            raise DatabaseUnavailable(_NOT_READY) from error
 
 
 def vector_literal(vector: tuple[float, ...]) -> str:
