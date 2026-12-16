@@ -3,7 +3,7 @@ import io
 import pytest
 from reportlab.pdfgen.canvas import Canvas
 
-from rag.domain.errors import NoTextFound, UnsupportedMedia
+from rag.domain.errors import DocumentTooLarge, NoTextFound, UnsupportedMedia
 from rag.domain.types import MediaType, ParsedDocument
 from rag.infrastructure.parsers.pdf import PdfParser
 from tests.unit.parsers.helpers import outline, raw
@@ -52,3 +52,9 @@ def test_scanned_pdf_is_refused() -> None:
 def test_broken_pdf_is_refused() -> None:
     with pytest.raises(UnsupportedMedia, match="could not be read"):
         parse(b"%PDF-1.7 broken")
+
+
+def test_pdf_with_too_many_pages_is_refused() -> None:
+    document = raw(pdf("a", "b", "c"), MediaType.PDF)
+    with pytest.raises(DocumentTooLarge, match="3 pages"):
+        PdfParser(max_pages=2).parse(document)
