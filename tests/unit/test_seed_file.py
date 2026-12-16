@@ -85,5 +85,5 @@ def test_damaged_seed_warns_and_finds_nothing(
 
 
 def test_seed_of_another_model_is_ignored(seed: Path) -> None:
-    other = EmbeddingModel(name="hash", revision="2", dimension=768)
+    other = EmbeddingModel(name="hash", revision="2", dimension=384)
     assert SeedFileLookup(seed, other).find(HASHES) == {}

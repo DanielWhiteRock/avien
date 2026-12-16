@@ -146,7 +146,7 @@ def test_names_are_indexed_whole_and_in_parts(database: Database, db: psycopg.Co
 def test_other_embedding_model_is_refused(database: Database) -> None:
     ensure_model(database, EMBEDDER.model)
     ensure_model(database, EMBEDDER.model)
-    other = EmbeddingModel(name="other", revision="1", dimension=768)
+    other = EmbeddingModel(name="other", revision="1", dimension=384)
     with pytest.raises(ModelMismatch, match="rag reindex"):
         ensure_model(database, other)
 

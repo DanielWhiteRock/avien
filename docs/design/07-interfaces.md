@@ -295,7 +295,7 @@ Values are illustrative.
     "chunk_id": "c71d...",
     "offset": 412,
     "source": "docs/products/mysql/concepts/max-number-of-connections.rst",
-    "url": "https://docs.aiven.io/docs/products/mysql/concepts/max-number-of-connections",
+    "url": "https://github.com/aiven/devportal/blob/9848c92…/docs/products/mysql/concepts/max-number-of-connections.rst",
     "headings": ["Maximum number of concurrent connections"],
     "similarity": 0.81,
     "text": "..."

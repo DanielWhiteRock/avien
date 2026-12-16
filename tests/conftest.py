@@ -26,10 +26,14 @@ def migrated_url() -> Iterator[str]:
         yield url
 
 
+def empty(url: str) -> None:
+    with psycopg.connect(url, autocommit=True) as conn:
+        conn.execute("truncate sources, ingest_runs, searches, index_meta cascade")
+
+
 @pytest.fixture
 def database_url(migrated_url: str) -> str:
-    with psycopg.connect(migrated_url, autocommit=True) as conn:
-        conn.execute("truncate sources, ingest_runs, searches, index_meta cascade")
+    empty(migrated_url)
     return migrated_url
 
 
@@ -48,7 +52,7 @@ def database(database_url: str) -> Iterator[Database]:
 @pytest.fixture(scope="session")
 def model_dir() -> Path:
     """The real embedding model: `make test` downloads it once."""
-    folder = Path(os.environ.get("MODEL_DIR", "models/bge-base-en-v1.5"))
+    folder = Path(os.environ.get("MODEL_DIR", "models/bge-small-en-v1.5"))
     if not (folder / "model.onnx").is_file():
         pytest.skip("no local copy of the model; run `make models`")
     return folder

@@ -73,3 +73,22 @@ After checking every sentence of the assignment:
 - Folder names such as `clickhouse` are added to the text the model reads when the headings do not name the
   product. Why: ClickHouse's parameter page is only titled "List of advanced parameters". Cost if wrong: a
   few wasted words per chunk.
+
+## 2026-12-16 — Links in citations
+
+- A source links to the file on GitHub at the indexed commit, not to Aiven's site. Why: we checked seven
+  links to the site; two were gone, and the others show newer docs than the ones Claude read. Cost if
+  wrong: reviewers see reStructuredText rendered by GitHub instead of the polished page.
+
+## 2026-12-16 — What the golden set changed
+
+Results and rules are in `design/09-technology-and-tradeoffs.md`.
+
+- **bge-small replaces bge-base**, which we had agreed on first. Why: the rule said so, and it found one
+  question more. Cost if wrong: one new seed file and one changed column.
+- **Keyword search weighs words by rarity, and counts 0.3 in the fusion.** Cost if wrong: one number.
+- **Identifier search stays although the rule said to remove it.** Why: it finds bare names that the golden
+  set does not contain. Cost if wrong: one more query of about 2 ms per search.
+- **No reranker.** Cost if wrong: the port for one exists.
+- golden-011 got a second evidence page, because that page gives the same answer. This raised the score by
+  one question.

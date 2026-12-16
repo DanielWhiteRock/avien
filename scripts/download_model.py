@@ -9,8 +9,8 @@ import time
 import urllib.request
 from pathlib import Path
 
-REPO = "BAAI/bge-base-en-v1.5"
-REVISION = "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a"
+REPO = "BAAI/bge-small-en-v1.5"
+REVISION = "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
 FILES = {
     # name here: (name in the repository, SHA-256)
     "tokenizer.json": (
@@ -19,7 +19,7 @@ FILES = {
     ),
     "model.onnx": (
         "onnx/model.onnx",
-        "9bc579acdba21c253c62a9bf866891355a63ffa3442b52c8a37d75b2ccb91848",
+        "828e1496d7fabb79cfa4dcd84fa38625c0d3d21da474a00f08db0f559940cf35",
     ),
 }
 ATTEMPTS = 4

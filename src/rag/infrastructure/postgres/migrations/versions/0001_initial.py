@@ -75,7 +75,7 @@ create table chunks (
     content text not null,
     token_count int not null,
     embed_sha256 text not null,
-    embedding vector(768) not null,
+    embedding vector(384) not null,
     identifiers text[] not null,
     -- What keyword search indexes: cleaned text plus every identifier split into words.
     keyword_text text not null,

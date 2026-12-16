@@ -9,7 +9,7 @@ Exact versions are pinned in the lockfile at build time.
 | Python 3.12 | Everything | First-class MCP SDK and model tooling |
 | Postgres 16 + pgvector | Storage, vector and keyword search | Required; also covers keyword search, so no second engine |
 | `mcp` 2.x | MCP server | Official SDK. `FastMCP` from 1.x is now `MCPServer` |
-| `onnxruntime` + `tokenizers` + `numpy` | Run bge-base | Avoids PyTorch, which is far larger |
+| `onnxruntime` + `tokenizers` + `numpy` | Run bge-small | Avoids PyTorch, which is far larger |
 | Pydantic + pydantic-settings | Types, validation, settings | Typed boundaries |
 | `psycopg` + `pgvector` | Database access | Search is hand-written SQL; an ORM would hide the interesting part |
 | Alembic (with SQLAlchemy core) | Migrations | Versioned schema |
@@ -28,7 +28,7 @@ written for 0.x do not work.
 
 | Model | Role | Runs |
 |---|---|---|
-| `BAAI/bge-base-en-v1.5` at revision `a5beb1e3` (ONNX, 436 MB) | Embeddings | In the container |
+| `BAAI/bge-small-en-v1.5` at revision `5c38ec7c` (ONNX, 133 MB) | Embeddings | In the container |
 | `BAAI/bge-small-en-v1.5` | Challenger in the evaluation | Evaluation only |
 | `cross-encoder/ms-marco-MiniLM-L-6-v2` | Reranking experiment | Evaluation only, unless adopted |
 | `claude-sonnet-5-5` | Answers questions in the answer evaluation | Claude CLI on the host |
@@ -93,7 +93,7 @@ aiven-rag-mcp/
 │   └── entrypoints/     wiring.py  cli.py  mcp_server.py
 ├── migrations/
 ├── prompts/             judge_v1.md
-├── seeds/embeddings/    bge-base-en-v1.5.npz  manifest.json
+├── seeds/embeddings/    vectors.npz  manifest.json
 ├── evals/               golden.jsonl  heldout.jsonl  thresholds.json  AUTHORING_GUIDELINES.md
 ├── eval_reports/        <time>-<commit>-<kind>-<set>.json
 ├── tests/               unit/  contract/  integration/  quality/

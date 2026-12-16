@@ -92,7 +92,8 @@ class Container:
         return SearchKnowledge(
             embedder=self.embedder,
             retrievers=retrievers,
-            fusion=ReciprocalRankFusion(),
+            # Measured: see "Decisions the evaluation made" in docs/design/09.
+            fusion=ReciprocalRankFusion(weights={"keyword": 0.3}),
             reranker=NoReranker(),
             passages=self.sources,
             traces=self.traces,

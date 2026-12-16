@@ -1,4 +1,4 @@
-"""bge-base-en-v1.5 on ONNX Runtime: no PyTorch, no network, CPU only."""
+"""bge-small-en-v1.5 on ONNX Runtime: no PyTorch, no network, CPU only."""
 
 from collections.abc import Sequence
 from dataclasses import dataclass
@@ -13,10 +13,10 @@ from tokenizers import CompiledTokenizer, Tokenizer, Truncation
 
 from rag.domain.types import EmbeddingModel, Vector
 
-BGE_BASE = EmbeddingModel(
-    name="BAAI/bge-base-en-v1.5",
-    revision="a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
-    dimension=768,
+BGE_SMALL = EmbeddingModel(
+    name="BAAI/bge-small-en-v1.5",
+    revision="5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    dimension=384,
 )
 _QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 _MAX_TOKENS = 512
@@ -30,7 +30,7 @@ class _Loaded:
 
 
 class OnnxEmbedder:
-    model = BGE_BASE
+    model = BGE_SMALL
 
     def __init__(self, model_dir: Path, threads: int) -> None:
         self._dir = model_dir

@@ -10,7 +10,7 @@ API key and nothing to configure.
 
 ## Run it
 
-You need Docker with Compose, about 3 GB of disk, and [Claude Code](https://code.claude.com/docs).
+You need Docker with Compose, about 2 GB of disk, and [Claude Code](https://code.claude.com/docs).
 
 ```bash
 git clone <this repository> aiven-rag-mcp
@@ -19,7 +19,7 @@ docker compose up -d --build
 ```
 
 The command returns when the docs are indexed and the server is ready. Most of the first start is
-downloading base images and the embedding model (about 440 MB). To see that nothing is missing:
+downloading base images and the embedding model (about 130 MB). To see that nothing is missing:
 
 ```bash
 docker exec aiven-rag-app rag verify
@@ -116,7 +116,7 @@ To remove one: `docker exec aiven-rag-app rag delete inbox/notes.md`.
 ```mermaid
 flowchart LR
     C[Claude Code] -- "stdio, docker exec" --> M[MCP server]
-    M -- ingest --> L[load] --> P[parse] --> K[split by heading,<br/>450 tokens at most] --> E[embed<br/>bge-base-en-v1.5]
+    M -- ingest --> L[load] --> P[parse] --> K[split by heading,<br/>450 tokens at most] --> E[embed<br/>bge-small-en-v1.5]
     E --> D[(Postgres<br/>pgvector)]
     M -- search --> Q[embed question]
     Q --> V[by meaning]
@@ -134,8 +134,8 @@ flowchart LR
   [Alembic migrations](src/rag/infrastructure/postgres/migrations/versions) and then indexes the docs.
   Running it again changes nothing.
 - **Data is in Docker volumes** and survives `docker compose down`. `docker compose down -v` deletes it.
-- **The embeddings of the docs come with the repository** ([`seeds/`](seeds), 7 MB). The same model
-  in the container made them, and they only save you the wait: computing them took 13 minutes on my laptop.
+- **The embeddings of the docs come with the repository** ([`seeds/`](seeds), 3.5 MB). The same model
+  in the container made them, and they only save you the wait: computing them took 5 minutes on my laptop.
   Your documents and every question are embedded live. To compute everything yourself:
   `docker exec aiven-rag-app rag reindex --no-seed --yes`. This also deletes documents you added.
 
@@ -167,7 +167,7 @@ The current numbers, with every question that is not found, are in
 
 | Growth | What breaks first | What I would change |
 |---|---|---|
-| 10x content | The exact vector scan: about 20 ms now, about 400 ms at 60,000 chunks | An HNSW index, checked against the exact scan with the same questions |
+| 10x content | The exact vector scan: under 20 ms now, hundreds of ms at 60,000 chunks | An HNSW index, checked against the exact scan with the same questions |
 | 10x requests | CPU for embedding questions, and one process per Claude session | MCP over HTTP, with an embedding service that can be replicated, then read replicas |
 | Docs that change often | Ingest runs inside the request | A Git webhook, and workers on the file checklist that already exists |
 
@@ -190,9 +190,8 @@ Unchanged documents are already skipped, and in a changed document only new chun
   the 845 files.
 - Scanned PDFs are refused, since there is no text recognition. Text inside images is not read.
 - A web page that needs JavaScript or a login gives an error or little text.
-- Long documents take a while: 5 to 6 chunks per second on my laptop, and a chunk is at most 450 tokens.
-- Every Claude session starts its own process with its own copy of the model, about 700 MB of memory.
-- Full-text ranking is Postgres's own, which does not weigh rare words more than common ones.
+- Long documents take a while: about 14 chunks per second on my laptop, and a chunk is at most 450 tokens.
+- Every Claude session starts its own process with its own copy of the model, about 300 MB of memory.
 - An ingested document could contain instructions aimed at Claude. The server tells Claude to treat
   passages as text only, which lowers that risk but does not remove it.
 
@@ -222,4 +221,4 @@ rules and tests. `rag search "…"` and `rag trace <id>` inside the container sh
 | `docs` | Design documents and the [decisions log](docs/decisions-log.md) |
 
 The docs are by Aiven, [CC BY 4.0](https://github.com/aiven/devportal/blob/main/LICENSE); `seeds/` is
-derived from them. The model is [BAAI/bge-base-en-v1.5](https://huggingface.co/BAAI/bge-base-en-v1.5), MIT.
+derived from them. The model is [BAAI/bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5), MIT.

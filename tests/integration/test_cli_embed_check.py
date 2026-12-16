@@ -12,4 +12,4 @@ def test_embed_check_runs_the_model(
     monkeypatch.setenv("MODEL_DIR", str(model_dir))
     monkeypatch.setenv("LOG_DIR", str(tmp_path))
     assert main(["embed-check"]) == 0
-    assert capsys.readouterr().out == "768 dimensions, ok\n"
+    assert capsys.readouterr().out == "384 dimensions, ok\n"

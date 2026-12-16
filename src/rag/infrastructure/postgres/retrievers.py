@@ -40,18 +40,33 @@ class VectorRetriever(_SqlRetriever):
 
 
 class KeywordRetriever(_SqlRetriever):
-    """Any word of the question counts. Postgres's own question parser wants all of them,
-    which misses good passages that use one word less."""
+    """Any word of the question counts, and a rare word counts more than a common one.
+
+    Postgres has neither: its question parser wants all words, and its ranking does not know
+    that `savepoint` says more than `service`. So each word is scored alone and weighed by its
+    rarity, as BM25 does.
+    """
 
     name = "keyword"
 
     def retrieve(self, query: EmbeddedQuery, limit: int) -> list[Candidate]:
         return self._ranked(
-            "with q as (select replace(plainto_tsquery('english', %(text)s)::text, "
-            "' & ', ' | ')::tsquery as words) "
-            "select c.id from chunks c, q "
-            f"where c.search_vector @@ q.words and {_IN_COLLECTION} "
-            "order by ts_rank_cd(c.search_vector, q.words, 1) desc, c.id limit %(limit)s",
+            r"""
+            with words as materialized (
+                -- A lexeme as a query of one word, with its quotes and backslashes escaped.
+                select ('''' || replace(replace(lexeme, '\', '\\'), '''', '''''') || '''')::tsquery
+                    as word
+                from unnest(to_tsvector('english', %(text)s))
+            ), weighed as materialized (
+                select word, ln(1 + (total - found + 0.5) / (found + 0.5)) as rarity
+                from words,
+                    lateral (select count(*) as found from chunks where search_vector @@ word) f,
+                    (select count(*) as total from chunks) t
+            )
+            select c.id from weighed join chunks c on c.search_vector @@ word
+            """
+            f"where {_IN_COLLECTION} group by c.id "
+            "order by sum(rarity * ts_rank(c.search_vector, word, 1)) desc, c.id limit %(limit)s",
             query,
             limit,
             text=query.text,

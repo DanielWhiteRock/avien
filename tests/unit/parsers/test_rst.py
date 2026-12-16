@@ -129,3 +129,9 @@ def test_sections_are_ordered_and_inside_the_text(lines: list[str]) -> None:
         assert previous <= section.char_start <= section.char_end <= len(doc.text)
         assert section.heading_path[0] == doc.title
         previous = section.char_end
+
+
+@pytest.mark.parametrize("marker", [".. tableofcontents::", ".. contents::\n   :depth: 2"])
+def test_a_list_that_only_the_website_fills_in_is_left_out(marker: str) -> None:
+    doc = parse(f"Data migration\n==============\n\n{marker}\n\nAfter\n")
+    assert doc.text.split() == ["Data", "migration", "==============", "After"]

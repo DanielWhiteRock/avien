@@ -83,3 +83,20 @@ def test_anchor_links_are_not_part_of_a_heading(heading: str) -> None:
 
 def test_links_in_headings_keep_their_text() -> None:
     assert parse('<h1><a href="/k">Kafka</a> guide</h1><p>x</p>').title == "Kafka guide"
+
+
+@pytest.mark.parametrize("role", ["navigation", "search", "banner", "contentinfo"])
+def test_furniture_marked_by_its_role_is_left_out(role: str) -> None:
+    doc = parse(f'<body><div role="{role}"><h3>Menu</h3></div><h1>T</h1><p>Body</p></body>')
+    assert (doc.title, doc.text) == ("T", "# T\n\nBody\n")
+
+
+def test_main_content_can_be_marked_by_its_role() -> None:
+    doc = parse('<body><div>Cookies</div><div role="main"><h1>T</h1><p>Body</p></div></body>')
+    assert doc.text == "# T\n\nBody\n"
+
+
+def test_anchor_links_are_removed_outside_headings_too() -> None:
+    assert parse('<h1>T</h1><p>open()<a href="#open">¶</a> opens</p>').text.endswith(
+        "open() opens\n"
+    )

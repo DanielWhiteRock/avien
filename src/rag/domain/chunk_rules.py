@@ -57,7 +57,7 @@ def _trim(text: str, start: int, end: int) -> Span:
 
 
 class SectionChunker:
-    version = 1
+    version = 2
 
     def __init__(
         self,

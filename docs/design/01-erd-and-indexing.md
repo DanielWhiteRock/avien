@@ -46,7 +46,7 @@ erDiagram
         text content "what Claude receives"
         int token_count
         text embed_sha256 "hash of the exact text embedded"
-        vector embedding "768 dimensions, unit length"
+        vector embedding "384 dimensions, unit length"
         text_array identifiers "max_connections, log.retention.ms"
         text keyword_text "cleaned text, with every name also split into words"
         text heading_text "headings, for the higher weight"

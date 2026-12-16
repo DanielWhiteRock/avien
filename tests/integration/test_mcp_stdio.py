@@ -195,7 +195,7 @@ def test_index_of_another_model_is_refused(
     environment: dict[str, str], db: psycopg.Connection, monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
 ) -> None:  # fmt: skip
-    db.execute("insert into index_meta values (true, 'other', '1', 768)")
+    db.execute("insert into index_meta values (true, 'other', '1', 384)")
     for name, value in environment.items():
         monkeypatch.setenv(name, value)
     assert main(["search", "x"]) == 1

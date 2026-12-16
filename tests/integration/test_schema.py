@@ -11,7 +11,7 @@ TABLES = {
     "sources", "chunks", "index_meta", "ingest_runs", "ingest_files",
     "searches", "search_results", "alembic_version",
 }  # fmt: skip
-VECTOR = "[" + ",".join(["0"] * 767 + ["1"]) + "]"
+VECTOR = "[" + ",".join(["0"] * 383 + ["1"]) + "]"
 
 
 def add_source(db: psycopg.Connection, uri: str = "a.md") -> UUID:
@@ -90,7 +90,7 @@ def test_deleting_a_source_deletes_chunks_but_keeps_the_trace(db: psycopg.Connec
 def test_index_meta_holds_one_row(db: psycopg.Connection) -> None:
     insert = (
         "insert into index_meta (embedding_model, embedding_revision, embedding_dimension)"
-        " values ('m', 'r', 768)"
+        " values ('m', 'r', 384)"
     )
     db.execute(insert)
     with pytest.raises(psycopg.errors.UniqueViolation):

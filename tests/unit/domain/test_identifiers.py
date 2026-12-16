@@ -18,6 +18,8 @@ def test_settings_and_flags_but_not_hosts_or_abbreviations() -> None:
         ("a table\n-----  ------\nand one--two", set()),
         ("ca.pem and main.py and index.html", set()),
         ("version 3.11.2", set()),
+        ("TopicAuthorizationFailedError: [Error 29]", {"topicauthorizationfailederror"}),
+        ("OpenSearch, ClickHouse, GitHub and PostgreSQL", set()),
         ("", set()),
     ],
 )

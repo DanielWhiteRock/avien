@@ -12,7 +12,7 @@ from rag.domain.types import EmbeddingModel, Vector
 class HashEmbedder:
     """Texts that share words get similar vectors, without a model."""
 
-    def __init__(self, dimension: int = 768) -> None:
+    def __init__(self, dimension: int = 384) -> None:
         self.model = EmbeddingModel(name="hash", revision="1", dimension=dimension)
         self.embedded: list[str] = []
 

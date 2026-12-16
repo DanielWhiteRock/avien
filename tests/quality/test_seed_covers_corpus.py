@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from rag.domain.chunk_rules import embed_sha256
-from rag.infrastructure.embedding.onnx import BGE_BASE
+from rag.infrastructure.embedding.onnx import BGE_SMALL
 from rag.infrastructure.embedding.seed_file import SeedFileLookup
 from tests.quality.test_corpus_chunks import Page, pages  # noqa: F401  (a fixture)
 
@@ -19,7 +19,7 @@ def test_no_embedding_has_to_be_computed(pages: dict[str, Page]) -> None:  # noq
         if uri not in included
         for chunk in page.chunks
     }
-    missing = needed - set(SeedFileLookup(SEED, BGE_BASE).find(sorted(needed)))
+    missing = needed - set(SeedFileLookup(SEED, BGE_SMALL).find(sorted(needed)))
     assert not missing, f"{len(missing)} of {len(needed)}; run: make seed-embeddings"
 
 

@@ -12,30 +12,30 @@ _FURNITURE = [
     "nav", "header", "footer", "aside", "script", "style", "noscript", "template",
     "svg", "form", "button", "iframe",
 ]  # fmt: skip
+_FURNITURE_ROLES = ["navigation", "search", "banner", "contentinfo", "complementary"]
 _ANCHOR_SIGNS = "#¶§🔗\u200b \n"
 
 
 def _main_content(soup: BeautifulSoup) -> Tag:
-    for name in ("main", "article"):
-        found = soup.find(name)
+    for found in (soup.find("main"), soup.find(role="main"), soup.find("article")):
         if isinstance(found, Tag) and found.get_text(strip=True):
             return found
     return soup.body or soup
 
 
 def _remove_furniture(root: Tag) -> None:
-    for tag in root.find_all(_FURNITURE):
+    for tag in root.find_all(_FURNITURE) + root.find_all(role=_FURNITURE_ROLES):
         if tag.name == "header" and tag.find("h1"):
             continue
         tag.extract()
 
 
-def _tidy_headings(root: Tag) -> None:
-    """Sites add a small link to every heading; its sign is not part of the heading."""
-    for heading in root.find_all(["h1", "h2", "h3", "h4", "h5", "h6"]):
-        for link in heading.find_all("a"):
-            if not link.get_text().strip(_ANCHOR_SIGNS):
-                link.extract()
+def _remove_anchor_signs(root: Tag) -> None:
+    """Sites add a small link to headings and definitions; its sign is not part of the text."""
+    for link in root.find_all("a"):
+        sign = link.get_text()
+        if sign and not sign.strip(_ANCHOR_SIGNS) and not link.find("img"):
+            link.extract()
 
 
 class HtmlParser:
@@ -49,7 +49,7 @@ class HtmlParser:
         root = _main_content(soup)
         has_heading = root.find("h1") is not None
         _remove_furniture(root)
-        _tidy_headings(root)
+        _remove_anchor_signs(root)
         markdown = MarkdownConverter(
             heading_style=ATX, escape_underscores=False, escape_asterisks=False, escape_misc=False
         ).convert_soup(root)

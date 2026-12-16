@@ -30,7 +30,7 @@ PASSAGES = [
 
 def main() -> None:
     model = SentenceTransformer(
-        "BAAI/bge-base-en-v1.5", revision="a5beb1e3e68b9ab74eb54cfd186867f64f240e1a"
+        "BAAI/bge-small-en-v1.5", revision="5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
     )
 
     def vectors(texts: list[str], prefix: str = "") -> list[dict[str, object]]:

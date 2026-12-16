@@ -117,8 +117,27 @@ def test_docs_are_markdown_and_rst_only_without_git_internals(
     uris = [document.uri for document in documents]
     assert uris == [".github/a.md", "README.md", "docs/products/kafka.rst"]
     assert {document.collection for document in documents} == {"aiven-docs"}
-    assert documents[2].public_url == "https://docs.aiven.io/docs/products/kafka"
-    assert documents[1].public_url is None
+
+
+COMMIT = "9848c927b389232adede0edcf0a4b6d8acab0a63"
+
+
+def test_docs_link_to_the_exact_version_that_was_indexed(loader: FileLoader, folders: Path) -> None:
+    """Aiven's site shows today's docs, and some of the old pages are gone."""
+    (folders / "repo/.git/HEAD").write_text(COMMIT + "\n")
+    (document,) = load(loader, "docs/products/kafka.rst")
+    base = "https://github.com/aiven/devportal/blob"
+    assert document.public_url == f"{base}/{COMMIT}/docs/products/kafka.rst"
+    assert load(loader, "inbox/notes.md")[0].public_url is None
+
+
+@pytest.mark.parametrize("head", [None, "ref: refs/heads/main\n"])
+def test_docs_of_an_unknown_version_have_no_link(
+    loader: FileLoader, folders: Path, head: str | None
+) -> None:
+    if head:
+        (folders / "repo/.git/HEAD").write_text(head)
+    assert load(loader, "docs/products/kafka.rst")[0].public_url is None
 
 
 def test_docs_page_is_found_by_its_repository_path(loader: FileLoader) -> None:

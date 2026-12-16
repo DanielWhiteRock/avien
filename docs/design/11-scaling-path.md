@@ -5,7 +5,7 @@ three different things.
 
 | Growth | What breaks first | First change |
 |---|---|---|
-| 10x content | Exact vector scan: about 20 ms now, 400 ms at 60,000 vectors | HNSW index |
+| 10x content | Exact vector scan: about 20 ms now, measured 400 ms at 60,000 vectors of twice this size | HNSW index |
 | 10x requests | CPU spent embedding queries | Separate, replicated embedding service |
 | Frequent changes | Ingest inside the request; whole documents re-embedded | Queue and workers; reuse of unchanged chunks |
 
@@ -33,17 +33,17 @@ flowchart LR
    Partition by collection, or use pgvector's iterative scan.
 3. **Ranking gets harder before speed does.** More pages means more near-matches. This is where a
    reranker, and a real BM25 ranking, are likely to earn their cost.
-4. **Embed in bulk elsewhere.** At 5.6 chunks per second, 50,000 chunks take about 2.5 hours on this
+4. **Embed in bulk elsewhere.** At 14 chunks per second, 50,000 chunks take about an hour on this
    CPU. Use a GPU job, or a hosted provider behind the same `Embedder` port.
 
-Storage is not the problem: 50,000 vectors of 768 take about 150 MB. `halfvec` halves that.
+Storage is not the problem: 50,000 vectors of 384 take about 75 MB. `halfvec` halves that.
 
 ## 10x the requests
 
 1. **Move from stdio to HTTP.** Today each Claude session starts a process with its own model copy. One
    shared service over MCP's HTTP transport removes that.
-2. **Split out embedding.** One query costs about 20 ms on 4 CPU threads, so one instance tops out
-   near 50 queries per second before any database work. Batch queries and add replicas.
+2. **Split out embedding.** One query costs about 7 ms on 4 CPU threads, so one instance tops out
+   near 150 queries per second before any database work. Batch queries and add replicas.
 3. **Cache query embeddings**, keyed by model and text.
 4. **Add read replicas.** Searches only read, except for traces.
 5. **Write traces asynchronously**, then sample them.

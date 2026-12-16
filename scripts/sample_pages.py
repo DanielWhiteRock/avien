@@ -38,7 +38,9 @@ def sections(docs: Path) -> tuple[dict[str, list[str]], list[tuple[str, str]]]:
         return path.read_text() if path.is_file() else None
 
     parser = RstParser(read)
-    chunker = SectionChunker(BgeTokenCounter(Path("models/bge-base-en-v1.5/tokenizer.json")), clean)
+    chunker = SectionChunker(
+        BgeTokenCounter(Path("models/bge-small-en-v1.5/tokenizer.json")), clean
+    )
     found: dict[str, list[str]] = {}
     limits: set[tuple[str, str]] = set()
     for path in sorted((docs / "docs").rglob("*.rst")):

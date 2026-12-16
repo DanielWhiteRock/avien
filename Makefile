@@ -55,7 +55,7 @@ test: .corpus models
 	uv run pytest
 
 models:
-	python3 scripts/download_model.py models/bge-base-en-v1.5
+	python3 scripts/download_model.py models/bge-small-en-v1.5
 
 .corpus:
 	-docker cp -q aiven-rag-app:/docs .corpus

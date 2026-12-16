@@ -95,3 +95,17 @@ def test_identifier_retriever_finds_exact_names_only(index: Database) -> None:
     retriever = IdentifierRetriever(index)
     assert found(index, retriever, query("what is log.retention.ms")) == ["kafka.md"]
     assert found(index, retriever, query("how many connections")) == []
+
+
+def test_a_rare_word_counts_more_than_common_ones(database: Database) -> None:
+    for number in range(20):
+        store(database, f"common{number}.md", "create the service, create the service, then use it")
+    store(database, "rare.md", "A savepoint is kept for a while and can be restored later on")
+    hits = found(database, KeywordRetriever(database), query("create a service from a savepoint"))
+    assert hits[0] == "rare.md"
+
+
+@pytest.mark.parametrize("text", ["it's", "C:\\temp\\x", "a'b\\'c", "/etc/hosts"])
+def test_words_with_quotes_and_backslashes(database: Database, text: str) -> None:
+    store(database, "a.md", f"notes {text} here")
+    assert found(database, KeywordRetriever(database), query(f"notes {text}")) == ["a.md"]

@@ -28,7 +28,7 @@ Every requirement in the assignment, how the design meets it, and the plan task 
 | The assignment says | How we meet it | Proof | Task |
 |---|---|---|---|
 | "Works with Claude Code over stdio" | `docker exec -i aiven-rag-app rag mcp` | Scripted `claude -p` session | 11 |
-| "local open source model that runs inside the container" | bge-base-en-v1.5, in the image | Runs with the network off | 6 |
+| "local open source model that runs inside the container" | bge-small-en-v1.5, in the image | Runs with the network off | 6 |
 | "No API key should be required" | None exists | `.env` is optional | 12 |
 | Hosted provider "is optional" | Not built; `Embedder` is the place for it | — | — |
 | "PostgreSQL with the pgvector extension" | `pgvector/pgvector:pg16` | Integration tests | 7 |

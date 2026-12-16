@@ -1,8 +1,10 @@
 """Files and folders the container can see: the docs and the inbox, nothing else."""
 
 import posixpath
+import re
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
+from urllib.parse import quote
 
 from rag.domain.errors import (
     DocumentTooLarge,
@@ -29,11 +31,13 @@ class Root:
     suffixes: frozenset[str] = frozenset(SUFFIXES)
 
 
-def public_url(uri: str) -> str | None:
-    """Where the published version of a docs page is."""
-    if not (uri.startswith("docs/") and uri.endswith(".rst")):
+def public_url(docs: Path, uri: str) -> str | None:
+    """The file on GitHub, at the commit that was indexed. Aiven's site shows newer docs."""
+    head = docs / ".git/HEAD"
+    commit = head.read_text().strip() if head.is_file() else ""
+    if not re.fullmatch(r"[0-9a-f]{40}", commit):
         return None
-    return "https://docs.aiven.io/" + uri.removesuffix(".rst")
+    return f"https://github.com/aiven/devportal/blob/{commit}/{quote(uri)}"
 
 
 class FileLoader:
@@ -146,5 +150,5 @@ class FileLoader:
             media_type=media_type,
             data=path.read_bytes(),
             collection=root.collection or collection,
-            public_url=public_url(uri) if root is self._docs else None,
+            public_url=public_url(root.path, uri) if root is self._docs else None,
         )

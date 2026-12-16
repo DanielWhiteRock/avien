@@ -14,6 +14,8 @@ _INCLUDE = re.compile(r"^(\s*)\.\.\s+(include|literalinclude)::\s*(\S+)\s*$")
 _OPTION = re.compile(r"^\s+:[\w-]+:")
 _DEFINITION = re.compile(r"^\s*\.\.\s+\|([^|]+)\|\s+(\w+)::\s*(.*)$")
 _VISIBLE = re.compile(r"^\.\.\s+(\[[^\]]+\]|[\w-]+::)")
+_SITE_LIST = re.compile(r"^\s*\.\.\s+(tableofcontents|contents)::")
+"""The website puts a list of links here; the file itself says nothing."""
 _EPILOG = re.compile(r'rst_epilog\s*=\s*"""(.*?)"""', re.DOTALL)
 _MAX_DEPTH = 5
 
@@ -82,7 +84,7 @@ def _indent(line: str) -> int:
 
 
 def _drop_hidden(lines: list[Line]) -> tuple[list[Line], dict[str, str]]:
-    """Remove comments, link targets and variable definitions; return the definitions."""
+    """Remove comments, link targets, site lists and variables; return the variables."""
     kept: list[Line] = []
     variables: dict[str, str] = {}
     hidden_by: int | None = None
@@ -95,6 +97,8 @@ def _drop_hidden(lines: list[Line]) -> tuple[list[Line], dict[str, str]]:
         if definition:
             name, kind, value = definition.groups()
             variables[name] = strip_markup(value).strip() if kind == "replace" else ""
+            hidden_by = _indent(line)
+        elif _SITE_LIST.match(line):
             hidden_by = _indent(line)
         elif line.rstrip() == ".." or (line.startswith(".. ") and not _VISIBLE.match(line)):
             hidden_by = 0

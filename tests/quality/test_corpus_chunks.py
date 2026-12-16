@@ -1,5 +1,6 @@
 """Every real page, chunked with the real tokenizer: nothing too long, nothing lost."""
 
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -58,10 +59,13 @@ def test_no_character_of_any_page_is_lost(pages: dict[str, Page]) -> None:
     assert {uri: count for uri, count in lost.items() if count} == {}
 
 
-def test_only_pages_without_text_have_no_chunk(pages: dict[str, Page]) -> None:
+def test_only_pages_without_text_have_no_chunk(pages: dict[str, Page], corpus_dir: Path) -> None:
     included = {uri for page in pages.values() for uri in page.document.included}
     without = [uri for uri, page in pages.items() if not page.chunks and uri not in included]
-    assert without == [".github/PULL_REQUEST_TEMPLATE.md"]  # only a heading
+    words = {uri: (corpus_dir / uri).read_text() for uri in without}
+    titles_only = re.compile(r"\s*(# )?[^\n]+\n*(=+\s+\.\. tableofcontents::\s*)?")
+    assert {uri: text for uri, text in words.items() if not titles_only.fullmatch(text)} == {}
+    assert len(without) == 21
 
 
 @pytest.mark.parametrize("product", ["kafka", "mysql", "redis", "opensearch", "clickhouse"])
