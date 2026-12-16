@@ -144,3 +144,22 @@ def test_markup_is_cleaned_for_the_model_but_kept_for_the_reader() -> None:
 
 def test_hash_changes_with_the_text() -> None:
     assert embed_sha256("a") == embed_sha256("a") != embed_sha256("b")
+
+
+def test_heading_that_is_the_whole_fact_becomes_a_chunk() -> None:
+    doc = document(
+        ("Call in order", "Start here"), ("Alice: extension 4471", ""), ("Bob: 4472", "")
+    )
+    chunks = chunk(doc)
+    check_promises(doc, chunks)
+    assert [c.content for c in chunks] == ["Start here", "Alice: extension 4471", "Bob: 4472"]
+
+
+def test_heading_over_other_headings_or_alone_is_no_chunk() -> None:
+    text = "Guide\nSetup\nRun it\n"
+    headings = [Heading("Guide", 1, 0, 6), Heading("Setup", 2, 6, 12)]
+    doc = ParsedDocument(
+        title="Guide", text=text, sections=build_sections(text, "Guide", headings, lambda _: "p")
+    )
+    assert [c.content for c in chunk(doc)] == ["Run it"]
+    assert chunk(document(("Only a title", ""), title="Only a title")) == ()

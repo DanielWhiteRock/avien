@@ -97,8 +97,9 @@ def build_server(container: Container) -> MCPServer:
             target = IngestTarget(text=text, name=name, path=path, url=url, collection=collection)
             summary = container.ingest().run(target, IngestOrigin.MCP)
             reply = IngestReply.of(summary)
-            if reply.failed and not (reply.indexed or reply.unchanged):
-                raise ToolError("Nothing was ingested. " + " ".join(reply.failures.values()))
+            if not (reply.indexed or reply.unchanged or reply.merged):
+                reasons = list(reply.failures.values()) or ["There is no text besides a title."]
+                raise ToolError("Nothing was ingested. " + " ".join(reasons))
             return reply
 
     @server.tool()

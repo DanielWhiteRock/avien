@@ -4,7 +4,7 @@ import hashlib
 import logging
 from collections import defaultdict
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from uuid import UUID
 
 from rag.application.vectors import ReusingEmbedder
@@ -33,6 +33,8 @@ class _Totals:
     chunks: int = 0
     reused: int = 0
     computed: int = 0
+    named: list[str] = field(default_factory=list)
+    """Documents that are in the index after this run."""
 
 
 def _content_hash(raw: RawDocument, parsed: ParsedDocument) -> str:
@@ -71,7 +73,7 @@ class IngestSources:
             done += 1
             if done % _LOG_EVERY == 0:
                 log.info("ingest progress", extra={"done": done, "files": len(batch.uris)})
-        removed = self._ledger.vanished(run_id)
+        removed = self._ledger.vanished(run_id, batch.folder)
         for uri in removed:
             self._writer.delete(uri)
         counts = self._ledger.close(
@@ -85,7 +87,7 @@ class IngestSources:
             embeddings_computed=totals.computed,
             failures=self._ledger.failures(run_id),
             removed=tuple(removed),
-            uris=batch.uris[:_NAMED_URIS],
+            uris=tuple(totals.named[:_NAMED_URIS]),
         )
         log.info("ingest finished", extra=summary.model_dump(mode="json", exclude={"uris"}))
         return summary
@@ -124,6 +126,8 @@ class IngestSources:
             reason = f"unexpected {type(error).__name__}; see the server's log"
             outcome = FileOutcome(status=FileStatus.FAILED, reason=reason)
             log.exception("file failed unexpectedly", extra={"uri": uri})
+        if outcome.status in (FileStatus.INDEXED, FileStatus.UNCHANGED):
+            totals.named.append(uri)
         if outcome.status is not FileStatus.INDEXED:
             self._ledger.mark(run_id, uri, outcome)
 

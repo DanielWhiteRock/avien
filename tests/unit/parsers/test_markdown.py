@@ -1,3 +1,7 @@
+import time
+
+import pytest
+
 from rag.domain.types import MediaType, ParsedDocument
 from rag.infrastructure.parsers.markdown import MarkdownParser, strip_markdown
 from tests.unit.parsers.helpers import outline, raw
@@ -52,10 +56,13 @@ def test_horizontal_rule_and_table_are_not_headings() -> None:
     assert len(doc.sections) == 1
 
 
-def test_front_matter_gives_the_title_and_is_not_text() -> None:
-    doc = parse('---\ntitle: "My page"\ntags: [a]\n---\nHello\n## Part\nx')
+def test_front_matter_gives_the_title_and_its_other_fields_are_text() -> None:
+    doc = parse('---\ntitle: "My page"\nmax_pressure: 88 bar\n---\nHello\n## Part\nx')
     assert doc.title == "My page"
-    assert outline(doc) == [(("My page",), "Hello"), (("My page", "Part"), "x")]
+    assert outline(doc) == [
+        (("My page",), "max_pressure: 88 bar\n\nHello"),
+        (("My page", "Part"), "x"),
+    ]
 
 
 def test_heading_markup_and_closing_hashes_are_removed() -> None:
@@ -73,3 +80,16 @@ def test_strip_markdown_keeps_words_and_code() -> None:
 
 def test_strip_markdown_keeps_snake_case_and_arithmetic() -> None:
     assert strip_markdown("auto_create_topics 2 * 3 * 4") == "auto_create_topics 2 * 3 * 4"
+
+
+def test_text_between_two_rules_is_not_front_matter() -> None:
+    doc = parse("---\n\nOpen from 9 to 17.\n\n---\n\n# Visitors\nRing the bell.")
+    assert "Open from 9 to 17." in doc.text
+
+
+@pytest.mark.parametrize("sign", ["[", "`", "[a](", "**a ", "![", "# a  "])
+def test_odd_input_is_read_in_reasonable_time(sign: str) -> None:
+    started = time.perf_counter()
+    strip_markdown(sign * 20_000)
+    parse(sign * 20_000)
+    assert time.perf_counter() - started < 5

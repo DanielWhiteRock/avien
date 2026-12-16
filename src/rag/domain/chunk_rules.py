@@ -30,6 +30,7 @@ _GENERIC_FOLDERS = frozenset({
 })  # fmt: skip
 _CHARS_PER_TOKEN = 10
 _MAX_PREFIX_SHARE = 3
+_TITLE_AND_HEADING = 2
 
 
 def embed_sha256(text: str) -> str:
@@ -56,8 +57,27 @@ def _trim(text: str, start: int, end: int) -> Span:
     return start + line_start, start + len(body.rstrip())
 
 
+def _headings_without_text(document: ParsedDocument) -> dict[int, Span]:
+    """Where the headings are that say something themselves: "## Alice: extension 4471".
+
+    Not those with other headings below them, whose chunks carry them, and not a lone title.
+    """
+    found: dict[int, Span] = {}
+    sections = document.sections
+    for number, section in enumerate(sections):
+        path = section.heading_path
+        below = sections[number + 1].heading_path if number + 1 < len(sections) else ()
+        parent = len(below) > len(path) and below[: len(path)] == path
+        body = document.text[section.char_start : section.char_end]
+        if body.strip() or parent or len(path) < _TITLE_AND_HEADING:
+            continue
+        previous = sections[number - 1].char_end if number else 0
+        found[number] = (previous, section.char_start)
+    return found
+
+
 class SectionChunker:
-    version = 2
+    version = 3
 
     def __init__(
         self,
@@ -74,7 +94,8 @@ class SectionChunker:
 
     def chunk(self, document: ParsedDocument, media_type: MediaType, uri: str) -> tuple[Chunk, ...]:
         chunks: list[Chunk] = []
-        for section in document.sections:
+        headings = _headings_without_text(document)
+        for number, section in enumerate(document.sections):
             prefix = self._prefix(uri, section.heading_path)
 
             def build(span: Span, section: Section = section, prefix: str = prefix) -> Chunk:
@@ -93,6 +114,8 @@ class SectionChunker:
                 )
 
             start, end = _trim(document.text, section.char_start, section.char_end)
+            if number in headings:
+                start, end = _trim(document.text, *headings[number])
             if not document.text[start:end].strip():
                 continue
             for chunk in self._split(document.text, (start, end), build):

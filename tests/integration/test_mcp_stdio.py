@@ -200,3 +200,8 @@ def test_index_of_another_model_is_refused(
         monkeypatch.setenv(name, value)
     assert main(["search", "x"]) == 1
     assert "rag reindex" in capsys.readouterr().err
+
+
+async def test_document_without_text_is_an_error(connect: Connect) -> None:
+    async with connect() as client:
+        assert "no text" in await error(client, "ingest", text="# Only a title", name="t")

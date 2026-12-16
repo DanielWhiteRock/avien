@@ -97,15 +97,16 @@ class PostgresLedger:
             )
         return self._counts(run_id)
 
-    def vanished(self, run_id: UUID) -> list[str]:
+    def vanished(self, run_id: UUID, folder: str | None = None) -> list[str]:
         with self._database.connection() as conn:
             rows = conn.execute(
                 "select s.uri from sources s "
                 "join ingest_runs wrote on wrote.id = s.last_ingest_run_id "
-                "join ingest_runs this on this.id = %(run)s and this.target = wrote.target "
+                "join ingest_runs this on this.id = %(run)s "
+                "and (this.target = wrote.target or starts_with(s.uri, %(folder)s::text)) "
                 "where not exists (select from ingest_files f "
                 "where f.ingest_run_id = this.id and f.uri = s.uri) order by s.uri",
-                {"run": run_id},
+                {"run": run_id, "folder": folder},
             ).fetchall()
         return [row["uri"] for row in rows]
 

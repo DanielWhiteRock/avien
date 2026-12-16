@@ -18,6 +18,10 @@ class SourceBatch(Protocol):
     @property
     def uris(self) -> tuple[str, ...]: ...
 
+    @property
+    def folder(self) -> str | None:
+        """Set for a folder: indexed documents whose name starts with this belong to it."""
+
     def load(self, uri: str) -> RawDocument: ...
 
 

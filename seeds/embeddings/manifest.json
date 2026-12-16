@@ -2,7 +2,7 @@
   "model": "BAAI/bge-small-en-v1.5",
   "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
   "dimension": 384,
-  "count": 4329,
+  "count": 4335,
   "docs_commit": "9848c927b389232adede0edcf0a4b6d8acab0a63",
   "licence": "derived from Aiven's docs, CC BY 4.0"
 }

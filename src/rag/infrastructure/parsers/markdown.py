@@ -6,15 +6,17 @@ from rag.domain.types import MediaType, ParsedDocument, RawDocument
 from rag.infrastructure.parsers.decode import decode
 from rag.infrastructure.parsers.sections import Heading, build_sections, name_from
 
-_FRONT_MATTER = re.compile(r"\A---\n(.*?)\n---[ \t]*(\n|\Z)", re.DOTALL)
-_FRONT_TITLE = re.compile(r"^title:\s*(.+?)\s*$", re.MULTILINE)
+# Only when a field follows: a line of dashes is also a way to draw a rule.
+_FRONT_MATTER = re.compile(r"\A---\n((?:#.*\n)*[\w-]+[ \t]*:.*?)\n---[ \t]*(\n|\Z)", re.DOTALL)
+_FRONT_TITLE = re.compile(r"^title:[ \t]*(.+?)[ \t]*(?:\n|\Z)", re.MULTILINE)
 _FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
 _ATX = re.compile(r"^ {0,3}(#{1,6})[ \t]+(.*?)(?:[ \t]+#+)?[ \t]*$")
 _SETEXT = re.compile(r"^ {0,3}(=+|-+)[ \t]*$")
-_IMAGE = re.compile(r"!\[([^\]]*)\]\([^)]*\)")
-_LINK = re.compile(r"\[([^\]]+)\]\([^)]*\)")
-_CODE = re.compile(r"`+([^`]+)`+")
-_BOLD = re.compile(r"(\*\*|__)(?=\S)(.+?)(?<=\S)\1")
+# The limits keep odd input, such as thousands of open brackets, from taking minutes.
+_IMAGE = re.compile(r"!\[([^\]]{0,500})\]\([^)]{0,2000}\)")
+_LINK = re.compile(r"\[([^\]]{1,500})\]\([^)]{0,2000}\)")
+_CODE = re.compile(r"`{1,9}([^`]+)`{1,9}")
+_BOLD = re.compile(r"(\*\*|__)(?=\S)(.{1,1000}?)(?<=\S)\1")
 _ITALIC = re.compile(r"(?<![\w*])\*(\S(?:[^*\n]*?\S)?)\*(?![\w*])")
 
 
@@ -74,7 +76,8 @@ def parse_markdown(text: str, uri: str, title: str | None = None) -> ParsedDocum
     if front:
         named = _FRONT_TITLE.search(front[1])
         title = named[1].strip("\"'") if named else title
-        text = text[front.end() :]
+        others = _FRONT_TITLE.sub("", front[1]).strip()
+        text = f"{others}\n\n{text[front.end() :]}" if others else text[front.end() :]
     headings = _find_headings(text)
     title = title or (headings[0].title if headings else name_from(uri))
     sections = build_sections(text, title, headings, lambda _: uri)

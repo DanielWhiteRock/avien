@@ -2,6 +2,7 @@
 
 import posixpath
 import re
+import unicodedata
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from urllib.parse import quote
@@ -40,6 +41,21 @@ def public_url(docs: Path, uri: str) -> str | None:
     return f"https://github.com/aiven/devportal/blob/{commit}/{quote(uri)}"
 
 
+def _as_on_disk(folder: Path, relative: str) -> str:
+    """The name as the disk spells it, so that `Notes.md` and `notes.md` are one source."""
+
+    def same(name: str) -> str:
+        return unicodedata.normalize("NFC", name).casefold()
+
+    parts: list[str] = []
+    for part in PurePosixPath(relative).parts:
+        here = folder.joinpath(*parts)
+        names = sorted(one.name for one in here.iterdir()) if here.is_dir() else []
+        alike = [name for name in names if same(name) == same(part)]
+        parts.append(part if part in names or not alike else alike[0])
+    return "/".join(parts) or "."
+
+
 class FileLoader:
     def __init__(self, docs: Root, inbox: Root, host_inbox: str, max_bytes: int) -> None:
         self._docs = docs
@@ -52,14 +68,18 @@ class FileLoader:
 
     def open(self, target: IngestTarget) -> Batch:
         root, relative = self._locate(target.path or "")
+        relative = _as_on_disk(root.path, relative)
+        folder = None
         path = self._inside(root, relative)
         if path.is_dir():
             uris = self._list(root, path)
             if not uris:
                 raise NoTextFound(f"No documents in {root.prefix}{relative}. {SUPPORTED}")
+            if root is self._inbox:
+                folder = root.prefix if relative == "." else f"{root.prefix}{relative}/"
         else:
             uris = (root.prefix + relative,)
-        return Batch(uris, lambda uri: self._load(uri, target.collection))
+        return Batch(uris, lambda uri: self._load(uri, target.collection), folder)
 
     def read_text(self, uri: str) -> str | None:
         """Another file of the same collection, for pages that include it."""
@@ -91,9 +111,11 @@ class FileLoader:
                 return root, self._normal(path[len(start) :].lstrip("/"), given)
         if not path.startswith(("/", "~")) and ":" not in path:
             relative = self._normal(path, given)
-            for root in (self._inbox, self._docs):
-                if (root.path / relative).exists():
-                    return root, relative
+            if (self._inbox.path / _as_on_disk(self._inbox.path, relative)).exists():
+                return self._inbox, relative
+            # A page of the docs needs its full path: "README.md" means the user's own.
+            if "/" in relative and (self._docs.path / relative).is_file():
+                return self._docs, relative
         name = PurePosixPath(path).name
         raise TargetNotVisible(
             f"{given} was not found. The server runs in a container and only sees files in "

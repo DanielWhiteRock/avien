@@ -1,3 +1,4 @@
+import unicodedata
 from pathlib import Path
 
 import pytest
@@ -170,3 +171,22 @@ def test_read_text_for_includes(loader: FileLoader) -> None:
     assert loader.read_text("README.md") == "# Repo"
     assert loader.read_text("missing.rst") is None
     assert loader.read_text("docs") is None
+
+
+@pytest.mark.parametrize("path", ["README.md", "docs"])
+def test_short_name_never_means_a_file_of_the_docs(loader: FileLoader, path: str) -> None:
+    """Somebody who says "ingest README.md" means their own."""
+    with pytest.raises(TargetNotVisible, match="Copy"):
+        load(loader, path)
+
+
+@pytest.mark.parametrize("path", ["NOTES.md", "inbox/Notes.MD"])
+def test_other_letter_case_is_the_same_source(loader: FileLoader, path: str) -> None:
+    assert load(loader, path)[0].uri == "inbox/notes.md"
+
+
+def test_both_spellings_of_an_accent_are_the_same_source(loader: FileLoader, folders: Path) -> None:
+    (folders / "inbox" / unicodedata.normalize("NFD", "café.md")).write_text("x")
+    names = [unicodedata.normalize(form, "café.md") for form in ("NFC", "NFD")]
+    (first,), (second,) = (load(loader, name) for name in names)
+    assert first.uri == second.uri

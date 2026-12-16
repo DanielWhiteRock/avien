@@ -63,7 +63,7 @@ class IngestLedger(Protocol):
         self, run_id: UUID, *, chunks: int, reused: int, computed: int
     ) -> dict[FileStatus, int]: ...
 
-    def vanished(self, run_id: UUID) -> list[str]:
+    def vanished(self, run_id: UUID, folder: str | None = None) -> list[str]:
         """Sources written by runs of the same target whose file is not in this run."""
 
     def failures(self, run_id: UUID) -> dict[str, str]: ...

@@ -100,3 +100,38 @@ def test_anchor_links_are_removed_outside_headings_too() -> None:
     assert parse('<h1>T</h1><p>open()<a href="#open">¶</a> opens</p>').text.endswith(
         "open() opens\n"
     )
+
+
+def test_every_article_is_kept_when_there_are_several() -> None:
+    doc = parse("<body><article><h2>A</h2>one</article><article><h2>B</h2>two</article></body>")
+    assert "one" in doc.text
+    assert "two" in doc.text
+
+
+def test_asides_and_section_headers_inside_the_content_are_kept() -> None:
+    doc = parse(
+        "<main><h1>Pump</h1><aside class='warning'>Never exceed 3.5 bar</aside>"
+        "<section><header><h2>Draining</h2></header><p>Open valve B</p></section></main>"
+    )
+    assert "Never exceed 3.5 bar" in doc.text
+    assert doc.sections[-1].heading_path == ("Pump", "Draining")
+
+
+def test_page_wrapped_in_a_form_is_read_but_a_search_form_is_not() -> None:
+    doc = parse(
+        "<body><form id='aspnet'><h1>T</h1><p>Body</p><form><input><label>Find</label></form>"
+        "</form></body>"
+    )
+    assert "Body" in doc.text
+    assert "Find" not in parse("<body><h1>T</h1><p>x</p><form><label>Find</label></form>").text
+
+
+def test_encoding_named_in_the_page_is_used() -> None:
+    page = '<head><meta charset="windows-1255"></head><body><h1>שלום</h1><p>שעות</p></body>'
+    data = page.encode("cp1255")
+    document = raw("", MediaType.HTML).model_copy(update={"data": data})
+    assert "שעות" in HtmlParser().parse(document).text
+
+
+def test_very_deep_page_keeps_its_text() -> None:
+    assert "deep" in parse("<body>" + "<div>" * 3000 + "deep" + "</div>" * 3000).text

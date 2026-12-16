@@ -10,6 +10,8 @@ class Batch:
 
     uris: tuple[str, ...]
     read: Callable[[str], RawDocument]
+    folder: str | None = None
+    """What the names of all documents in a folder of the inbox start with."""
 
     def load(self, uri: str) -> RawDocument:
         return self.read(uri)

@@ -199,3 +199,21 @@ def test_killed_run_continues_and_completes(
     assert len(uris(db)) == 23
     assert world.complete()
     assert db.execute("select count(*) from ingest_runs").fetchone() == (1,)
+
+
+def test_file_deleted_after_its_own_ingest_leaves_with_its_folder(world: World) -> None:
+    world.write("inbox/team/a.md", "# A\nAlpha")
+    world.write("inbox/team/b.md", "# B\nBeta")
+    world.write("inbox/other.md", "# O\nOther")
+    for target in ("inbox", "inbox/team/a.md"):
+        world.ingest(target)
+    (world.folder / "inbox/team/a.md").unlink()
+    (world.folder / "inbox/other.md").unlink()
+    assert world.ingest("/host/inbox/team").removed == ("inbox/team/a.md",)
+    assert world.ingest("inbox").removed == ("inbox/other.md",)
+
+
+def test_document_without_text_is_not_named_as_a_source(world: World) -> None:
+    world.write("inbox/a.md", "# A\nAlpha")
+    world.write("inbox/empty.md", "")
+    assert world.ingest("inbox").uris == ("inbox/a.md",)
