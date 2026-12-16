@@ -15,7 +15,14 @@ from tests.quality.test_corpus_chunks import Page, pages  # noqa: F401  (a fixtu
 EVALS = Path(__file__).parents[2] / "evals"
 SIZES = {"golden": (45, 5), "heldout": (90, 10)}
 GROUPS = sorted(path.stem for path in (EVALS / "groups").glob("group-?.jsonl"))
-SAME_QUESTION = 0.9  # similarity; two different questions about one product reach about 0.85
+SAME_QUESTION = 0.9  # similarity; most different questions about one product stay below 0.85
+READ_AND_DIFFERENT = {
+    ("golden-012", "heldout-028"),  # no primary key; adding one runs out of log space
+    ("group-2-09", "heldout-043"),  # how to turn it on; does it work for compacted topics
+    ("group-4-03", "heldout-068"),  # two products
+    ("heldout-022", "heldout-048"),  # which plans have it; what it costs
+    ("heldout-037", "heldout-044"),  # the size that is rejected; the size that is warned about
+}
 
 
 def path_of(name: str) -> Path:
@@ -78,5 +85,6 @@ def test_no_question_is_asked_twice_in_other_words(model_dir: Path) -> None:
         (asked[a].id, asked[b].id, round(float(similarity[a, b]), 2))
         for a, b in combinations(range(len(asked)), 2)
         if similarity[a, b] >= SAME_QUESTION
+        and tuple(sorted((asked[a].id, asked[b].id))) not in READ_AND_DIFFERENT
     ]
     assert pairs == []

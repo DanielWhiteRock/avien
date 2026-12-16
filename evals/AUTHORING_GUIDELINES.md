@@ -23,3 +23,10 @@
 The golden questions were written in the build session by the agent that built the search, from 59 drawn
 sections, of which 44 are used; one of them gives two questions. That is a bias the held-out set is there to check: fresh
 agents that have seen none of this write it.
+
+## The groups and the held-out set
+
+Fresh agents wrote them from drawn pages, with rules 2 to 6 above and without access to the code, the
+golden questions or any report. `scripts/import_questions.py` then moved evidence from `includes/` to the
+pages that show it. Before any of the held-out questions was asked, three were replaced (044, 058, 088)
+because their evidence was also golden evidence.
