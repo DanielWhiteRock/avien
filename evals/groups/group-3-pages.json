@@ -1,0 +1,60 @@
+{
+ "seed": 20261223,
+ "pages": [
+  {
+   "uri": "docs/products/redis/reference/advanced-params.rst",
+   "section": "Advanced parameters for Aiven for Redis®* > service_to_fork_from",
+   "product": "redis"
+  },
+  {
+   "uri": "docs/products/influxdb/reference/advanced-params.rst",
+   "section": "Advanced parameters for Aiven for InfluxDB® > influxdb > max_select_buckets",
+   "product": "influxdb"
+  },
+  {
+   "uri": "docs/products/opensearch/howto/resolve-shards-too-large.rst",
+   "section": "Manage large shards in OpenSearch® > Solutions to address large shards > 1. Delete records from the index",
+   "product": "opensearch"
+  },
+  {
+   "uri": "docs/products/dragonfly/get-started.rst",
+   "section": "Get started with Aiven for Dragonfly® > Explore other resources",
+   "product": "dragonfly"
+  },
+  {
+   "uri": "docs/products/grafana/howto/send-emails.rst",
+   "section": "Send emails from Aiven for Grafana® > Configure the SMTP server for Grafana",
+   "product": "grafana"
+  },
+  {
+   "uri": "docs/products/clickhouse/howto/enable-tiered-storage.rst",
+   "section": "Enable tiered storage in Aiven for ClickHouse® > Enable tiered storage on a table",
+   "product": "clickhouse"
+  },
+  {
+   "uri": "docs/integrations/cloudwatch.rst",
+   "section": "Amazon CloudWatch and Aiven > CloudWatch logs",
+   "product": "integrations"
+  },
+  {
+   "uri": "docs/products/kafka/concepts/auth-types.rst",
+   "section": "Authentication types > Simple Authentication and Security Layer",
+   "product": "kafka"
+  },
+  {
+   "uri": "docs/products/flink.rst",
+   "section": "Aiven for Apache Flink®",
+   "product": "products"
+  },
+  {
+   "uri": "docs/products/clickhouse/howto/run-federated-queries.rst",
+   "section": "Read and pull data from S3 object storages and web resources over HTTP > Run a federated query > Query using SELECT and the S3 function",
+   "product": "clickhouse"
+  },
+  {
+   "uri": "docs/products/kafka/howto/tiered-storage-overview-page.rst",
+   "section": "Tiered storage overview in Aiven Console > Current tiered storage settings > Modify retention policies",
+   "product": "kafka"
+  }
+ ]
+}

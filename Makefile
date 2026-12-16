@@ -1,4 +1,4 @@
-.PHONY: up down verify-ingest seed-embeddings check lint types layers limits test logs logs-check eval eval-summary
+.PHONY: up down verify-ingest seed-embeddings check lint types layers limits test logs logs-check eval eval-answers eval-summary
 
 up:
 	docker compose up -d --build
@@ -30,6 +30,11 @@ eval:
 	docker exec aiven-rag-app rag eval /tmp/evals/$(SET).jsonl --out /tmp/out \
 		--commit "$(COMMIT)" --label "$(LABEL)" --thresholds /tmp/evals/thresholds.json; \
 		code=$$?; docker cp -q aiven-rag-app:/tmp/out/. eval_reports && exit $$code
+
+# Let Claude answer the questions through the MCP server, and a judge score the answers.
+# Runs on this machine with your Claude login, and uses your plan.
+eval-answers:
+	uv run rag eval-answers evals/$(SET).jsonl --commit "$(COMMIT)" --label "$(LABEL)" --resume
 
 # All reports on one page: eval_reports/SUMMARY.md
 eval-summary:

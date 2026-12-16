@@ -1,0 +1,60 @@
+{
+ "seed": 20261222,
+ "pages": [
+  {
+   "uri": "docs/products/postgresql/reference/advanced-params.rst",
+   "section": "Advanced parameters for Aiven for PostgreSQL® > bgwriter parameters",
+   "product": "postgresql"
+  },
+  {
+   "uri": "docs/products/influxdb/reference/advanced-params.rst",
+   "section": "Advanced parameters for Aiven for InfluxDB® > influxdb > log_queries_after",
+   "product": "influxdb"
+  },
+  {
+   "uri": "docs/products/mysql/howto/create-remote-replica.rst",
+   "section": "Create Aiven for MySQL® remote replicas > Create a remote replica",
+   "product": "mysql"
+  },
+  {
+   "uri": "docs/products/cassandra/reference/cassandra-metrics-datadog.rst",
+   "section": "Aiven for Apache Cassandra® metrics available via Datadog > Get a metrics list for your service",
+   "product": "cassandra"
+  },
+  {
+   "uri": "docs/products/redis/troubleshooting/troubleshoot-redis-connection-issues.rst",
+   "section": "Troubleshoot Redis®* connection issues > Some Redis®* connections are closed intermittently",
+   "product": "redis"
+  },
+  {
+   "uri": "docs/products/influxdb/concepts/influxdb-retention-policy.rst",
+   "section": "InfluxDB® retention policies",
+   "product": "influxdb"
+  },
+  {
+   "uri": "docs/tools/kubernetes.rst",
+   "section": "Aiven Operator for Kubernetes® > Getting started > Deploying Aiven for PostgreSQL",
+   "product": "tools"
+  },
+  {
+   "uri": "docs/products/postgresql/howto/connect-python.rst",
+   "section": "Connect with Python > Pre-requisites",
+   "product": "postgresql"
+  },
+  {
+   "uri": "docs/platform/howto/private-ip-resolution.rst",
+   "section": "Handle resolution errors of private IP addresses",
+   "product": "platform"
+  },
+  {
+   "uri": "docs/products/opensearch/howto/oidc-authentication.rst",
+   "section": "Enable OpenID Connect authentication on Aiven for OpenSearch® > Enable OpenID Connect authentication via Aiven Console",
+   "product": "opensearch"
+  },
+  {
+   "uri": "docs/products/kafka/howto/configure-topic-tiered-storage.rst",
+   "section": "Enable and configure tiered storage for topics > Configure tiered storage for topics via Aiven Console > For an existing topic",
+   "product": "kafka"
+  }
+ ]
+}

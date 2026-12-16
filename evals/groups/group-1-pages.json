@@ -1,0 +1,60 @@
+{
+ "seed": 20261221,
+ "pages": [
+  {
+   "uri": "docs/products/mysql/reference/advanced-params.rst",
+   "section": "Advanced parameters for Aiven for MySQL > mysql > sql_mode",
+   "product": "mysql"
+  },
+  {
+   "uri": "docs/products/kafka/reference/advanced-params.rst",
+   "section": "Advanced parameters for Aiven for Apache Kafka® > kafka_connect_config > producer_linger_ms",
+   "product": "kafka"
+  },
+  {
+   "uri": "docs/products/postgresql.rst",
+   "section": "Aiven for PostgreSQL®",
+   "product": "products"
+  },
+  {
+   "uri": "docs/products/m3db/howto.rst",
+   "section": "HowTo",
+   "product": "m3db"
+  },
+  {
+   "uri": "docs/products/dragonfly/concepts/overview.rst",
+   "section": "Aiven for Dragonfly® overview > Features and benefits",
+   "product": "dragonfly"
+  },
+  {
+   "uri": "docs/products/cassandra/howto/connect-go.rst",
+   "section": "Connect with Go > Code",
+   "product": "cassandra"
+  },
+  {
+   "uri": "docs/products/redis/concepts/lua-scripts-redis.rst",
+   "section": "Lua scripts with Aiven for Redis®*",
+   "product": "redis"
+  },
+  {
+   "uri": "docs/products/grafana/howto/pitr-process-for-grafana.rst",
+   "section": "Point-in-time recovery (PITR) process for Aiven for Grafana®",
+   "product": "grafana"
+  },
+  {
+   "uri": "docs/tools/cli/project.rst",
+   "section": "avn project > Request project SBOM > avn project generate-sbom",
+   "product": "tools"
+  },
+  {
+   "uri": "docs/products/postgresql/howto/use-pg-cron-extension.rst",
+   "section": "Use the PostgreSQL® pg_cron extension > Setup the cron job > View completed jobs",
+   "product": "postgresql"
+  },
+  {
+   "uri": "docs/products/m3db/howto/grafana.rst",
+   "section": "Visualize M3DB data with Grafana® > Visualizing M3DB data in Grafana",
+   "product": "m3db"
+  }
+ ]
+}

@@ -119,6 +119,23 @@ flowchart TD
 
 A fix is always a general rule with a test, never a special case for one question.
 
+## The gate: groups of 10 new questions
+
+The rules below were written before the first group was scored.
+
+1. Fresh agents write each group from pages drawn by seed. They see neither the code nor the golden
+   questions. Golden pages are excluded. A group has 9 answerable questions and 1 unanswerable.
+2. Claude answers through the MCP server, and the judge scores each answer. A group **passes** when its
+   mean score is above 0.9. A failed call counts as 0.
+3. Every answer below 0.9 is traced to its cause: search, the text Claude was given, the answer, the
+   question itself, or the judge. A fix is a general rule with a test.
+4. After a change the next group is a **new** one. A group whose failures we have read can show that a fix
+   works, but no longer that the system is good. The retrieval score on golden must not drop.
+5. We stop when two new groups in a row pass without a change in between.
+6. Every group and every score is reported, including the failed ones.
+
+Two groups are 20 questions, which is a small sample. The 100 held-out questions stay for the end.
+
 ## The overfitting check
 
 ```mermaid

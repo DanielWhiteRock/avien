@@ -1,0 +1,60 @@
+{
+ "seed": 20261224,
+ "pages": [
+  {
+   "uri": "docs/products/postgresql/reference/advanced-params.rst",
+   "section": "Advanced parameters for Aiven for PostgreSQL® > Migration parameters",
+   "product": "postgresql"
+  },
+  {
+   "uri": "docs/products/redis/reference/advanced-params.rst",
+   "section": "Advanced parameters for Aiven for Redis®* > public_access > prometheus",
+   "product": "redis"
+  },
+  {
+   "uri": "docs/products/redis/concepts/high-availability-redis.rst",
+   "section": "High availability in Aiven for Redis®* > Single-node hobbyist and startup service plans",
+   "product": "redis"
+  },
+  {
+   "uri": "docs/integrations/cloudwatch/cloudwatch-metrics.rst",
+   "section": "Send metrics to Amazon CloudWatch > Configure the integration",
+   "product": "integrations"
+  },
+  {
+   "uri": "docs/products/influxdb/get-started.rst",
+   "section": "Getting started with Aiven for InfluxDB®",
+   "product": "influxdb"
+  },
+  {
+   "uri": "docs/tools/cli/credits.rst",
+   "section": "avn credits > Aiven credits > avn credits list",
+   "product": "tools"
+  },
+  {
+   "uri": "docs/products/grafana/howto/replace-expression-string.rst",
+   "section": "Replace strings in Grafana® dashboards > Values you will need > Get the Grafana API key",
+   "product": "grafana"
+  },
+  {
+   "uri": "docs/products/kafka/concepts/upgrade-procedure.rst",
+   "section": "Apache Kafka® upgrade procedure",
+   "product": "kafka"
+  },
+  {
+   "uri": "docs/products/m3db.rst",
+   "section": "Aiven for M3 > Get started with Aiven for M3",
+   "product": "products"
+  },
+  {
+   "uri": "docs/products/postgresql/concepts/pg-connection-pooling.rst",
+   "section": "Connection pooling",
+   "product": "postgresql"
+  },
+  {
+   "uri": "docs/products/kafka/kafka-connect/howto/jdbc-source-connector-mysql.rst",
+   "section": "Create a JDBC source connector from MySQL to Apache Kafka® > Example: define a JDBC incremental connector",
+   "product": "kafka"
+  }
+ ]
+}
