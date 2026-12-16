@@ -34,7 +34,7 @@ eval:
 # Let Claude answer the questions through the MCP server, and a judge score the answers.
 # Runs on this machine with your Claude login, and uses your plan.
 eval-answers:
-	uv run rag eval-answers evals/$(SET).jsonl --commit "$(COMMIT)" --label "$(LABEL)" --resume
+	uv run rag eval-answers $(firstword $(wildcard evals/$(SET).jsonl evals/groups/$(SET).jsonl)) --commit "$(COMMIT)" --label "$(LABEL)" --resume
 
 # All reports on one page: eval_reports/SUMMARY.md
 eval-summary:

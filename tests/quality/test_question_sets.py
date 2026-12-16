@@ -1,26 +1,36 @@
 """A question with a wrong answer key would measure the key, not the search."""
 
+from itertools import combinations
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 from rag.domain.eval_types import EvalQuestion
 from rag.domain.metrics import found_in
+from rag.infrastructure.embedding.onnx import OnnxEmbedder
 from rag.infrastructure.reports.files import load_questions
 from tests.quality.test_corpus_chunks import Page, pages  # noqa: F401  (a fixture)
 
 EVALS = Path(__file__).parents[2] / "evals"
 SIZES = {"golden": (45, 5), "heldout": (90, 10)}
+GROUPS = sorted(path.stem for path in (EVALS / "groups").glob("group-?.jsonl"))
+SAME_QUESTION = 0.9  # similarity; two different questions about one product reach about 0.85
 
 
-@pytest.fixture(params=SIZES)
+def path_of(name: str) -> Path:
+    return EVALS / ("groups" if name.startswith("group") else "") / f"{name}.jsonl"
+
+
+@pytest.fixture(params=[*SIZES, *GROUPS])
 def questions(request: pytest.FixtureRequest) -> list[EvalQuestion]:
-    path = EVALS / f"{request.param}.jsonl"
+    path = path_of(request.param)
     if not path.is_file():
         pytest.skip(f"{path.name} is not written yet")
     loaded = load_questions(path)
     answerable = sum(question.answerable for question in loaded)
-    assert (answerable, len(loaded) - answerable) == SIZES[request.param]
+    expected = SIZES.get(request.param, (9, 1))
+    assert (answerable, len(loaded) - answerable) == expected
     return loaded
 
 
@@ -42,16 +52,31 @@ def test_every_quote_is_in_one_chunk_of_its_page(
     assert wrong == []
 
 
-def test_held_out_pages_are_not_golden_pages(pages: dict[str, Page]) -> None:  # noqa: F811
-    if not (EVALS / "heldout.jsonl").is_file():
-        pytest.skip("the held-out set is written after the build is frozen")
+def evidence(name: str) -> set[tuple[str, str]]:
+    return {
+        # Parameter pages are shared, because there are only 14; their sections are not.
+        (one.uri, one.quote if one.uri.endswith("advanced-params.rst") else "")
+        for question in load_questions(path_of(name))
+        for one in question.evidence
+    }
 
-    def quoted(name: str) -> set[tuple[str, str]]:
-        return {
-            # Parameter pages are shared, because there are only 14; their sections are not.
-            (one.uri, one.quote if one.uri.endswith("advanced-params.rst") else "")
-            for question in load_questions(EVALS / f"{name}.jsonl")
-            for one in question.evidence
-        }
 
-    assert quoted("golden") & quoted("heldout") == set()
+def written() -> list[str]:
+    return [name for name in (*SIZES, *GROUPS) if path_of(name).is_file()]
+
+
+def test_no_set_repeats_the_evidence_of_golden() -> None:
+    repeated = {name: evidence("golden") & evidence(name) for name in written()[1:]}
+    assert {name: both for name, both in repeated.items() if both} == {}
+
+
+def test_no_question_is_asked_twice_in_other_words(model_dir: Path) -> None:
+    asked = [question for name in written() for question in load_questions(path_of(name))]
+    vectors = OnnxEmbedder(model_dir, threads=4).embed_passages([one.question for one in asked])
+    similarity = np.array(vectors) @ np.array(vectors).T
+    pairs = [
+        (asked[a].id, asked[b].id, round(float(similarity[a, b]), 2))
+        for a, b in combinations(range(len(asked)), 2)
+        if similarity[a, b] >= SAME_QUESTION
+    ]
+    assert pairs == []
