@@ -1,0 +1,74 @@
+[project]
+name = "aiven-rag-mcp"
+version = "0.1.0"
+description = "MCP server that lets Claude ingest documents and search them"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "alembic>=1.20",
+    "beautifulsoup4>=4.15",
+    "httpx>=0.29",
+    "markdownify>=1.2",
+    "mcp>=2.3,<3",
+    "numpy>=2.5",
+    # 1.23.2 is the last release with a wheel for Intel Macs; the container never uses it.
+    "onnxruntime==1.23.2; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+    "onnxruntime>=1.32; sys_platform != 'darwin' or platform_machine != 'x86_64'",
+    "pgvector>=0.5",
+    "psycopg[binary,pool]>=3.3",
+    "pydantic>=2.14",
+    "pydantic-settings>=2.16",
+    "pypdf>=7.4",
+    "sqlalchemy>=2.1",
+    "structlog>=26.1",
+    "tokenizers>=1.0,<2",
+]
+
+[project.scripts]
+rag = "rag.entrypoints.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "rag"
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.170",
+    "import-linter>=2.17",
+    "mypy>=2.4",
+    "pip-audit>=2.10",
+    "pytest>=9.2",
+    "pytest-asyncio>=1.0",
+    "pytest-cov>=7.1",
+    "reportlab>=4.0",
+    "ruff>=0.17",
+    "testcontainers[postgres]>=4.15",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests", "scripts"]
+extend-exclude = [".superpowers"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/conftest.py" = ["E402"]
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+files = ["src", "scripts", "tests"]
+plugins = ["pydantic.mypy"]

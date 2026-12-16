@@ -43,7 +43,7 @@ Every requirement in the assignment, how the design meets it, and the plan task 
 | Source, `Dockerfile`, `docker-compose.yml` | In the repository | 1 |
 | README: running "in under 10 minutes, without asking you questions" | Timed rehearsal from an empty Docker cache | 12, 16 |
 | README: "how the schema is created" | Migrations run by the `setup` container; stated | 12 |
-| README: "exact MCP config snippet" for "Claude Desktop / Claude Code" | Both, tested. Desktop needs the full path to `docker` | 12 |
+| README: "exact MCP config snippet" for "Claude Desktop / Claude Code" | Both. Desktop needs the full path to `docker` | 12 |
 | README: "Required environment variables and where to get them" | None required; optional ones listed | 12 |
 | README: "short example session" | Real questions with real output | 12 |
 | Live demo and code walk-through | `docs/demo.md`, rehearsed | 16 |
@@ -77,11 +77,11 @@ Every requirement in the assignment, how the design meets it, and the plan task 
 
 | We had assumed | Problem | Now |
 |---|---|---|
-| Reviewers would put files in `./inbox` | They will type any path on their disk | The error gives Claude the exact folder to copy to; tested with Claude Code |
+| Reviewers would put files in `./inbox` | They will type any path on their disk | The error will give Claude the exact folder to copy to; task 11 tests it with Claude Code |
 | Error messages reach Claude | The SDK hides ordinary exceptions; we tested it | Known errors use `ToolError` |
 | Seeded vectors need no explanation | They could look like skipping the local model | Disclosed, with a command that rebuilds them |
-| The Claude Code snippet also works in Claude Desktop | Desktop may not find `docker` on its path | Separate tested snippet |
-| Testing on this Intel Mac is enough | Reviewers may use Apple silicon | ARM image built and smoke-tested under emulation |
+| The Claude Code snippet also works in Claude Desktop | Desktop may not find `docker` on its path | A separate snippet, to be tested in task 12 |
+| Testing on this Intel Mac is enough | Reviewers may use Apple silicon | An ARM image will be built and checked under emulation in task 16 |
 | A URL is a web page | It may be a GitHub link | File links work; repository links get an explanation |
 | A web UI was needed | The assignment never asks for one | Removed |
 

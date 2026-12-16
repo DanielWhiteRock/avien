@@ -1,0 +1,32 @@
+[importlinter]
+root_package = rag
+include_external_packages = True
+
+[importlinter:contract:layers]
+name = Entrypoints over application and infrastructure over domain
+type = layers
+layers =
+    rag.entrypoints
+    rag.application | rag.infrastructure
+    rag.domain
+
+[importlinter:contract:pure-core]
+name = Domain and application import no framework or driver
+type = forbidden
+source_modules =
+    rag.domain
+    rag.application
+forbidden_modules =
+    alembic
+    bs4
+    httpx
+    markdownify
+    mcp
+    numpy
+    onnxruntime
+    pgvector
+    psycopg
+    pypdf
+    sqlalchemy
+    structlog
+    tokenizers
