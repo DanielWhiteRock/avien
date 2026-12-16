@@ -22,8 +22,12 @@ layers:
 limits:
 	uv run python scripts/check_limits.py --max-lines 400 --min-test-ratio 0.70 --report-ratio-only
 
-test:
+# Tests over the real docs need a copy of them; without it they are skipped.
+test: .corpus
 	uv run pytest
+
+.corpus:
+	-docker cp -q aiven-rag-app:/docs .corpus
 
 logs:
 	docker exec aiven-rag-app sh -c 'tail -n 100 /app/logs/*.log'

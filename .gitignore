@@ -13,3 +13,4 @@ inbox/*
 !inbox/.gitkeep
 .superpowers/
 .coverage
+.corpus/
