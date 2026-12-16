@@ -163,6 +163,12 @@ The test is 50 questions written from pages drawn at random. A question counts a
 The current numbers, with every question that is not found, are in
 [eval_reports/SUMMARY.md](eval_reports/SUMMARY.md). `make eval` measures again.
 
+Claude's whole answers are tested too. Fresh agents that had not seen the code wrote two new groups of 10
+questions, each with one that the docs do not answer. Claude Sonnet answered them through this server, and
+Claude Opus scored the answers. **All 20 were correct.** The judge also caught all 10 wrong answers that we
+gave it on purpose. Twenty questions are a small sample: the true rate could be as low as 84%.
+`make eval-answers SET=group-1` repeats this with your own Claude login.
+
 ## If it had to grow
 
 | Growth | What breaks first | What I would change |

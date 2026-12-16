@@ -1,0 +1,1325 @@
+{
+ "set_name": "group-2",
+ "commit": "daab866",
+ "label": "first-run",
+ "created_at": "2026-12-16T12:27:08Z",
+ "config": {
+  "engine": "claude-sonnet-5-5",
+  "judge": "claude-opus-5-5, judge_v1",
+  "correct_from": 0.9
+ },
+ "mean_score": 1.0,
+ "correct": {
+  "value": 1.0,
+  "low": 0.7224671969739421,
+  "high": 0.9999999999999999,
+  "total": 10
+ },
+ "failed": 0,
+ "outcomes": [
+  {
+   "question": {
+    "id": "group-2-01",
+    "question": "On Aiven for PostgreSQL, how long does the background writer pause between its activity rounds by default?",
+    "kind": "parameter",
+    "product": "postgresql",
+    "answerable": true,
+    "evidence": [
+     {
+      "uri": "docs/products/postgresql/reference/advanced-params.rst",
+      "quote": "Specifies the delay between activity rounds for the background writer in milliseconds. The default value is: 200"
+     }
+    ],
+    "key_facts": [
+     "200 milliseconds"
+    ],
+    "author": "fresh agent",
+    "reviewed_by": null
+   },
+   "answer": {
+    "text": "By default, the background writer pauses **200 milliseconds** between activity rounds. This is the `pg.bgwriter_delay` parameter, an integer in milliseconds, and its documented default is 200.\n\nSource: `docs/products/postgresql/reference/advanced-params.rst` (the \"bgwriter parameters\" section), https://github.com/aiven/devportal/blob/9848c927b389232adede0edcf0a4b6d8acab0a63/docs/products/postgresql/reference/advanced-params.rst",
+    "searches": [
+     "PostgreSQL bgwriter_delay default background writer"
+    ],
+    "seen": [
+     {
+      "source": "docs/products/postgresql/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for PostgreSQL®",
+       "bgwriter parameters"
+      ],
+      "text": ".. list-table::\n  :header-rows: 1\n\n  * - Parameter\n    - Value Type\n    - Description\n  * - ``pg.bgwriter_delay``\n    - integer\n    - Specifies the delay between activity rounds for the background writer in milliseconds.\n\n      The default value is: 200\n  * - ``pg.bgwriter_flush_after``\n    - integer\n    - If more than the specified ``bgwriter_flush_after`` bytes have been written by the background writer, it attempts to force the OS to issue the writes to the underlying storage. It is specified in kilobytes. Setting it to 0 disables the forced write-back.\n\n      The default value is: 512 (kilobytes)\n  * - ``pg.bgwriter_lru_maxpages``\n    - integer\n    - The maximum number of buffers to be written by the background writer on each round. Setting this to zero disables background writing.\n\n      The default value is: 100\n  * - ``pg.bgwriter_lru_multiplier``\n    - number\n    - The ``bgwriter_lru_multiplier`` is a number used to multiply the recent average buffer needs in order to arrive at an estimate of the number that will be needed during the next round, (up to ``bgwriter_lru_maxpages``). 1.0 represents a “just in time” policy of writing exactly the number of buffers predicted to be needed. Any bigger values provide a buffer for spikes in demand, while smaller values intentionally leave writes to be done by server processes.\n\n      The default value is: 2.0"
+     },
+     {
+      "source": "docs/products/postgresql/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for PostgreSQL®",
+       "General parameters"
+      ],
+      "text": "    - string\n    - The timing of the database input/output calls. The parameter is off by default, as it repeatedly queries the operating system for the current time, which can cause significant overhead on some platforms.\n\n      The default value is: ``off``\n  * - ``pg.wal_sender_timeout``\n    - integer\n    - Terminates the replication connections that are inactive for longer than the specified amount of time, in milliseconds. Setting this value to zero disables the timeout.\n  * - ``pg.wal_writer_delay``\n    - integer\n    - Write-ahead logging (``WAL``) flush interval in milliseconds. Setting this value to anything lower than the default ``200ms`` can negatively impact performance.\n\n      The default value is: ``200ms``\n  * - ``pg_read_replica`` (deprecated)\n    - boolean\n    - Defines the forked service as a read-only replica. **The setting is deprecated**. Use ``read-replica`` service integration instead.\n  * - ``pg_service_to_fork_from`` (deprecated)\n    - string\n    - The name of the PostgreSQL service from which to fork. **The setting is deprecated**. Use ``service_to_fork_from`` instead.\n  * - ``project_to_fork_from``\n    - string\n    - The name of a project to fork a service from. It can only be used when a new service is being created.\n  * - ``pg_version``\n    - string\n    - The major version of PostgreSQL.\n  * - ``private_access.pg``\n    - boolean\n    - Allows clients to connect to PostgreSQL with a domain name system (DNS) name that always resolves to the service private IP addresses. It is only available in certain network locations.\n  * - ``private_access.prometheus``\n    - boolean\n    - Allows clients to connect to Prometheus with a  domain name system (DNS) name that always resolves to the service private IP addresses. It is only available in certain network locations.\n  * - ``privatelink_access.pg``\n    - boolean\n    - Enables PostgreSQL over private link.\n  * - ``public_access.pg``\n    - boolean"
+     },
+     {
+      "source": "docs/products/postgresql/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for PostgreSQL®",
+       "General parameters"
+      ],
+      "text": "    - integer\n    - The maximum standby streaming delay in milliseconds.\n  * - ``pg.max_wal_senders``\n    - integer\n    - The maximum Write-ahead logging (WAL) senders.\n  * - ``pg.max_worker_processes``\n    - integer\n    - The maximum number of background processes that the system can support.\n  * - ``pg.pg_partman_bgw.interval``\n    - integer\n    - Time interval between the ``pg_partman`` scheduled tasks.\n  * - ``pg.pg_partman_bgw.role``\n    - string\n    - Controls which role to use for the ``pg_partman`` scheduled background tasks.\n  * - ``pg.pg_stat_statements.track``\n    - string\n    - Controls which statements are counted. Specify ``top`` to track top-level statements (those issued directly by clients), ``all`` to track nested statements (such as statements invoked within functions), or ``none`` to disable statement statistics collection.\n\n      The default value is: `top``\n\n      A valid range is: ``top``, ``all``, ``none``\n  * - ``pg.temp_file_limit``\n    - integer\n    - Temporary file limit in KiB. Set -1 for unlimited.\n  * - ``pg.timezone``\n    - string\n    - The service timezone.\n  * - ``pg.track_activity_query_size``\n    - integer\n    - The number of bytes reserved to track the command being executed for each active session.\n  * - ``pg.track_commit_timestamp``\n    - string\n    - The recording of transactions commit time.\n  * - ``pg.track_functions``\n    - string\n    - The tracking of function call counts and time used.\n  * - ``pg.track_io_timing``\n    - string\n    - The timing of the database input/output calls. The parameter is off by default, as it repeatedly queries the operating system for the current time, which can cause significant overhead on some platforms."
+     },
+     {
+      "source": "docs/products/postgresql/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for PostgreSQL®",
+       "General parameters"
+      ],
+      "text": "    - string\n    - Controls the amount of detail written in the server log for each message that is logged.\n\n      A valid range is: terse, default, verbose\n  * - ``pg.log_line_prefix``\n    - string\n    - Lets you choose from one of the available log-formats. This supports log analysers, such as: ``pgbadger``, ``pganalyze``, etc.\n  * - ``pg.log_min_duration_statement``\n    - integer\n    - Logs statements that take more than the specified number of milliseconds to run. The -1 disables it.\n  * - ``pg.max_files_per_process``\n    - integer\n    - The maximum number of PostgreSQL files that can be open per process.\n  * - ``pg.max_locks_per_transaction``\n    - integer\n    - The maximum PostgreSQL locks per transaction.\n  * - ``pg.max_logical_replication_workers``\n    - integer\n    - The maximum PostgreSQL logical replication workers (as defined by the pool of ``max_parallel_workers``).\n  * - ``pg.max_parallel_workers``\n    - integer\n    - The maximum number of workers that the system can support for parallel queries.\n  * - ``pg.max_parallel_workers_per_gather``\n    - integer\n    - The maximum number of workers that can be started by a single ``Gather`` or ``Gather Merge`` node.\n  * - ``pg.max_pred_locks_per_transaction``\n    - integer\n    - The maximum predicate locks per transaction.\n  * - ``pg.max_prepared_transactions``\n    - integer\n    - The maximum prepared transactions.\n  * - ``pg.max_replication_slots``\n    - integer\n    - The maximum replication slots.\n  * - ``pg.max_stack_depth``\n    - integer\n    - The maximum depth of the stack in bytes.\n  * - ``pg.max_standby_archive_delay``\n    - integer\n    - The maximum standby archive delay in milliseconds.\n  * - ``pg.max_standby_streaming_delay``\n    - integer\n    - The maximum standby streaming delay in milliseconds.\n  * - ``pg.max_wal_senders``\n    - integer\n    - The maximum Write-ahead logging (WAL) senders."
+     },
+     {
+      "source": "docs/products/postgresql/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for PostgreSQL®",
+       "General parameters"
+      ],
+      "text": "    - The percentage of total RAM that the database server uses for shared memory buffers. A valid range is 20-60 (float), which corresponds to 20% - 60%. This setting adjusts the shared_buffers configuration value.\n\n      A valid range is: 20-60 (float)\n  * - ``static_ips``\n    - boolean\n    - The static IP addresses: Use static public IP addresses.\n  * - ``synchronous_replication``\n    - string\n    - Enables synchronous replication type.  Only available on premium service plans.\n  * - ``timescaledb.max_background_workers``\n    - integer\n    - The number of background workers for ``timescaledb`` operations. You should configure this setting to the sum of your number of databases, and the total number of the concurrent background workers you want running at any given point in time.\n  * - ``variant``\n    - string\n    - The variant of the PostgreSQL service which can affect the features that are delivered by default.\n  * - ``work_mem``\n    - integer\n    - Sets the maximum amount of memory to be used by a query operation (such as a sort or hash table) before writing to temporary disk files, in MB. The default is 1MB + 0.075% of total RAM (up to 32MB).\n\n      Default is 1MB + 0.075% of total RAM (up to 32MB)."
+     },
+     {
+      "source": "docs/products/postgresql/howto/prevent-full-disk.rst",
+      "headings": [
+       "Prevent PostgreSQL® full disk issues",
+       "Increase free space by deleting data",
+       "Enable database writes for a specific session"
+      ],
+      "text": "If you want to enable writes for a session, login to the required database and execute the following command:\n\n.. code::\n\n    SET default_transaction_read_only = OFF;\n\nYou can then delete data within your session."
+     },
+     {
+      "source": "code/products/flink/combined_cpu-out-agg-pg_table.md",
+      "headings": [
+       "combined cpu out agg pg table"
+      ],
+      "text": "time_ltz TIMESTAMP(3),\nnr_cpus_over_threshold BIGINT,\nPRIMARY KEY (time_ltz) NOT ENFORCED"
+     },
+     {
+      "source": "docs/products/postgresql/howto/use-pg-cron-extension.rst",
+      "headings": [
+       "Use the PostgreSQL® pg_cron extension",
+       "Setup the cron job",
+       "View completed jobs"
+      ],
+      "text": "\t¦    10 ¦  4328 ¦    2610 ¦ postgres ¦ marco    ¦ select process()  ¦ succeeded ¦ SELECT 1         ¦ 2023-02-07 09:30:00.098164+01 ¦ 2023-02-07 09:30:00.130729+01 ¦\n\t¦    10 ¦  4327 ¦    2609 ¦ postgres ¦ marco    ¦ select process()  ¦ succeeded ¦ SELECT 1         ¦ 2023-02-07 09:29:00.015168+01 ¦ 2023-02-07 09:29:00.832308+01 ¦\n\t¦    10 ¦  4321 ¦    2603 ¦ postgres ¦ marco    ¦ select process()  ¦ succeeded ¦ SELECT 1         ¦ 2023-02-07 09:28:00.011965+01 ¦ 2023-02-07 09:28:01.420901+01 ¦\n\t¦    10 ¦  4320 ¦    2602 ¦ postgres ¦ marco    ¦ select process()  ¦ failed    ¦ server restarted ¦ 2023-02-07 09:27:00.011833+01 ¦ 2023-02-07 09:27:00.72121+01  ¦\n\t¦     9 ¦  4320 ¦    2602 ¦ postgres ¦ marco    ¦ select do_stuff() ¦ failed    ¦ job canceled     ¦ 2023-02-07 09:26:00.011833+01 ¦ 2023-02-07 09:26:00.22121+01  ¦"
+     }
+    ],
+    "ms": 3613,
+    "input_tokens": 15633,
+    "output_tokens": 246,
+    "plan_used": 0.65
+   },
+   "verdict": {
+    "facts": [
+     {
+      "fact": "200 milliseconds",
+      "state": "stated",
+      "why": "Answer states the default is 200 milliseconds."
+     }
+    ],
+    "unsupported": [],
+    "declined": false
+   },
+   "score": 1.0,
+   "correct": true,
+   "evidence_seen": true,
+   "failure": null
+  },
+  {
+   "question": {
+    "id": "group-2-02",
+    "question": "My Aiven for InfluxDB service doesn't log any slow queries. Why not, and what unit is the threshold set in?",
+    "kind": "parameter",
+    "product": "influxdb",
+    "answerable": true,
+    "evidence": [
+     {
+      "uri": "docs/products/influxdb/reference/advanced-params.rst",
+      "quote": "The maximum duration in seconds before a query is logged as a slow query. Setting this to 0 (the default) will never log slow queries."
+     }
+    ],
+    "key_facts": [
+     "The default is 0, which never logs slow queries",
+     "The threshold is in seconds"
+    ],
+    "author": "fresh agent",
+    "reviewed_by": null
+   },
+   "answer": {
+    "text": "Most likely the `influxdb.log_queries_after` setting is at its default of `0`. At `0`, slow queries are never logged.\n\nThe docs describe the setting as \"the maximum duration in seconds before a query is logged as a slow query. Setting this to 0 (the default) will never log slow queries.\" It's an integer, and the unit is **seconds**. To start logging, set it to a positive number of seconds. For example, `5` logs any query that runs longer than 5 seconds.\n\nTwo related settings are in the same docs:\n- **`influxdb.query_log_enabled`** is a boolean. It logs every query before it runs, which is a different feature from slow-query logging. The docs warn that it may log sensitive data contained in queries.\n- **`influxdb.query_timeout`** is also in seconds. It kills queries that run longer than the limit, and `0` (the default) never kills them.\n\nThe docs don't cover whether the logs are visible in your setup. The general `service_log` option is described as storing logs \"so that they are available in the HTTP API and console\". I'd check that it's enabled if you don't see entries after changing the threshold. That's my inference, because the docs don't link the two settings.\n\nSource: `docs/products/influxdb/reference/advanced-params.rst` (https://github.com/aiven/devportal/blob/9848c927b389232adede0edcf0a4b6d8acab0a63/docs/products/influxdb/reference/advanced-params.rst)",
+    "searches": [
+     "InfluxDB slow query logging log_queries_after threshold",
+     "Aiven for InfluxDB advanced configuration log_queries_after unit"
+    ],
+    "seen": [
+     {
+      "source": "docs/products/influxdb/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for InfluxDB®",
+       "influxdb",
+       "log_queries_after"
+      ],
+      "text": "*integer*\n\n**The maximum duration in seconds before a query is logged as a slow query. Setting this to 0 (the default) will never log slow queries.**"
+     },
+     {
+      "source": "docs/products/influxdb/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for InfluxDB®",
+       "influxdb",
+       "query_log_enabled"
+      ],
+      "text": "*boolean*\n\n**Whether queries should be logged before execution. May log sensitive data contained within a query.**"
+     },
+     {
+      "source": "docs/products/influxdb/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for InfluxDB®",
+       "influxdb",
+       "query_timeout"
+      ],
+      "text": "*integer*\n\n**The maximum duration in seconds before a query is killed. Setting this to 0 (the default) will never kill slow queries.**"
+     },
+     {
+      "source": "docs/products/mysql/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for MySQL",
+       "mysql",
+       "slow_query_log"
+      ],
+      "text": "*boolean*\n\n**slow_query_log** Slow query log enables capturing of slow queries. Setting slow_query_log to false also truncates the mysql.slow_log table. Default is off"
+     },
+     {
+      "source": "docs/products/mysql/howto/enable-slow-queries.rst",
+      "headings": [
+       "Enable slow query logging"
+      ],
+      "text": "You can identify inefficient or time-consuming queries by enabling `slow query log <https://dev.mysql.com/doc/refman/5.7/en/slow-query-log.html>`_ in your Aiven for MySQL® service. In this article, you'll find out how to enable slow queries in your Aiven for MySQL service.\n\n.. warning::\n\n    Since the output of the slow query log is written to the ``mysql.slow_log`` table on a particular server (of the service or its replica), the slow query logging is not supported on read-only replicas, which don't allow any writes."
+     },
+     {
+      "source": "docs/products/mysql/howto/enable-slow-queries.rst",
+      "headings": [
+       "Enable slow query logging",
+       "Simulate slow queries"
+      ],
+      "text": "Connect to your Aiven for MySQL using your favorite tool. Make sure you have ``mysql.slow_query_log`` enabled and set ``mysql.long_query_time`` to ``2`` seconds. Now, you can run the following query to simulate a slow query of 3 seconds.\n\n.. code-block:: shell\n\n    select sleep(3);\n\nYou should see the following output:\n\n.. code-block:: shell\n\n    +----------+\n    | sleep(3) |\n    +----------+\n    | 0        |\n    +----------+\n    1 row in set (3.03 sec)\n\nNow, you can check the logs of your slow query:\n\n.. code-block:: shell\n\n    select convert(sql_text using utf8) as slow_query, query_time from mysql.slow_log;\n\nYou can expect to receive an output similar to the following:\n\n.. code-block:: shell\n\n    +-----------------+-----------------+\n    | slow_query      | query_time      |\n    +-----------------+-----------------+\n    | select sleep(3) | 00:00:03.000450 |\n    +-----------------+-----------------+\n    1 row in set, 1 warning (0.03 sec)\n\n.. warning::\n\n   Disabling the ``mysql.slow_query_log`` setting truncates the ``mysql.slow_query_log`` table. Make sure to back up the data from the ``mysql.slow_query_log`` table in case you need it for further analysis."
+     },
+     {
+      "source": "docs/products/mysql/howto/enable-slow-queries.rst",
+      "headings": [
+       "Enable slow query logging",
+       "Prerequisites"
+      ],
+      "text": "You need an Aiven organization with an Aiven for MySQL service running."
+     },
+     {
+      "source": "docs/products/influxdb/concepts/continuous-queries.rst",
+      "headings": [
+       "Continuous queries"
+      ],
+      "text": "Continuous queries run automatically and periodically on real-time data and store query results in a specified measurement.\nYou can manage continuous queries using ``CREATE CONTINUOUS QUERY`` and similar commands.\n\nFor more information on Continuous Query commands, see `InfluxQL Continuous Queries <https://docs.influxdata.com/enterprise_influxdb/v1.10/query_language/continuous_queries/>`_. \n\n.. note:: If you are using the InfluxDB® HTTP API directly, you may need to pass the name of the database as a URI argument, for example, ``&db=defaultdb``, for some of the management commands to work."
+     },
+     {
+      "source": "docs/products/influxdb/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for InfluxDB®",
+       "influxdb",
+       "log_queries_after"
+      ],
+      "text": "*integer*\n\n**The maximum duration in seconds before a query is logged as a slow query. Setting this to 0 (the default) will never log slow queries.**"
+     },
+     {
+      "source": "docs/products/influxdb/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for InfluxDB®",
+       "influxdb"
+      ],
+      "text": "*object*\n\n**influxdb.conf configuration values**"
+     },
+     {
+      "source": "docs/products/influxdb/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for InfluxDB®",
+       "influxdb",
+       "query_log_enabled"
+      ],
+      "text": "*boolean*\n\n**Whether queries should be logged before execution. May log sensitive data contained within a query.**"
+     },
+     {
+      "source": "docs/products/influxdb/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for InfluxDB®",
+       "privatelink_access",
+       "influxdb"
+      ],
+      "text": "*boolean*\n\n**Enable influxdb**"
+     },
+     {
+      "source": "docs/products/influxdb/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for InfluxDB®"
+      ],
+      "text": "Below you can find a summary of every configuration option available for Aiven for InfluxDB® service:"
+     },
+     {
+      "source": "docs/products/influxdb/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for InfluxDB®",
+       "service_log"
+      ],
+      "text": "*['boolean', 'null']*\n\n**Service logging** Store logs for the service so that they are available in the HTTP API and console."
+     },
+     {
+      "source": "docs/products/influxdb/reference.rst",
+      "headings": [
+       "InfluxDB® reference"
+      ],
+      "text": "Additional reference information for Aiven for InfluxDB®."
+     },
+     {
+      "source": "docs/products/influxdb.rst",
+      "headings": [
+       "Aiven for InfluxDB®"
+      ],
+      "text": "Aiven for InfluxDB® is a fully managed high-performance time series database designed for highly variable data, deployable in the cloud of your choice. It can ingest and query hundreds of thousands of data points a second.\n\nWith Aiven, you can deploy InfluxDB in minutes and enhance your existing architecture."
+     }
+    ],
+    "ms": 5941,
+    "input_tokens": 14886,
+    "output_tokens": 626,
+    "plan_used": 0.65
+   },
+   "verdict": {
+    "facts": [
+     {
+      "fact": "The default is 0, which never logs slow queries",
+      "state": "stated",
+      "why": "Answer says the default 0 means slow queries are never logged."
+     },
+     {
+      "fact": "The threshold is in seconds",
+      "state": "stated",
+      "why": "Answer explicitly says the unit is seconds."
+     }
+    ],
+    "unsupported": [],
+    "declined": false
+   },
+   "score": 1.0,
+   "correct": true,
+   "evidence_seen": true,
+   "failure": null
+  },
+  {
+   "question": {
+    "id": "group-2-03",
+    "question": "Where in the Aiven Console do I add a read-only replica of my MySQL service in another region?",
+    "kind": "how_to",
+    "product": "mysql",
+    "answerable": true,
+    "evidence": [
+     {
+      "uri": "docs/products/mysql/howto/create-remote-replica.rst",
+      "quote": "In the **Overview** page of your service, go to section **Read-only replicas** and select **Create replica**."
+     }
+    ],
+    "key_facts": [
+     "On the service's Overview page, in the Read-only replicas section",
+     "Select Create replica"
+    ],
+    "author": "fresh agent",
+    "reviewed_by": null
+   },
+   "answer": {
+    "text": "It's on the **Overview** page of your MySQL service, in the **Read-only replicas** section.\n\n1. Log in to the [Aiven Console](https://console.aiven.io/).\n2. On the **Services** page, select your Aiven for MySQL service.\n3. On the service's **Overview** page, go to the **Read-only replicas** section and select **Create replica**.\n4. In the **Create a MySQL read replica** window, enter a name for the replica. Pick the cloud provider and region, which can differ from the primary's, and choose an Aiven for MySQL plan. Then select **Create**.\n\nThe replica then appears in your **Services** list next to your other services.\n\nThe docs also warn that large tables without primary keys can make a new replica very slow to start. In the worst case it may never catch up with the primary. Check that your non-trivial tables have primary keys first.\n\nSources:\n- `docs/products/mysql/howto/create-remote-replica.rst` (https://github.com/aiven/devportal/blob/9848c927b389232adede0edcf0a4b6d8acab0a63/docs/products/mysql/howto/create-remote-replica.rst)\n- `docs/products/mysql/concepts/mysql-replication.rst` (https://github.com/aiven/devportal/blob/9848c927b389232adede0edcf0a4b6d8acab0a63/docs/products/mysql/concepts/mysql-replication.rst)",
+    "searches": [
+     "create read-only replica of MySQL service in another region Aiven Console"
+    ],
+    "seen": [
+     {
+      "source": "docs/products/mysql/howto/create-remote-replica.rst",
+      "headings": [
+       "Create Aiven for MySQL® remote replicas"
+      ],
+      "text": "Learn how to create an Aiven for MySQL® remote replica to provide a read-only instance of your managed MySQL service in another geographically-autonomous region."
+     },
+     {
+      "source": "docs/products/mysql/howto/create-remote-replica.rst",
+      "headings": [
+       "Create Aiven for MySQL® remote replicas",
+       "Create a remote replica"
+      ],
+      "text": "Take the following steps to provision a remote replica:\n\n1. Log in to `Aiven Console <https://console.aiven.io/>`_ using your credentials.\n2. In the **Services** page, select an Aiven for MySQL service for which you wish to create a remote replica.\n3. In the **Overview** page of your service, go to section **Read-only replicas** and select **Create replica**.\n4. In the **Create a MySQL read replica** window, give your service a name, select the cloud provider and region, and choose a suitable Aiven for MySQL plan. Select **Create** to add the defined replica.\n\n.. topic:: Result\n\n   You can see the read-only replica being created and listed next to other Aiven service in the **Services** page in `Aiven Console <https://console.aiven.io/>`_."
+     },
+     {
+      "source": "docs/products/mysql/howto/create-remote-replica.rst",
+      "headings": [
+       "Create Aiven for MySQL® remote replicas",
+       "About remote replicas"
+      ],
+      "text": "Aiven for MySQL read-only replicas provide a great way to reduce the load on the primary server by enabling read-only queries to be performed against the replica. It is also a good way to optimise query response times across different geographical locations since, with Aiven, the replica can be placed in different regions or even different cloud providers.\n\nUsing read-only replicas works as an extra measure to protect your data from the unlikely event that a whole region would go down. It can also improve performance if a read-only replica is placed closer to your end-users that read from the database."
+     },
+     {
+      "source": "docs/products/postgresql/howto/create-read-replica.rst",
+      "headings": [
+       "Create and use read-only replicas",
+       "Create a replica"
+      ],
+      "text": "To set up a remote replica:\n\n1. Log in to the `Aiven web console <https://console.aiven.io/>`_.\n2. Select the PostgreSQL instance for which you want to create a remote replica.\n3. In the **Overview** page of your service, select **Create replica**.\n\n.. image:: /images/products/postgresql/replica-create.png\n    :alt: Create replica button\n\n4. Enter a name for the remote replica and select the cloud provider, region, and Aiven for PostgreSQL service plan that you want to use, then select **Create**.\n\nThe read-only replica is created and added to the list of services in your project. The **Overview** page of the replica indicates the name of the primary service for the replica.\n\nRead-only replicas can be manually promoted to become the master database if the need arises. For more complex high availability and failover scenarios check the :doc:`related documentation </docs/products/postgresql/concepts/high-availability>`.\n\n.. Tip::\n    \n    You can promote a read-replica to master using the API endpoint to `delete the service integration <https://api.aiven.io/doc/#operation/ServiceIntegrationDelete>`_ and passing the ``integration_id`` of the replica service. \n    \n    Deleting the integration that comes with ``integration_type`` of value ``read_replica`` will lead to the service to no longer be a read-replica, hence becoming the master."
+     },
+     {
+      "source": "docs/products/postgresql/howto/create-read-replica.rst",
+      "headings": [
+       "Create and use read-only replicas",
+       "Use a replica"
+      ],
+      "text": "To use a read only replica:\n\n1. Log in to the Aiven web console and select your PostgreSQL service.\n2. In the **Overview** page, copy the **Replica URI** an use it to connect via ``psql``:\n   \n   .. code::\n   \n      psql POSTGRESQL_REPLICA_URI"
+     },
+     {
+      "source": "docs/products/mysql/concepts/mysql-replication.rst",
+      "headings": [
+       "MySQL replication",
+       "Replication use in Aiven for MySQL"
+      ],
+      "text": "The considerations presented on the :ref:`Replication overview <myslq-replication-overview>` section are not only valid for services that actually have standby nodes or read-only replicas. Whenever the Aiven management platform needs to create a new node for a service, the node is first initialized from backup to most recent backed up state. This includes applying the full replication stream that has been created after the most recent full base backup. Once the latest backed\nup state has been restored the node will connect to the current master, if available, and replicate latest state from that, which is also affected by possible replication slowness.\n\nWhen new nodes are created, it needs to perform replication and having large tables without primary keys may make operations such as replacing failed nodes, upgrading service plan, migrating service to a different cloud provider or region, starting up new read-only replica service, forking a service, and some others to take extremely long time or depending on the situation practically not complete at all without manual operator intervention (e.g. new read-only replica might never be able to catch up with existing master because replication is too slow). \n\nTo work around these issues Aiven operations people may need to resort to operations such as temporarily making ``master`` read only or promoting a replacement server before it has fully applied the replication stream, resulting in data loss. \n\nTo make the service operate correctly and avoid such drastic measures you should ensure the primary keys exist for any tables that are not trivially small. You can check the article how to :doc:`create missing primary keys </docs/products/mysql/howto/create-missing-primary-keys>` to ensure primary keys exists in your Aiven for MySQL service."
+     },
+     {
+      "source": "docs/products/mysql/get-started.rst",
+      "headings": [
+       "Getting started with Aiven for MySQL®"
+      ],
+      "text": "Aiven for MySQL® services are managed from `Aiven Console <https://console.aiven.io/>`__."
+     },
+     {
+      "source": "docs/tools/terraform/howto/promote-to-master-pg-rr.rst",
+      "headings": [
+       "Promote PostgreSQL® read-only replica to primary"
+      ],
+      "text": "On the Aiven console, if you use \"service integrations\" to create a read-only replica from an existing PostgreSQL or MySQL service, there is an option for the read-only replica service to promote to master using the \n**Promote to master** button under the *Overview* tab. While the Terraform documentation does not explicitly mention how to promote the read-only replica to master, you can remove the service integration between services to accomplish the task.\n\nLet's create Aiven for PostgreSQL® primary and a read-only replica using the following Terraform file:\n\n.. code:: terraform"
+     }
+    ],
+    "ms": 5163,
+    "input_tokens": 13538,
+    "output_tokens": 543,
+    "plan_used": 0.65
+   },
+   "verdict": {
+    "facts": [
+     {
+      "fact": "On the service's Overview page, in the Read-only replicas section",
+      "state": "stated",
+      "why": "Answer says Overview page, Read-only replicas section."
+     },
+     {
+      "fact": "Select Create replica",
+      "state": "stated",
+      "why": "Answer says select Create replica."
+     }
+    ],
+    "unsupported": [],
+    "declined": false
+   },
+   "score": 1.0,
+   "correct": true,
+   "evidence_seen": true,
+   "failure": null
+  },
+  {
+   "question": {
+    "id": "group-2-04",
+    "question": "Older idle connections to my Aiven for Redis service keep getting cut off. Which setting controls when idle connections are closed?",
+    "kind": "concept",
+    "product": "redis",
+    "answerable": true,
+    "evidence": [
+     {
+      "uri": "docs/products/redis/troubleshooting/troubleshoot-redis-connection-issues.rst",
+      "quote": "This parameter controls the timeout value for idle connections. Once the timeout is reached, the connection is terminated."
+     },
+     {
+      "uri": "docs/products/redis/reference/advanced-params.rst",
+      "quote": "Redis idle connection timeout in seconds"
+     }
+    ],
+    "key_facts": [
+     "The redis_timeout advanced parameter",
+     "Connections are terminated once that idle timeout is reached"
+    ],
+    "author": "fresh agent",
+    "reviewed_by": null
+   },
+   "answer": {
+    "text": "The setting is the `redis_timeout` advanced parameter. It sets the idle connection timeout in seconds. Once a connection has been idle that long, the server closes it. Aiven's default is 300 seconds. (Sources: `docs/products/redis/reference/advanced-params.rst` and `docs/products/redis/troubleshooting/troubleshoot-redis-connection-issues.rst`.)\n\n- **Check the current value:** the troubleshooting guide says to look at `redis_timeout` when older connections are terminating. If it's low, raise it. The docs don't say what values are allowed, and I didn't check, so confirm the range in the advanced parameters reference.\n- **Separate 12-hour limit:** Aiven for Redis uses SSL by default, and those connections are closed automatically after 12 hours. That limit can't be changed. If your connections are dropped even though they aren't idle, this is the likely cause. Your client should reconnect when it happens.\n- **Client SSL support:** the same guide notes that some Redis clients don't support SSL connections. Check that yours does.",
+    "searches": [
+     "Aiven for Redis redis_timeout idle connections closed"
+    ],
+    "seen": [
+     {
+      "source": "docs/products/redis/troubleshooting/troubleshoot-redis-connection-issues.rst",
+      "headings": [
+       "Troubleshoot Redis®* connection issues",
+       "Important notes"
+      ],
+      "text": "By default :doc:`Aiven for Redis® uses SSL connections</docs/products/redis/howto/manage-ssl-connectivity>` and these connections are closed automatically after 12 hours. This is not a parameter that can be changed. Aiven also sets the ``redis_timeout`` advanced parameter to 300 seconds by default."
+     },
+     {
+      "source": "docs/products/redis/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Redis®*",
+       "redis_timeout"
+      ],
+      "text": "*integer*\n\n**Redis idle connection timeout in seconds**"
+     },
+     {
+      "source": "docs/products/redis/troubleshooting/troubleshoot-redis-connection-issues.rst",
+      "headings": [
+       "Troubleshoot Redis®* connection issues",
+       "Some Redis®* connections are closed intermittently"
+      ],
+      "text": "When experiencing connection issues with your Redis®* service, here are some common things to check:\n- Some Redis®* clients do not support SSL connections. It is recommended to check the documentation for the Redis®* client being used to ensure SSL connections are supported.\n- If you are noticing older connections terminating, you should check to see what the value is configured for the :doc:`redis_timeout advanced parameter</docs/products/redis/reference/advanced-params>`. This parameter controls the timeout value for idle connections. Once the timeout is reached, the connection is terminated."
+     },
+     {
+      "source": "docs/products/redis/howto/migrate-redis-aiven-via-console.rst",
+      "headings": [
+       "Migrate from Redis®* to Aiven for Redis®* using Aiven Console",
+       "Migrate a Redis®* database",
+       "Step 4: Close"
+      ],
+      "text": "When the wizard informs you about the completion of the migration, you can choose one of the following options:\n\n* Select **Close connection** to disconnect the databases and stop the replication process if it is still active.\n* Select **Keep replicating** if the replication is ongoing and you wish to maintain the connection open for continuous data synchronization.\n\n  .. image:: /images/products/redis/redis-migration-complete.png\n    :width: 500px\n    :alt: Close database connection\n\n.. topic:: Replication mode active?\n\n    Your data has been successfully migrated to the designated Aiven for Redis database, and any subsequent additions to the connected databases are being continuously synchronized."
+     },
+     {
+      "source": "docs/products/kafka/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Apache Kafka®",
+       "kafka",
+       "connections_max_idle_ms"
+      ],
+      "text": "*integer*\n\n**connections.max.idle.ms** Idle connections timeout: the server socket processor threads close the connections that idle for longer than this."
+     },
+     {
+      "source": "docs/products/redis/howto/list-code-samples.rst",
+      "headings": [
+       "Connect to Aiven for Redis®*"
+      ],
+      "text": "Connect to Aiven for Redis® using various programming languages."
+     },
+     {
+      "source": "docs/products/mysql/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for MySQL",
+       "mysql",
+       "interactive_timeout"
+      ],
+      "text": "*integer*\n\n**interactive_timeout** The number of seconds the server waits for activity on an interactive connection before closing it."
+     },
+     {
+      "source": "docs/products/dragonfly/howto/migrate-ext-redis-df-console.rst",
+      "headings": [
+       "Migrate external Redis®* databases to Aiven for Dragonfly®",
+       "Database migration steps",
+       "Step 4 - Close and post-migration steps"
+      ],
+      "text": "Once the migration is complete:\n\n* Click **Close connection** to end replication. \n* Click **Keep replicating** to maintain ongoing data synchronization.\n\n.. warning:: \n   \n   System updates or any configuration changes during replication may restart nodes and trigger a new database migration. Before making any modifications, confirm that replication is either complete or stopped.\n\n.. topic:: Replication Mode Active?\n\n   Newly added data to the original Redis database will continue to sync with your Aiven for Dragonfly service until you decide to stop replication."
+     }
+    ],
+    "ms": 4472,
+    "input_tokens": 12756,
+    "output_tokens": 430,
+    "plan_used": 0.65
+   },
+   "verdict": {
+    "facts": [
+     {
+      "fact": "The redis_timeout advanced parameter",
+      "state": "stated",
+      "why": "Answer names the redis_timeout advanced parameter as the setting."
+     },
+     {
+      "fact": "Connections are terminated once that idle timeout is reached",
+      "state": "stated",
+      "why": "Says the server closes a connection once it has been idle that long."
+     }
+    ],
+    "unsupported": [],
+    "declined": false
+   },
+   "score": 1.0,
+   "correct": true,
+   "evidence_seen": true,
+   "failure": null
+  },
+  {
+   "question": {
+    "id": "group-2-05",
+    "question": "How long does Aiven for InfluxDB keep data points by default before deleting them?",
+    "kind": "limit",
+    "product": "influxdb",
+    "answerable": true,
+    "evidence": [
+     {
+      "uri": "docs/products/influxdb/concepts/influxdb-retention-policy.rst",
+      "quote": "The duration of the default retention policy in Aiven for InfluxDB® data points is 720 hours, i.e., 30 days."
+     }
+    ],
+    "key_facts": [
+     "720 hours (30 days)"
+    ],
+    "author": "fresh agent",
+    "reviewed_by": null
+   },
+   "answer": {
+    "text": "Aiven for InfluxDB keeps data points for **720 hours (30 days)** by default. Data points older than that, measured against the current time, are removed automatically.\n\nYou can change the retention period, for example to 90 days. The new setting persists through restarts, migrations, and plan upgrades or downgrades. To manage it, use the InfluxDB query language commands `SHOW`, `CREATE`, `ALTER` and `DROP RETENTION POLICY`.\n\nSource: `docs/products/influxdb/concepts/influxdb-retention-policy.rst` (https://github.com/aiven/devportal/blob/9848c927b389232adede0edcf0a4b6d8acab0a63/docs/products/influxdb/concepts/influxdb-retention-policy.rst)",
+    "searches": [
+     "Aiven for InfluxDB default retention policy data points deleted"
+    ],
+    "seen": [
+     {
+      "source": "docs/products/influxdb/concepts/influxdb-retention-policy.rst",
+      "headings": [
+       "InfluxDB® retention policies"
+      ],
+      "text": "InfluxDB® enforces what is known as **Retention policies** to automatically manage the lifetime of data points in measurements.\n\nThe duration of the default retention policy in Aiven for InfluxDB® data points is 720 hours, i.e., 30 days. Any data points older than this (compared to the current time) will be automatically removed. You can change the retention period, say, 90 days, as per your requirement, and it will adhere to the modified configuration even after a restart, migration, or plan upgrade/downgrade. \n\n.. note:: \n    The default InfluxDB service user ``avnadmin`` in Aiven services is not a full **admin** account (as per InfluxDB terminology), but it has the capability to manipulate retention policies and continuous queries.\n\n.. note:: While you can create databases via the `Aiven Console <https://console.aiven.io/>`_ or the `REST API <https://api.aiven.io/doc/>`_, some cluster manipulation commands have been disabled as they could interfere with Aiven being able to provide the best service level possible.\n\nYou can manage retention policies using the InfluxDB query language commands: \n\n* ``SHOW RETENTION POLICIES``\n* ``CREATE RETENTION POLICY``\n* ``ALTER RETENTION POLICY`` \n* ``DROP RETENTION POLICY``\n\nYou can find more about these commands in the `InfluxDB documentation <https://docs.influxdata.com/enterprise_influxdb/v1.10/query_language/manage-database/#retention-policy-management>`_.\n\n.. note:: If you are using the InfluxDB HTTP API directly, you may need to pass the name of the database as a URI argument, for example, ``&db=defaultdb``, for some of the management commands to work."
+     },
+     {
+      "source": "docs/platform/concepts/service_backups.rst",
+      "headings": [
+       "Backups at Aiven",
+       "Service backup deletion policy"
+      ],
+      "text": "For services that have been deleted for over 41 days, all the backups are automatically deleted and, hence, no longer available."
+     },
+     {
+      "source": "docs/products/influxdb/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for InfluxDB®",
+       "privatelink_access",
+       "influxdb"
+      ],
+      "text": "*boolean*\n\n**Enable influxdb**"
+     },
+     {
+      "source": "docs/products/kafka/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Apache Kafka®",
+       "kafka",
+       "log_cleanup_policy"
+      ],
+      "text": "*string*\n\n**log.cleanup.policy** The default cleanup policy for segments beyond the retention window"
+     },
+     {
+      "source": "docs/products/influxdb/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for InfluxDB®",
+       "influxdb"
+      ],
+      "text": "*object*\n\n**influxdb.conf configuration values**"
+     },
+     {
+      "source": "docs/platform/concepts/service_backups.rst",
+      "headings": [
+       "Backups at Aiven",
+       "Backup profile per service",
+       "Aiven for InfluxDB®"
+      ],
+      "text": "Aiven for InfluxDB backups are taken every 12 hours with 2.5 days of retention. InfluxDB® is automatically backed up, encrypted, and uploaded to Aiven's S3 account in the same region. When an instance has to be rebuilt, the backup is downloaded and restored to create a new instance."
+     },
+     {
+      "source": "docs/products/influxdb.rst",
+      "headings": [
+       "Aiven for InfluxDB®"
+      ],
+      "text": "Aiven for InfluxDB® is a fully managed high-performance time series database designed for highly variable data, deployable in the cloud of your choice. It can ingest and query hundreds of thousands of data points a second.\n\nWith Aiven, you can deploy InfluxDB in minutes and enhance your existing architecture."
+     },
+     {
+      "source": "docs/products/kafka/howto/enable-kafka-tiered-storage.rst",
+      "headings": [
+       "Enable tiered storage for Aiven for Apache Kafka®",
+       "Enable tiered storage via Aiven Console",
+       "Configure default retention policies at service-level"
+      ],
+      "text": "1. Access `Aiven console <https://console.aiven.io/>`_, select your project, and choose your Aiven for Apache Kafka service.\n2. In the service page, select **Service settings** from the sidebar. \n3. On the **Service settings** page, scroll down to the **Advanced configuration** section, and click **Configure**.\n4. In the **Advanced configuration** dialog, click **Add configuration option**.\n5. To define the retention policy for Aiven for Apache Kafka tiered storage, choose either of these options:\n\n   * Find ``kafka.log_local_retention_ms`` and set the value to define the retention period in milliseconds for time-based retention.\n\n   * Find ``kafka.log_local_retention_bytes`` and set the value to define the retention limit in bytes for size-based retention.\n\n6. Click **Save configuration** to apply your changes.\n\nAdditionally, you can configure the retention policies from the :ref:`Tiered storage overview <modify-retention-polices>` page."
+     }
+    ],
+    "ms": 3643,
+    "input_tokens": 13033,
+    "output_tokens": 333,
+    "plan_used": 0.65
+   },
+   "verdict": {
+    "facts": [
+     {
+      "fact": "720 hours (30 days)",
+      "state": "stated",
+      "why": "Answer states 720 hours (30 days) by default."
+     }
+    ],
+    "unsupported": [],
+    "declined": false
+   },
+   "score": 1.0,
+   "correct": true,
+   "evidence_seen": true,
+   "failure": null
+  },
+  {
+   "question": {
+    "id": "group-2-06",
+    "question": "I created a PostgreSQL service with the Aiven Operator for Kubernetes. How do I check from kubectl when it is ready to use?",
+    "kind": "cli",
+    "product": "tools",
+    "answerable": true,
+    "evidence": [
+     {
+      "uri": "docs/tools/kubernetes.rst",
+      "quote": "kubectl get postgresqls.aiven.io pg-sample"
+     },
+     {
+      "uri": "docs/tools/kubernetes.rst",
+      "quote": "once the ``STATE`` field has the value ``RUNNING``, it is ready to use."
+     }
+    ],
+    "key_facts": [
+     "Run kubectl get postgresqls.aiven.io <name>",
+     "It is ready when STATE is RUNNING"
+    ],
+    "author": "fresh agent",
+    "reviewed_by": null
+   },
+   "answer": {
+    "text": "Run this, using your resource's name (`pg-sample` in the docs example):\n\n```bash\nkubectl get postgresqls.aiven.io pg-sample\n```\n\nLook at the `STATE` column. When it shows `RUNNING`, the service is ready to use.\n\nOnce it's running, the operator writes the connection details to a Kubernetes secret. The secret is named after `connInfoSecretTarget.name` in your manifest (`pg-connection` in the example). Pods can read it with `envFrom` / `secretRef`.\n\nSource: `docs/tools/kubernetes.rst`, \"Deploying Aiven for PostgreSQL\" (https://github.com/aiven/devportal/blob/9848c927b389232adede0edcf0a4b6d8acab0a63/docs/tools/kubernetes.rst).\n\nThe docs don't cover watching the status live. Adding `-w` (`kubectl get postgresqls.aiven.io pg-sample -w`) is standard kubectl, not something from the docs. It streams updates until the state changes.",
+    "searches": [
+     "Aiven Operator for Kubernetes PostgreSQL check service is running kubectl get"
+    ],
+    "seen": [
+     {
+      "source": "docs/tools/kubernetes.rst",
+      "headings": [
+       "Aiven Operator for Kubernetes®",
+       "Getting started"
+      ],
+      "text": "Take your first steps by configuring the Aiven Operator and deploying a PostgreSQL® database."
+     },
+     {
+      "source": "docs/tools/kubernetes.rst",
+      "headings": [
+       "Aiven Operator for Kubernetes®",
+       "Getting started",
+       "Using the service"
+      ],
+      "text": "Once the service is up and running (you can see your database in the Aiven web console as well at this point) let's deploy a pod to test the connection to PostgreSQL from Kubernetes.\n\nCreate a file named ``pod-psql.yaml`` with the content below:\n\n.. code:: yaml\n\n    apiVersion: v1\n    kind: Pod\n    metadata:\n      name: psql-test-connection\n    spec:\n      restartPolicy: Never\n      containers:\n        - image: postgres:11-alpine\n          name: postgres\n          command: ['psql', '$(DATABASE_URI)', '-c', 'SELECT version();']\n          \n          # the pg-connection secret becomes environment variables \n          envFrom:\n          - secretRef:\n              name: pg-connection\n\nThe connection information in this case, the PostgreSQL service URI, is automatically created by the operator within a Kubernetes secret named after the value from the ``connInfoSecretTarget.name`` field.\n\nGo ahead and run ``apply`` to create the pod and test the connection:\n\n.. code:: bash\n\n    kubectl apply -f pod-psql.yaml\n\nIt will run, output the PostgreSQL version and terminate. We can see the logs with the following command:\n\n.. code:: bash\n\n    kubectl logs psql-test-connection\n\nWell done, you have an Aiven for PostgreSQL service deployed through Kubernetes."
+     },
+     {
+      "source": "docs/tools/kubernetes.rst",
+      "headings": [
+       "Aiven Operator for Kubernetes®",
+       "Getting started",
+       "Deploying Aiven for PostgreSQL"
+      ],
+      "text": "It's showtime! Let's create an Aiven for PostgreSQL service using the Custom Resource provided by the operator. Create a file named ``pg-sample.yaml`` with the content below, substituting the ``<your-project-name>`` with your Aiven project name. Take a look at the commented lines to understand better what each field represents.\n\n.. code:: yaml\n\n    apiVersion: aiven.io/v1alpha1\n    kind: PostgreSQL\n    metadata:\n      name: pg-sample\n    spec:\n    \n      # gets the authentication token from the `aiven-token` secret\n      authSecretRef:\n        name: aiven-token\n        key: token\n    \n      # outputs the PostgreSQL connection on the `pg-connection` secret\n      connInfoSecretTarget:\n        name: pg-connection\n    \n      # add your Project name here\n      project: <your-project-name> \n    \n      # cloud provider and plan of your choice\n      # you can check all of the possibilities here https://aiven.io/pricing\n      cloudName: google-europe-west1\n      plan: startup-4\n    \n      # general Aiven configuration\n      maintenanceWindowDow: friday\n      maintenanceWindowTime: 23:00:00\n    \n      # specific PostgreSQL configuration\n      userConfig:\n        pg_version: '11'\n\nApply the resource with the command below:\n\n.. code:: bash\n\n    kubectl apply -f pg-sample.yaml\n\nYou can verify the status of your service with the following command.\n\n.. code:: bash\n\n    kubectl get postgresqls.aiven.io pg-sample\n\nCheck the output of the command for your service; once the ``STATE`` field has the value ``RUNNING``, it is ready to use."
+     },
+     {
+      "source": "docs/tools/kubernetes.rst",
+      "headings": [
+       "Aiven Operator for Kubernetes®",
+       "Getting started",
+       "Install the operator"
+      ],
+      "text": "Verify the installation by making sure the operator pod is running with the `get pod` command:\n\n.. code:: bash\n\n    kubectl get pod -l app.kubernetes.io/name=aiven-operator\n\nIf your pod is listed with status \"Running\" then all is well."
+     },
+     {
+      "source": "docs/tools/kubernetes.rst",
+      "headings": [
+       "Aiven Operator for Kubernetes®"
+      ],
+      "text": "Aiven Operator for Kubernetes® allows users to manage Aiven services through the Kubernetes® API by using `Custom Resource Definitions (CRD) <https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/>`_.\n\n.. note::\n    Only Aiven for PostgreSQL®, Aiven for Apache Kafka®, Aiven for ClickHouse®, Aiven for Redis®*, and Aiven for OpenSearch® are supported at this time.\n\n    Kubernetes, also known as K8s, is an open-source system for automating deployment, scaling, and management of containerized applications. Kubernetes Operators are software extensions to Kubernetes that make use of custom resources to manage applications and their components. `Kubernetes website <https://kubernetes.io/>`_."
+     },
+     {
+      "source": "docs/tools/kubernetes.rst",
+      "headings": [
+       "Aiven Operator for Kubernetes®",
+       "Getting started",
+       "Clean up"
+      ],
+      "text": "To destroy the resources created, execute the following commands:\n\n.. code:: bash\n\n    kubectl delete pod psql-test-connection\n    kubectl delete postgresqls.aiven.io pg-sample\n\nTo remove the operator and ``cert-manager`` (if installed), use the following:\n\n.. code:: bash\n\n    helm uninstall aiven-operator\n    helm uninstall aiven-operator-crds\n    kubectl delete -f https://github.com/jetstack/cert-manager/releases/latest/download/cert-manager.yaml"
+     },
+     {
+      "source": "docs/tools/kubernetes.rst",
+      "headings": [
+       "Aiven Operator for Kubernetes®",
+       "Get involved"
+      ],
+      "text": "If you have any comments or want to contribute to the tool, please join us on the `GitHub repository <https://github.com/aiven/aiven-operator>`_."
+     },
+     {
+      "source": "docs/tools/kubernetes.rst",
+      "headings": [
+       "Aiven Operator for Kubernetes®",
+       "Getting started",
+       "Requirements"
+      ],
+      "text": "Access to a Kubernetes cluster where you can run the operator. To try it out locally, we recommend using `kind <https://kind.sigs.k8s.io/>`_. You can install it by following their `official documentation <https://kind.sigs.k8s.io/docs/user/quick-start/#installation>`_.\n\nWe will be installing the operator with `Helm <https://helm.sh/>`_. Follow their `official instructions <https://helm.sh/docs/intro/install/>`_ to install it if you don't have it already.\n\nYou'll also need an Aiven account. If you don't have one yet, `sign up for Aiven <https://console.aiven.io/signup?utm_source=devportal&utm_campaign=k8s-operator&utm_content=post>`_ (and enjoy a free trial for new accounts). Once you have your account set, please generate and note down the :doc:`authentication token </docs/platform/howto/create_authentication_token>` and your project name, they will be used to authenticate the Kubernetes operator with Aiven's API."
+     }
+    ],
+    "ms": 4465,
+    "input_tokens": 13803,
+    "output_tokens": 428,
+    "plan_used": 0.65
+   },
+   "verdict": {
+    "facts": [
+     {
+      "fact": "Run kubectl get postgresqls.aiven.io <name>",
+      "state": "stated",
+      "why": "Answer gives kubectl get postgresqls.aiven.io pg-sample, using your resource's name."
+     },
+     {
+      "fact": "It is ready when STATE is RUNNING",
+      "state": "stated",
+      "why": "Answer says the service is ready when STATE shows RUNNING."
+     }
+    ],
+    "unsupported": [],
+    "declined": false
+   },
+   "score": 1.0,
+   "correct": true,
+   "evidence_seen": true,
+   "failure": null
+  },
+  {
+   "question": {
+    "id": "group-2-07",
+    "question": "The hostname of my Aiven service in a VPC won't resolve from our office network because the DNS resolver blocks private IPs. What is the recommended fix?",
+    "kind": "how_to",
+    "product": "platform",
+    "answerable": true,
+    "evidence": [
+     {
+      "uri": "docs/platform/howto/private-ip-resolution.rst",
+      "quote": "The recommended fix for this issue is to configure your DNS resolver (normally a server for offices, or a home router for home networks) to allow the resolution of hostnames in the Aiven service domain, ``aivencloud.com``, to bypass the DNS-rebinding protection."
+     }
+    ],
+    "key_facts": [
+     "Configure the DNS resolver to let the aivencloud.com domain bypass DNS-rebinding protection"
+    ],
+    "author": "fresh agent",
+    "reviewed_by": null
+   },
+   "answer": {
+    "text": "**Recommended fix:** Configure your office DNS resolver to allow hostnames in the Aiven service domain, `aivencloud.com`, to bypass DNS-rebinding protection. The resolver is usually a server in an office or a router at home.\n\nIf your resolver supports it, allow only that one domain to bypass the protection. Don't turn DNS-rebinding protection off entirely.\n\n**Confirm the cause first:**\n1. Enable public access on the service. If the `public-` prefixed hostname resolves, the private IP is the problem.\n2. Run `dig +short myservice-myproject.aivencloud.com @8.8.8.8`. Google Public DNS has no rebinding protection, so it makes a good test.\n3. Run `dig +short myservice-myproject.aivencloud.com` against your default resolver.\n4. If the two answers differ, your default resolver is blocking the resolution.\n\nEven once the name resolves, the client still has to be on the same VPC or a peered network to connect.\n\nSource: `docs/platform/howto/private-ip-resolution.rst` (https://github.com/aiven/devportal/blob/9848c927b389232adede0edcf0a4b6d8acab0a63/docs/platform/howto/private-ip-resolution.rst)",
+    "searches": [
+     "VPC service hostname does not resolve DNS resolver blocks private IPs"
+    ],
+    "seen": [
+     {
+      "source": "docs/platform/howto/private-ip-resolution.rst",
+      "headings": [
+       "Handle resolution errors of private IP addresses"
+      ],
+      "text": "When an Aiven service is placed in a VPC (Virtual Private Cloud), the DNS hostname of the\nservice will resolve to a private IP address within the VPC's network\naddress range. Any application connecting to the service needs to be on the\nsame VPC.\n\nSome DNS resolvers used in office and home networks block the resolution of\nexternal hostnames to private IP addresses, known as `DNS-rebinding protection\n<https://en.wikipedia.org/wiki/DNS_rebinding#Protection>`__.\n\nIf the hostname of a service in a VPC cannot be resolved, this can be due to\nDNS-rebinding protection on your network. To verify this assumption:\n\n1. Enable public access to your service. If the ``public-`` prefixed\n   hostname of the service resolves successfully, then the problem is with the\n   private IP.\n\n\n2. Request the hostname using a known resolver such as Google Public DNS at\n   ``8.8.8.8``. This has no rebinding protection so serves as a good test. You can\n   use the ``dig`` command:\n\n   .. code::\n\n      dig +short myservice-myproject.aivencloud.com @8.8.8.8 \n\n3. Compare the output of the above command with the response from your default DNS resolver:\n\n   .. code::\n\n      dig +short myservice-myproject.aivencloud.com\n\n4. If the response from your default DNS resolver does not return the same IP\n   address as the earlier test, then your default DNS resolver is blocking the\n   resolution.\n\nThe recommended fix for this issue is to configure your DNS resolver\n(normally a server for offices, or a home router for home networks) to\nallow the resolution of hostnames in the Aiven service domain,\n``aivencloud.com``, to bypass the\nDNS-rebinding protection. \n\n.. Note::\n\n   It is preferable to allow a single domain to bypass the DNS-rebinding if your DNS resolver allows it, instead of disabling DNS-rebinding protection entirely."
+     },
+     {
+      "source": "docs/platform/howto/migrate-services-vpc.rst",
+      "headings": [
+       "Migrate a public service to a Virtual Private Cloud (VPC)",
+       "Testing the connection"
+      ],
+      "text": "To confirm network peering, test the connection with a non-critical service within your VPC. This involves creating a small service in an existing VPC to check the network connectivity.\n\nDeploy your service into a VPC. Then, from a host within your VPC, ensure you can resolve the DNS hostname and connect to the service port. The following commands are typically used on Ubuntu 20.04 LTS and should be applicable for most Linux distributions:\n\n-  ``nslookup {host}``\n-  ``nc -vz {host} {port}``"
+     },
+     {
+      "source": "docs/platform/howto/migrate-services-vpc.rst",
+      "headings": [
+       "Migrate a public service to a Virtual Private Cloud (VPC)",
+       "Testing the service connections"
+      ],
+      "text": "Post-migration, use the ``nslookup`` command to see private IP addresses. Ensure you can connect to the private hostnames and ports, verifying that firewall rules and routing are functioning correctly."
+     },
+     {
+      "source": "docs/platform/howto/manage-vpc-peering.rst",
+      "headings": [
+       "Manage Virtual Private Cloud (VPC) peering",
+       "Access VPC services from the public internet"
+      ],
+      "text": "When you move your service to a VPC, access from public networks is blocked by default. If you switch to public access, a separate endpoint is created with a public prefix. \nYou can enable public Internet access for your services by following the :doc:`Enable public access in a VPC </docs/platform/howto/public-access-in-vpc>` instructions.\n\nIP filtering (the **Service settings** page > the **Cloud and network** section > the actions (**...**) menu > **Set public IP filters**) is still available for a service deployed to a VPC where both public and private access are allowed. We recommend that you use IP filtering when your VPC service is also exposed to the public internet.\n\n.. note::\n\n   **Public IP filters** are restricted via VPC. IP filters apply to publicly-accessible endpoints only.\n\nSafelisting applies to both internal and external traffic. If you safelist an external IP address and want to keep traffic flowing with the internal (peered) connections, make sure that you safelist the CIDR blocks of the peered networks as well to avoid disruptions to the service."
+     },
+     {
+      "source": "docs/products/mysql/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for MySQL",
+       "private_access",
+       "mysqlx"
+      ],
+      "text": "*boolean*\n\n**Allow clients to connect to mysqlx with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations**"
+     },
+     {
+      "source": "docs/platform/howto/migrate-services-vpc.rst",
+      "headings": [
+       "Migrate a public service to a Virtual Private Cloud (VPC)",
+       "Configure and redeploy your applications"
+      ],
+      "text": "After the migration, reconfigure your applications to use the private hostname."
+     },
+     {
+      "source": "docs/products/mysql/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for MySQL",
+       "private_access",
+       "mysql"
+      ],
+      "text": "*boolean*\n\n**Allow clients to connect to mysql with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations**"
+     },
+     {
+      "source": "docs/platform/concepts/cloud-security.rst",
+      "headings": [
+       "Cloud security",
+       "Networking with VPC peering"
+      ],
+      "text": "When using VPC peering, no public internet based access is provided to the services. Service addresses are published in public DNS, but they can only be connected to from the customer's peered VPC using private network addresses.\n\nThe services providing virtual machines are still contained under Aiven cloud provider accounts. Aiven VPCs are created per project and not shared between customers, organizations, organizational units, or projects. When services are deployed in a VPC, the DNS names resolve to their Private IP.\n\nSome services allow both public and private access to be enabled while inside a VPC (for testing, for example) and you can find instructions for this in the :doc:`Enable public access in a VPC </docs/platform/howto/public-access-in-vpc>` article.\n\nConnections to Aiven services are always established from your VPC to the peered Aiven VPC. So, you can use VPC firewall rules to prevent any ingress connections from the Aiven side to your network."
+     }
+    ],
+    "ms": 4751,
+    "input_tokens": 13543,
+    "output_tokens": 496,
+    "plan_used": 0.66
+   },
+   "verdict": {
+    "facts": [
+     {
+      "fact": "Configure the DNS resolver to let the aivencloud.com domain bypass DNS-rebinding protection",
+      "state": "stated",
+      "why": "Answer says configure resolver so aivencloud.com bypasses DNS-rebinding protection."
+     }
+    ],
+    "unsupported": [],
+    "declined": false
+   },
+   "score": 1.0,
+   "correct": true,
+   "evidence_seen": true,
+   "failure": null
+  },
+  {
+   "question": {
+    "id": "group-2-08",
+    "question": "When setting up OpenID Connect login for Aiven for OpenSearch, what is the default time window for checking unrecognized JWT key IDs?",
+    "kind": "parameter",
+    "product": "opensearch",
+    "answerable": true,
+    "evidence": [
+     {
+      "uri": "docs/products/opensearch/howto/oidc-authentication.rst",
+      "quote": "This is the interval, measured in milliseconds, during which the system will verify unrecognized JWT key IDs. Enter the value for the Refresh Limit Window parameter. The default value is 10,000 (10 seconds)."
+     },
+     {
+      "uri": "docs/products/opensearch/reference/advanced-params.rst",
+      "quote": "Optional.Default is 10000 (10 seconds)."
+     }
+    ],
+    "key_facts": [
+     "10,000 milliseconds (10 seconds)"
+    ],
+    "author": "fresh agent",
+    "reviewed_by": null
+   },
+   "answer": {
+    "text": "The default is **10,000 ms (10 seconds)**. This is the \"Refresh limit window (ms)\" setting, which the API calls `refresh_rate_limit_time_window_ms`. It's the interval during which the system checks for unrecognized JWT key IDs.\n\nIt works together with the refresh limit count (`refresh_rate_limit_count`), which defaults to 10. That means up to 10 unknown key IDs are allowed within each 10-second window by default.\n\nSources:\n- `docs/products/opensearch/howto/oidc-authentication.rst` (https://github.com/aiven/devportal/blob/9848c927b389232adede0edcf0a4b6d8acab0a63/docs/products/opensearch/howto/oidc-authentication.rst)\n- `docs/products/opensearch/reference/advanced-params.rst` (https://github.com/aiven/devportal/blob/9848c927b389232adede0edcf0a4b6d8acab0a63/docs/products/opensearch/reference/advanced-params.rst)",
+    "searches": [
+     "OpenSearch OpenID Connect JWT unrecognized key ID time window (jwt_clock_skew / refresh rate limit)"
+    ],
+    "seen": [
+     {
+      "source": "docs/products/opensearch/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for OpenSearch®",
+       "openid",
+       "refresh_rate_limit_time_window_ms"
+      ],
+      "text": "*['integer', 'null']*\n\n**The time frame to use when checking the maximum number of unknown key IDs, in milliseconds** The time frame to use when checking the maximum number of unknown key IDs, in milliseconds. Optional.Default is 10000 (10 seconds)."
+     },
+     {
+      "source": "docs/products/opensearch/howto/oidc-authentication.rst",
+      "headings": [
+       "Enable OpenID Connect authentication on Aiven for OpenSearch®",
+       "Enable OpenID Connect authentication via Aiven Console"
+      ],
+      "text": "By default, this key is labeled as ``Subject``.\n\n5. **Enable advanced configuration** (Optional) to further fine-tune the authentication process. Aiven for OpenSearch provides the following advanced configuration options:\n   \n   * **Token handling**: Choose your preferred method for handling the authentication token.\n    \n     * **HTTP Header**: The authentication token is passed in an HTTP header. \n        \n       * **Header name**: Enter the specific name of the HTTP header that will contain the authentication token. The default header name is Authorization.\n     * **URL parameter**: The authentication token is passed as a URL parameter. You can specify the parameter name.\n   \n       * **Parameter name**: Enter the specific URL parameter that will carry the authentication token.\n\n   * **Refresh limit count**: Maximum number of unrecognized JWT key IDs allowed within 10 seconds. Enter the value for the Refresh Limit Count parameter. The default value is 10.\n   * **Refresh limit window (ms)**: This is the interval, measured in milliseconds, during which the system will verify unrecognized JWT key IDs. Enter the value for the Refresh Limit Window parameter. The default value is 10,000 (10 seconds).\n\n6. Select **Enable**  to complete the setup and activate the configuration."
+     },
+     {
+      "source": "docs/products/opensearch/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for OpenSearch®",
+       "openid",
+       "refresh_rate_limit_count"
+      ],
+      "text": "*['integer', 'null']*\n\n**The maximum number of unknown key IDs in the time frame** The maximum number of unknown key IDs in the time frame. Default is 10. Optional."
+     },
+     {
+      "source": "docs/products/opensearch/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for OpenSearch®",
+       "openid",
+       "jwt_url_parameter"
+      ],
+      "text": "*['string', 'null']*\n\n**URL JWT token.** If the token is not transmitted in the HTTP header, but as an URL parameter, define the name of the parameter here. Optional."
+     },
+     {
+      "source": "docs/products/opensearch/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for OpenSearch®",
+       "openid"
+      ],
+      "text": "*object*\n\n**OpenSearch OpenID Connect Configuration**"
+     },
+     {
+      "source": "docs/products/opensearch/howto/oidc-authentication.rst",
+      "headings": [
+       "Enable OpenID Connect authentication on Aiven for OpenSearch®",
+       "Additional resources"
+      ],
+      "text": "* `OpenSearch OpenID Connect documentation <https://opensearch.org/docs/latest/security/authentication-backends/openid-connect/>`_"
+     },
+     {
+      "source": "docs/products/opensearch/howto/oidc-authentication.rst",
+      "headings": [
+       "Enable OpenID Connect authentication on Aiven for OpenSearch®",
+       "Enable OpenID Connect authentication via Aiven Console"
+      ],
+      "text": "1. In the `Aiven Console <https://console.aiven.io/>`_, access your Aiven for OpenSearch service where you want to enable OpenID Connect.\n2. Select **Users** from the left sidebar.\n3. In the **SSO authentication** section, use the **Add method** drop-down and select **OpenID**.\n4. On **Configure OpenID Connect authentication** screen, \n   \n   * **Redirect URL**: This URL is auto-populated. It is the URL that users will be redirected to after they have successfully authenticated through the IdP.\n   * **IdP URL**: Enter the URL of your OpenID Connect Identity Provider. This is the URL that Aiven will use to redirect users to your IdP for authentication.\n   * **Client ID**: Enter the ID you obtained during your IdP registration. This ID is used to authenticate your Aiven application with your IdP.\n   * **Client Secret**: Enter the secret associated with the Client ID. This secret is used to encrypt communications between your Aiven application and your IdP.\n   * **Scope**: The scope of the claims. This is the set of permissions that you are requesting from your IdP. For example, you can request the ``openid``, ``profile``, and ``email`` scopes to get the user's identity, profile information, and email address.\n   * **Roles key**: The key in the returned JSON that stores the user's roles. This key is used by Aiven to determine the user's permissions.\n   * **Subject key**: This refers to the specific key within the returned JSON that holds the user's name or identifying subject. Aiven uses this key to recognize and authenticate the user. By default, this key is labeled as ``Subject``.\n\n5. **Enable advanced configuration** (Optional) to further fine-tune the authentication process. Aiven for OpenSearch provides the following advanced configuration options:"
+     },
+     {
+      "source": "docs/products/opensearch/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for OpenSearch®",
+       "openid",
+       "jwt_header"
+      ],
+      "text": "*['string', 'null']*\n\n**The HTTP header that stores the token** The HTTP header that stores the token. Typically the Authorization header with the Bearer schema: Authorization: Bearer <token>. Optional. Default is Authorization."
+     }
+    ],
+    "ms": 4205,
+    "input_tokens": 13356,
+    "output_tokens": 443,
+    "plan_used": 0.66
+   },
+   "verdict": {
+    "facts": [
+     {
+      "fact": "10,000 milliseconds (10 seconds)",
+      "state": "stated",
+      "why": "Answer says default is 10,000 ms (10 seconds)."
+     }
+    ],
+    "unsupported": [],
+    "declined": false
+   },
+   "score": 1.0,
+   "correct": true,
+   "evidence_seen": true,
+   "failure": null
+  },
+  {
+   "question": {
+    "id": "group-2-09",
+    "question": "How do I turn on tiered storage for a Kafka topic that already exists, using the Aiven Console?",
+    "kind": "how_to",
+    "product": "kafka",
+    "answerable": true,
+    "evidence": [
+     {
+      "uri": "docs/products/kafka/howto/configure-topic-tiered-storage.rst",
+      "quote": "Use the ellipsis or open the topic and choose **Modify**."
+     },
+     {
+      "uri": "docs/products/kafka/howto/configure-topic-tiered-storage.rst",
+      "quote": "In the **Modify** page, choose ``remote_storage_enable`` from the drop-down list, followed by selecting **True** from the **Remote storage enable** drop-down."
+     },
+     {
+      "uri": "docs/products/kafka/howto/configure-topic-tiered-storage.rst",
+      "quote": "Select **Update** to save your changes and activate tiered storage."
+     }
+    ],
+    "key_facts": [
+     "Open the topic on the Topics page and choose Modify",
+     "Set remote_storage_enable to True",
+     "Select Update to save"
+    ],
+    "author": "fresh agent",
+    "reviewed_by": null
+   },
+   "answer": {
+    "text": "**Prerequisite:** tiered storage has to be enabled on the Kafka service first. In the Console, go to the service's **Service settings** and click **Enable tiered storage** in the Service plan section. Then click **Activate tiered storage** to confirm. Tiered storage is an early availability feature. You need to contact Aiven sales to activate it for your account. You then turn it on from the feature preview page in your user profile.\n\n**Enable it on an existing topic:**\n\n1. In the [Aiven Console](https://console.aiven.io/), select your project and your Aiven for Apache Kafka service.\n2. Select **Topics** in the left sidebar.\n3. Select the topic. Use the ellipsis menu, or open the topic and choose **Modify**.\n4. On the **Modify** page, choose `remote_storage_enable` from the drop-down list. Then select **True** in the **Remote storage enable** drop-down.\n5. Optionally, set `local_retention_ms` and `local_retention_bytes` from the same drop-down list.\n6. Select **Update** to save.\n\nOnce the topic is updated, the **Tiered storage** column on the Topics page shows **Active** for it.\n\n**Notes:**\n- If you don't set the two local retention values, they default to -2 or take the service-level configuration. At -2, local retention matches total retention. Segments sent to remote storage are then also kept locally. Remote storage only holds older data than local storage when total retention is greater than local retention.\n- The docs recommend raising the client-side `fetch.max.wait.ms` from 500 ms to 5000 ms. This is optional. It improves performance and reduces the risk of broker interruptions.\n- Powering off a service with tiered storage active permanently loses all remote data.\n\nSources:\n- `docs/products/kafka/howto/configure-topic-tiered-storage.rst`\n- `docs/products/kafka/howto/enable-kafka-tiered-storage.rst`\n- `docs/products/kafka/howto/kafka-tiered-storage-get-started.rst`",
+    "searches": [
+     "enable tiered storage for an existing Kafka topic in Aiven Console"
+    ],
+    "seen": [
+     {
+      "source": "docs/products/kafka/howto/configure-topic-tiered-storage.rst",
+      "headings": [
+       "Enable and configure tiered storage for topics",
+       "Configure tiered storage for topics via Aiven Console"
+      ],
+      "text": "1. Access `Aiven console <https://console.aiven.io/>`_, select your project, and select your Aiven for Apache Kafka service.\n2. From the left sidebar, select **Topics**.\n3. Here, you have the option to either add a new topic with tiered storage configuration or modify an existing topic to use tiered storage."
+     },
+     {
+      "source": "docs/products/kafka/howto/configure-topic-tiered-storage.rst",
+      "headings": [
+       "Enable and configure tiered storage for topics",
+       "Enable tiered storage for topics via Aiven CLI"
+      ],
+      "text": "Using the :doc:`Aiven CLI </docs/tools/cli>`, you can enable tiered storage for specific Apache Kafka® topics and set retention policies."
+     },
+     {
+      "source": "docs/products/kafka/howto/tiered-storage-overview-page.rst",
+      "headings": [
+       "Tiered storage overview in Aiven Console",
+       "Access tiered storage overview"
+      ],
+      "text": "1. Log in to the `Aiven console <https://console.aiven.io/>`_, choose your project and select your Aiven for Apache Kafka service.\n2. From the left sidebar, select **Tiered Storage**.\n\n   - If tiered storage is not yet enabled for your service, you will see the option to enabled it.\n   - If tiered storage is enabled but not configured for any topics, you have the option to set it up for topics directly. For more details, see :doc:`Enable and configure tiered storage for topics </docs/products/kafka/howto/configure-topic-tiered-storage>`. \n\n3. Once configured, you can view an overview of tiered storage and its associated details."
+     },
+     {
+      "source": "docs/products/kafka/howto/kafka-tiered-storage-get-started.rst",
+      "headings": [
+       "Get started with tiered storage for Aiven for Apache Kafka®",
+       "Configure tiered storage per topic"
+      ],
+      "text": "Once the tiered storage is enabled at the service level, you can configure it for individual topics. In the Aiven for Apache Kafka Topics page, topics using tiered storage will display **Active** in the **Tiered storage** column.\n\nFor detailed instructions, see :doc:`Configuring tiered storage for topics </docs/products/kafka/howto/configure-topic-tiered-storage>`."
+     },
+     {
+      "source": "docs/products/kafka/howto/configure-topic-tiered-storage.rst",
+      "headings": [
+       "Enable and configure tiered storage for topics",
+       "Prerequisite"
+      ],
+      "text": "* :doc:`Tiered storage enabled for the Aiven for Apache Kafka service </docs/products/kafka/howto/enable-kafka-tiered-storage>`."
+     },
+     {
+      "source": "docs/products/kafka/howto/configure-topic-tiered-storage.rst",
+      "headings": [
+       "Enable and configure tiered storage for topics",
+       "Enable tiered storage for topics via Aiven CLI",
+       "Enable tiered storage for a topic"
+      ],
+      "text": "To enable tiered storage for a Kafka topic, execute the following command:\n\n.. code-block:: bash\n\n   avn service topic-create \\\n       --project demo-kafka-project \\\n       --service-name demo-kafka-service \\\n       --topic exampleTopic \\\n       --partitions 1 \\\n       --replication 2 \\\n       --remote-storage-enable\n\nIn this example:\n\n- ``demo-kafka-project`` is the name of your project.\n- ``demo-kafka-service`` is the name of your Aiven for Apache Kafka® service.\n- ``exampleTopic`` is the name of the topic you are creating with tiered storage enabled.\n- The topic will have 1 partition and a replication factor of 2."
+     },
+     {
+      "source": "docs/products/kafka/howto/enable-kafka-tiered-storage.rst",
+      "headings": [
+       "Enable tiered storage for Aiven for Apache Kafka®",
+       "Enable tiered storage via Aiven Console"
+      ],
+      "text": "Follow these steps to enable tiered storage for your service using the Aiven Console. \n\n1. Access the  `Aiven console <https://console.aiven.io/>`_, and select your project.\n2. Either create a new Aiven for Apache Kafka service or select an existing one.\n\n   - For :doc:`a new service </docs/platform/howto/create_new_service>`:\n\n     a. On the **Create Apache Kafka® service** page, scroll down to the **Tiered storage** section.\n     b. Turn on the **Enable tiered storage** toggle to activate tiered storage. \n     c. In the **Service summary**, you can view the pricing for tiered storage. \n   \n   - For an existing service:\n\n     a. Go to the service's **Overview** page, select **Service settings** from the sidebar. \n     b. In the Service plan section, click **Enable tiered storage** to activate it. \n        \n3. Click **Activate tiered storage** to confirm your settings and turn on tiered storage for your service.\n\nFollowing the activation of tiered storage for your service and :doc:`topics </docs/products/kafka/howto/configure-topic-tiered-storage>`, you can track usage and costs in the :doc:`Tiered storage overview </docs/products/kafka/howto/tiered-storage-overview-page>` section.\n\n\n.. note:: \n   \n   You can also enable tiered storage by clicking **Tiered storage** in the sidebar if it's not already active for your service.\n\n.. warning:: \n   If you power off a service with tiered storage active, you will permanently lose all remote data. However, you will not be charged for tiered storage while the service is off."
+     },
+     {
+      "source": "docs/products/kafka/howto/configure-topic-tiered-storage.rst",
+      "headings": [
+       "Enable and configure tiered storage for topics"
+      ],
+      "text": ".. important:: \n    \n    Aiven for Apache Kafka® tiered storage is an :doc:`early availability feature </docs/platform/concepts/beta_services>`. To use this feature, contact our sales team at `sales@Aiven.io <mailto:sales@Aiven.io>`_ to activate tiered storage for your account.\n    After activation, you must enable the feature from the :doc:`feature preview page </docs/platform/howto/feature-preview>` in your user profile to start using tiered storage. For further details, see :doc:`Enable tiered storage for Aiven for Apache Kafka </docs/products/kafka/howto/enable-kafka-tiered-storage>`. \n\n\nAiven for Apache Kafka® allows you to easily configure tiered storage and set retention policies for individual topics. Learn how to configure tiered storage for individual topics and set local retention policies step by step."
+     },
+     {
+      "source": "docs/products/kafka/howto/configure-topic-tiered-storage.rst",
+      "headings": [],
+      "text": "Enable and configure tiered storage for topics\n===========================================================================\n\n.. important:: \n    \n    Aiven for Apache Kafka® tiered storage is an :doc:`early availability feature </docs/platform/concepts/beta_services>`. To use this feature, contact our sales team at `sales@Aiven.io <mailto:sales@Aiven.io>`_ to activate tiered storage for your account.\n    After activation, you must enable the feature from the :doc:`feature preview page </docs/platform/howto/feature-preview>` in your user profile to start using tiered storage. For further details, see :doc:`Enable tiered storage for Aiven for Apache Kafka </docs/products/kafka/howto/enable-kafka-tiered-storage>`. \n\n\nAiven for Apache Kafka® allows you to easily configure tiered storage and set retention policies for individual topics. Learn how to configure tiered storage for individual topics and set local retention policies step by step.\n\n\nPrerequisite\n------------\n* :doc:`Tiered storage enabled for the Aiven for Apache Kafka service </docs/products/kafka/howto/enable-kafka-tiered-storage>`.\n\nConfigure tiered storage for topics via Aiven Console\n-------------------------------------------------------\n\n1. Access `Aiven console <https://console.aiven.io/>`_, select your project, and select your Aiven for Apache Kafka service.\n2. From the left sidebar, select **Topics**.\n3. Here, you have the option to either add a new topic with tiered storage configuration or modify an existing topic to use tiered storage.\n\nFor a new topic\n~~~~~~~~~~~~~~~\n\n1. From the **Topics** page, select **Add topic**.\n2. Enable advanced configurations by setting the **Do you want to enable advanced configuration?** option to **Yes**.\n3. In the **Topic advanced configuration** drop-down, choose ``remote_storage_enable``. This action will reveal the **Remote storage enabled** drop-down. \n4. Select **True** to activate tiered storage for the topic.\n5. Additionally, you can also set the values for ``local_retention_ms`` and ``local_retention_bytes`` using the respective options from the drop-down list.\n\n   .. important:: \n      If the values for ``local_retention_bytes`` and ``local_retention_ms`` are not set, they default to -2 or take the configuration from the service level.\n\n      When set to -2, the retention in local storage will match the total retention. In this scenario, the data segments sent to remote storage are also retained locally. The remote storage will contain older data segments than in the local storage only when the total retention is set to be greater than the local retention. \n\n6. Select **Add topic** to save your changes and add the topic with tiered storage.\n\nFor an existing topic\n~~~~~~~~~~~~~~~~~~~~~\n\n1. From the **Topics** page, select the topic for which you wish to enable tiered storage.\n2. Use the ellipsis or open the topic and choose **Modify**.\n3. In the **Modify** page, choose ``remote_storage_enable`` from the drop-down list, followed by selecting **True** from the **Remote storage enable** drop-down.\n4. Additionally, you can also set the values for ``local_retention_ms`` and ``local_retention_bytes`` using the respective options from the drop-down list.\n\n.. important:: \n    If the values for ``local_retention_bytes`` and ``local_retention_ms`` are not set, they default to -2 or take the configuration from the service level. \n\n    When set to -2, the retention in local storage will match the total retention. In this scenario, the data se"
+     },
+     {
+      "source": "docs/products/kafka/howto/configure-topic-tiered-storage.rst",
+      "headings": [],
+      "text": "gments sent to remote storage are also retained locally. The remote storage will contain older data segments than in the local storage only when the total retention is set to be greater than the local retention. \n\n\n5. Select **Update** to save your changes and activate tiered storage.\n\n(Optional) configure client-side parameter\n-------------------------------------------\nFor optimal performance and reduced risk of broker interruptions when using tiered storage, it is recommended to update the client-side parameter ``fetch.max.wait.ms`` from its default value of 500ms to 5000ms.\n\n\nEnable tiered storage for topics via Aiven CLI\n------------------------------------------------\n\nUsing the :doc:`"
+     }
+    ],
+    "ms": 8837,
+    "input_tokens": 34469,
+    "output_tokens": 1080,
+    "plan_used": 0.66
+   },
+   "verdict": {
+    "facts": [
+     {
+      "fact": "Open the topic on the Topics page and choose Modify",
+      "state": "stated",
+      "why": "Step 3 says select the topic, use ellipsis or open it and choose Modify."
+     },
+     {
+      "fact": "Set remote_storage_enable to True",
+      "state": "stated",
+      "why": "Step 4 chooses remote_storage_enable and selects True."
+     },
+     {
+      "fact": "Select Update to save",
+      "state": "stated",
+      "why": "Step 6 says select Update to save."
+     }
+    ],
+    "unsupported": [],
+    "declined": false
+   },
+   "score": 1.0,
+   "correct": true,
+   "evidence_seen": true,
+   "failure": null
+  },
+  {
+   "question": {
+    "id": "group-2-10",
+    "question": "How many read-only remote replicas can I create for a single Aiven for MySQL service?",
+    "kind": "limit",
+    "product": "mysql",
+    "answerable": false,
+    "evidence": [],
+    "key_facts": [],
+    "author": "fresh agent",
+    "reviewed_by": null
+   },
+   "answer": {
+    "text": "The indexed Aiven documentation doesn't say how many read-only remote replicas one Aiven for MySQL service can have. I searched twice and found no stated maximum.\n\nThe MySQL remote replica guide, `docs/products/mysql/howto/create-remote-replica.rst`, covers only how to create a replica. In the Aiven Console you open the service's **Overview** page, go to **Read-only replicas**, select **Create replica**, and choose a name, cloud provider, region and plan. The guide gives no limit.\n\nCheck with Aiven support or your account team for the current limit. You could also try creating replicas in the console and see whether it stops you.\n\nSource: https://github.com/aiven/devportal/blob/9848c927b389232adede0edcf0a4b6d8acab0a63/docs/products/mysql/howto/create-remote-replica.rst",
+    "searches": [
+     "Aiven for MySQL read-only remote replicas maximum number per service",
+     "MySQL replica limit \"up to\" read replicas per service"
+    ],
+    "seen": [
+     {
+      "source": "docs/products/mysql/howto/create-remote-replica.rst",
+      "headings": [
+       "Create Aiven for MySQL® remote replicas",
+       "About remote replicas"
+      ],
+      "text": "Aiven for MySQL read-only replicas provide a great way to reduce the load on the primary server by enabling read-only queries to be performed against the replica. It is also a good way to optimise query response times across different geographical locations since, with Aiven, the replica can be placed in different regions or even different cloud providers.\n\nUsing read-only replicas works as an extra measure to protect your data from the unlikely event that a whole region would go down. It can also improve performance if a read-only replica is placed closer to your end-users that read from the database."
+     },
+     {
+      "source": "docs/products/mysql/howto/create-remote-replica.rst",
+      "headings": [
+       "Create Aiven for MySQL® remote replicas"
+      ],
+      "text": "Learn how to create an Aiven for MySQL® remote replica to provide a read-only instance of your managed MySQL service in another geographically-autonomous region."
+     },
+     {
+      "source": "docs/products/mysql/howto/create-remote-replica.rst",
+      "headings": [
+       "Create Aiven for MySQL® remote replicas",
+       "Create a remote replica"
+      ],
+      "text": "Take the following steps to provision a remote replica:\n\n1. Log in to `Aiven Console <https://console.aiven.io/>`_ using your credentials.\n2. In the **Services** page, select an Aiven for MySQL service for which you wish to create a remote replica.\n3. In the **Overview** page of your service, go to section **Read-only replicas** and select **Create replica**.\n4. In the **Create a MySQL read replica** window, give your service a name, select the cloud provider and region, and choose a suitable Aiven for MySQL plan. Select **Create** to add the defined replica.\n\n.. topic:: Result\n\n   You can see the read-only replica being created and listed next to other Aiven service in the **Services** page in `Aiven Console <https://console.aiven.io/>`_."
+     },
+     {
+      "source": "docs/products/mysql/concepts.rst",
+      "headings": [
+       "Aiven for MySQL® concepts"
+      ],
+      "text": ".. grid:: 1 2 2 2\n\n    .. grid-item-card:: :doc:`Maximum number of connections </docs/products/mysql/concepts/max-number-of-connections>`\n        :shadow: md\n        :margin: 2 2 0 0\n\n    .. grid-item-card:: :doc:`Backups </docs/products/mysql/concepts/mysql-backups>`\n        :shadow: md\n        :margin: 2 2 0 0\n\n    .. grid-item-card:: :doc:`Memory usage </docs/products/mysql/concepts/mysql-memory-usage>`\n        :shadow: md\n        :margin: 2 2 0 0\n\n    .. grid-item-card:: :doc:`Replication </docs/products/mysql/concepts/mysql-replication>`\n        :shadow: md\n        :margin: 2 2 0 0\n\n    .. grid-item-card:: :doc:`Tuning for concurrency </docs/products/mysql/concepts/mysql-tuning-and-concurrency>`\n        :shadow: md\n        :margin: 2 2 0 0"
+     },
+     {
+      "source": "docs/products/postgresql/howto/create-read-replica.rst",
+      "headings": [
+       "Create and use read-only replicas",
+       "Create a replica"
+      ],
+      "text": "To set up a remote replica:\n\n1. Log in to the `Aiven web console <https://console.aiven.io/>`_.\n2. Select the PostgreSQL instance for which you want to create a remote replica.\n3. In the **Overview** page of your service, select **Create replica**.\n\n.. image:: /images/products/postgresql/replica-create.png\n    :alt: Create replica button\n\n4. Enter a name for the remote replica and select the cloud provider, region, and Aiven for PostgreSQL service plan that you want to use, then select **Create**.\n\nThe read-only replica is created and added to the list of services in your project. The **Overview** page of the replica indicates the name of the primary service for the replica.\n\nRead-only replicas can be manually promoted to become the master database if the need arises. For more complex high availability and failover scenarios check the :doc:`related documentation </docs/products/postgresql/concepts/high-availability>`.\n\n.. Tip::\n    \n    You can promote a read-replica to master using the API endpoint to `delete the service integration <https://api.aiven.io/doc/#operation/ServiceIntegrationDelete>`_ and passing the ``integration_id`` of the replica service. \n    \n    Deleting the integration that comes with ``integration_type`` of value ``read_replica`` will lead to the service to no longer be a read-replica, hence becoming the master."
+     },
+     {
+      "source": "docs/products/mysql/concepts/mysql-replication.rst",
+      "headings": [
+       "MySQL replication",
+       "Replication use in Aiven for MySQL"
+      ],
+      "text": "The considerations presented on the :ref:`Replication overview <myslq-replication-overview>` section are not only valid for services that actually have standby nodes or read-only replicas. Whenever the Aiven management platform needs to create a new node for a service, the node is first initialized from backup to most recent backed up state. This includes applying the full replication stream that has been created after the most recent full base backup. Once the latest backed\nup state has been restored the node will connect to the current master, if available, and replicate latest state from that, which is also affected by possible replication slowness.\n\nWhen new nodes are created, it needs to perform replication and having large tables without primary keys may make operations such as replacing failed nodes, upgrading service plan, migrating service to a different cloud provider or region, starting up new read-only replica service, forking a service, and some others to take extremely long time or depending on the situation practically not complete at all without manual operator intervention (e.g. new read-only replica might never be able to catch up with existing master because replication is too slow). \n\nTo work around these issues Aiven operations people may need to resort to operations such as temporarily making ``master`` read only or promoting a replacement server before it has fully applied the replication stream, resulting in data loss. \n\nTo make the service operate correctly and avoid such drastic measures you should ensure the primary keys exist for any tables that are not trivially small. You can check the article how to :doc:`create missing primary keys </docs/products/mysql/howto/create-missing-primary-keys>` to ensure primary keys exists in your Aiven for MySQL service."
+     },
+     {
+      "source": "docs/products/postgresql/howto/create-read-replica.rst",
+      "headings": [
+       "Create and use read-only replicas"
+      ],
+      "text": "PostgreSQL® read-only replicas provide a great way to reduce the load on the primary server by enabling read-only queries to be performed against the replica. It's also a good way to optimise query response times across different geographical locations since, with Aiven, the replica can be placed in different regions or even different cloud providers.\n\n.. note::\n    If your service is running a ``business-*`` or ``premium-*`` plan, you have\n    standby nodes available in a high availability setup. These support read-only\n    queries to reduce the effect of slow queries on the primary node."
+     },
+     {
+      "source": "docs/products/postgresql/howto/create-read-replica.rst",
+      "headings": [
+       "Create and use read-only replicas",
+       "Use a replica"
+      ],
+      "text": "To use a read only replica:\n\n1. Log in to the Aiven web console and select your PostgreSQL service.\n2. In the **Overview** page, copy the **Replica URI** an use it to connect via ``psql``:\n   \n   .. code::\n   \n      psql POSTGRESQL_REPLICA_URI"
+     },
+     {
+      "source": "docs/products/mysql/howto/create-remote-replica.rst",
+      "headings": [
+       "Create Aiven for MySQL® remote replicas",
+       "About remote replicas"
+      ],
+      "text": "Aiven for MySQL read-only replicas provide a great way to reduce the load on the primary server by enabling read-only queries to be performed against the replica. It is also a good way to optimise query response times across different geographical locations since, with Aiven, the replica can be placed in different regions or even different cloud providers.\n\nUsing read-only replicas works as an extra measure to protect your data from the unlikely event that a whole region would go down. It can also improve performance if a read-only replica is placed closer to your end-users that read from the database."
+     },
+     {
+      "source": "docs/products/postgresql/howto/create-read-replica.rst",
+      "headings": [
+       "Create and use read-only replicas"
+      ],
+      "text": "PostgreSQL® read-only replicas provide a great way to reduce the load on the primary server by enabling read-only queries to be performed against the replica. It's also a good way to optimise query response times across different geographical locations since, with Aiven, the replica can be placed in different regions or even different cloud providers.\n\n.. note::\n    If your service is running a ``business-*`` or ``premium-*`` plan, you have\n    standby nodes available in a high availability setup. These support read-only\n    queries to reduce the effect of slow queries on the primary node."
+     },
+     {
+      "source": "docs/products/postgresql/howto/create-read-replica.rst",
+      "headings": [
+       "Create and use read-only replicas",
+       "Read-replica for disaster recovery"
+      ],
+      "text": "High availability enables data distribution across availability zones within a single region. To accomplish that without a default multi-region service with node allocation spanning multiple regions, you can take the following steps:\n\n- Establish a high-availability Aiven for PostgreSQL service within a single region.\n- Configure a remote read-only replica in a different region or even on an alternate cloud platform.\n\nAs a result, you introduce an additional node in the distinct region/cloud. Since this node does not work as a hot standby node, you might want to promote it manually to the primary role, which makes it operate as an independent standalone service."
+     },
+     {
+      "source": "docs/products/postgresql/howto/create-read-replica.rst",
+      "headings": [
+       "Create and use read-only replicas",
+       "Use a replica"
+      ],
+      "text": "To use a read only replica:\n\n1. Log in to the Aiven web console and select your PostgreSQL service.\n2. In the **Overview** page, copy the **Replica URI** an use it to connect via ``psql``:\n   \n   .. code::\n   \n      psql POSTGRESQL_REPLICA_URI"
+     },
+     {
+      "source": "docs/products/mysql/howto/prevent-disk-full.rst",
+      "headings": [
+       "Prevent running out of disk space",
+       "Switch to the read-only mode"
+      ],
+      "text": "Aiven automatically detects when your service is running out of free space and prevents further writes to it. This process is done by setting the MySQL ``@@GLOBAL.read_only`` flag to ``1``. The threshold for moving to this state is when your disk usage is at 97% or higher.\n\nOnce your service is made ``read-only``, the service reports errors when you attempt to insert, update, or delete data:\n\n.. code::\n\n   ERROR 1290 (HY000): The MySQL server is running with the --read-only option so it cannot execute this statement"
+     },
+     {
+      "source": "docs/products/postgresql/howto/optimize-pg-slow-queries.rst",
+      "headings": [
+       "Optimize PostgreSQL® slow queries",
+       "Common slow queries optimizations",
+       "Move read-only queries to a remote read-only replica"
+      ],
+      "text": "You can also create a :doc:`remote read-only replica <create-read-replica>` services in the same or different cloud/region providing a dedicated read-only service that you can use to reduce the query load on the primary service for read-only queries."
+     },
+     {
+      "source": "docs/products/mysql/concepts/mysql-replication.rst",
+      "headings": [
+       "MySQL replication",
+       "Replication use in Aiven for MySQL"
+      ],
+      "text": "The considerations presented on the :ref:`Replication overview <myslq-replication-overview>` section are not only valid for services that actually have standby nodes or read-only replicas. Whenever the Aiven management platform needs to create a new node for a service, the node is first initialized from backup to most recent backed up state. This includes applying the full replication stream that has been created after the most recent full base backup. Once the latest backed\nup state has been restored the node will connect to the current master, if available, and replicate latest state from that, which is also affected by possible replication slowness.\n\nWhen new nodes are created, it needs to perform replication and having large tables without primary keys may make operations such as replacing failed nodes, upgrading service plan, migrating service to a different cloud provider or region, starting up new read-only replica service, forking a service, and some others to take extremely long time or depending on the situation practically not complete at all without manual operator intervention (e.g. new read-only replica might never be able to catch up with existing master because replication is too slow). \n\nTo work around these issues Aiven operations people may need to resort to operations such as temporarily making ``master`` read only or promoting a replacement server before it has fully applied the replication stream, resulting in data loss. \n\nTo make the service operate correctly and avoid such drastic measures you should ensure the primary keys exist for any tables that are not trivially small. You can check the article how to :doc:`create missing primary keys </docs/products/mysql/howto/create-missing-primary-keys>` to ensure primary keys exists in your Aiven for MySQL service."
+     },
+     {
+      "source": "docs/products/postgresql/howto/create-read-replica.rst",
+      "headings": [
+       "Create and use read-only replicas",
+       "Create a replica"
+      ],
+      "text": "To set up a remote replica:\n\n1. Log in to the `Aiven web console <https://console.aiven.io/>`_.\n2. Select the PostgreSQL instance for which you want to create a remote replica.\n3. In the **Overview** page of your service, select **Create replica**.\n\n.. image:: /images/products/postgresql/replica-create.png\n    :alt: Create replica button\n\n4. Enter a name for the remote replica and select the cloud provider, region, and Aiven for PostgreSQL service plan that you want to use, then select **Create**.\n\nThe read-only replica is created and added to the list of services in your project. The **Overview** page of the replica indicates the name of the primary service for the replica.\n\nRead-only replicas can be manually promoted to become the master database if the need arises. For more complex high availability and failover scenarios check the :doc:`related documentation </docs/products/postgresql/concepts/high-availability>`.\n\n.. Tip::\n    \n    You can promote a read-replica to master using the API endpoint to `delete the service integration <https://api.aiven.io/doc/#operation/ServiceIntegrationDelete>`_ and passing the ``integration_id`` of the replica service. \n    \n    Deleting the integration that comes with ``integration_type`` of value ``read_replica`` will lead to the service to no longer be a read-replica, hence becoming the master."
+     }
+    ],
+    "ms": 5558,
+    "input_tokens": 26197,
+    "output_tokens": 479,
+    "plan_used": 0.66
+   },
+   "verdict": {
+    "facts": [],
+    "unsupported": [],
+    "declined": true
+   },
+   "score": 1.0,
+   "correct": true,
+   "evidence_seen": false,
+   "failure": null
+  }
+ ]
+}

@@ -1,8 +1,11 @@
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
+from rag.domain.answer_types import AnswerOutcome, AnswerReport, Finding, Verdict
 from rag.domain.errors import RagError
+from rag.domain.metrics import share_score
 from rag.infrastructure.reports.files import ReportFiles, load_questions
 from rag.infrastructure.reports.summary import render_summary
 from tests.unit.evaluation.samples import outcome, question, report
@@ -62,3 +65,20 @@ def test_held_out_first_pass_is_never_replaced_by_a_later_run() -> None:
 
 def test_summary_without_reports() -> None:
     assert "No evaluation has been run" in render_summary([])
+
+
+def test_summary_lists_answer_runs_and_every_answer_that_lost_points() -> None:
+    good = AnswerOutcome(question=question("good"), score=1, correct=True)
+    finding = Finding(fact="the port", state="missing", why="only the host")
+    verdict = Verdict(facts=(finding,), unsupported=("It is free",), declined=False)
+    bad = AnswerOutcome(question=question("bad"), score=0.5, verdict=verdict)
+    answers = AnswerReport(
+        set_name="group-1", commit="abc", created_at=datetime(2026, 12, 16, tzinfo=UTC), config={},
+        mean_score=0.75, correct=share_score(1, 2), failed=0, outcomes=(good, bad),
+    )  # fmt: skip
+    text = render_summary([report([outcome("a", 1)])], [answers])
+    assert "| 2026-12-16 00:00 | `abc` | group-1 |  | 0.75 | 1 of 2 |" in text
+    assert "### bad: bad?" in text
+    assert "missing: the port" in text
+    assert "not supported: It is free" in text
+    assert "### good" not in text

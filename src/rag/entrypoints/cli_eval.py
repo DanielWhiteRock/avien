@@ -50,7 +50,8 @@ def run_compare(_: Container, args: argparse.Namespace) -> int:
 
 def run_summary(_: Container, args: argparse.Namespace) -> int:
     path = args.folder / "SUMMARY.md"
-    path.write_text(render_summary(ReportFiles(args.folder).retrieval()), encoding="utf-8")
+    files = ReportFiles(args.folder)
+    path.write_text(render_summary(files.retrieval(), files.answers()), encoding="utf-8")
     print(path)
     return 0
 

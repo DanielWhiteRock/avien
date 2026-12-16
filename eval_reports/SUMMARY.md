@@ -23,6 +23,15 @@ Search time: p50 120 ms, p95 163 ms.
 | limit | 10 of 10 |
 | parameter | 10 of 12 |
 
+## Claude's answers
+
+Scored by a judge from 0 to 1.
+
+| Time | Commit | Set | Label | Mean score | Correct |
+|---|---|---|---|---|---|
+| 2026-12-16 12:27 | `daab866` | group-2 | first-run | 1.00 | 10 of 10 |
+| 2026-12-16 12:25 | `daab866` | group-1 | first-run | 1.00 | 10 of 10 |
+
 ## Questions not found
 
 ### golden-007: I want my new Cassandra cluster to start as a copy of an existing one. Which advanced parameter names the original?

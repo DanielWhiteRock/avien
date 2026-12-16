@@ -55,6 +55,12 @@
    "uri": "docs/products/kafka/howto/tiered-storage-overview-page.rst",
    "section": "Tiered storage overview in Aiven Console > Current tiered storage settings > Modify retention policies",
    "product": "kafka"
+  },
+  {
+   "uri": "docs/products/postgresql/reference/advanced-params.rst",
+   "section": "Advanced parameters for Aiven for PostgreSQL® > autovacuum parameters",
+   "product": "postgresql"
   }
- ]
+ ],
+ "extra_seed": 20261225
 }

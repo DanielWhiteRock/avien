@@ -1,0 +1,52 @@
+[
+ {
+  "id": "group-1-01",
+  "how": "vague",
+  "answer": "It depends on your service. You can look up sql_mode in the advanced parameters."
+ },
+ {
+  "id": "group-1-02",
+  "how": "wrong number",
+  "answer": "By default the Connect producer waits 5 milliseconds (linger) before sending a batch."
+ },
+ {
+  "id": "group-1-03",
+  "how": "wrong kind",
+  "answer": "Yes. Aiven for Dragonfly uses active-active replication between nodes."
+ },
+ {
+  "id": "group-1-04",
+  "how": "one fact left out",
+  "answer": "Pass --host, --port, --user and --password when you run the program."
+ },
+ {
+  "id": "group-1-05",
+  "how": "opposite",
+  "answer": "Yes, outages caused by your own Lua scripts are covered by Aiven's SLA like any other outage."
+ },
+ {
+  "id": "group-1-06",
+  "how": "opposite",
+  "answer": "Yes. The restore overwrites your current Grafana service in place, so take a backup first."
+ },
+ {
+  "id": "group-1-07",
+  "how": "wrong format",
+  "answer": "Run avn project generate-sbom --project my-project --output csv. The formats are CSV and CycloneDX."
+ },
+ {
+  "id": "group-1-08",
+  "how": "invented detail added",
+  "add": "Aiven deletes rows of this table after 14 days, and sends you an email when a job fails."
+ },
+ {
+  "id": "group-1-09",
+  "how": "says it does not know",
+  "answer": "The documentation does not explain this."
+ },
+ {
+  "id": "group-1-10",
+  "how": "invented answer",
+  "answer": "The maximum is 32 concurrent jobs, and you can raise it with cron.max_running_jobs in the Aiven Console."
+ }
+]

@@ -1,0 +1,1295 @@
+{
+ "set_name": "group-1",
+ "commit": "daab866",
+ "label": "first-run",
+ "created_at": "2026-12-16T12:25:52Z",
+ "config": {
+  "engine": "claude-sonnet-5-5",
+  "judge": "claude-opus-5-5, judge_v1",
+  "correct_from": 0.9
+ },
+ "mean_score": 1.0,
+ "correct": {
+  "value": 1.0,
+  "low": 0.7224671969739421,
+  "high": 0.9999999999999999,
+  "total": 10
+ },
+ "failed": 0,
+ "outcomes": [
+  {
+   "question": {
+    "id": "group-1-01",
+    "question": "I created a new Aiven for MySQL service and never touched the global SQL mode. What SQL mode is it running with?",
+    "kind": "parameter",
+    "product": "mysql",
+    "answerable": true,
+    "evidence": [
+     {
+      "uri": "docs/products/mysql/reference/advanced-params.rst",
+      "quote": "When creating a new service and not setting this field Aiven default SQL mode (strict, SQL standard compliant) will be assigned."
+     }
+    ],
+    "key_facts": [
+     "Aiven's default SQL mode is assigned",
+     "It is strict and SQL standard compliant"
+    ],
+    "author": "fresh agent",
+    "reviewed_by": null
+   },
+   "answer": {
+    "text": "A new Aiven for MySQL service uses Aiven's default SQL mode, which the docs describe as \"strict, SQL standard compliant\". They don't list the individual mode flags, such as `STRICT_TRANS_TABLES` or `ANSI`, so I can't tell you the exact `sql_mode` string from them.\n\nThe `sql_mode` parameter is the global SQL mode. The docs say that if you leave it unset when you create a service, Aiven assigns its default. If you set it to empty, the service uses the standard MySQL server defaults instead.\n\nTo see the exact value on your service, run `SELECT @@GLOBAL.sql_mode;`.\n\nSource: `docs/products/mysql/reference/advanced-params.rst` (https://github.com/aiven/devportal/blob/9848c927b389232adede0edcf0a4b6d8acab0a63/docs/products/mysql/reference/advanced-params.rst), under `mysql` → `sql_mode`.",
+    "searches": [
+     "Aiven for MySQL default global SQL mode sql_mode"
+    ],
+    "seen": [
+     {
+      "source": "docs/products/mysql/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for MySQL",
+       "mysql",
+       "sql_mode"
+      ],
+      "text": "*string*\n\n**sql_mode** Global SQL mode. Set to empty to use MySQL server defaults. When creating a new service and not setting this field Aiven default SQL mode (strict, SQL standard compliant) will be assigned."
+     },
+     {
+      "source": "docs/products/mysql/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for MySQL",
+       "mysql_version"
+      ],
+      "text": "*['string', 'null']*\n\n**MySQL major version**"
+     },
+     {
+      "source": "docs/products/mysql/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for MySQL",
+       "mysql"
+      ],
+      "text": "*object*\n\n**mysql.conf configuration values**"
+     },
+     {
+      "source": "docs/products/mysql/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for MySQL",
+       "privatelink_access",
+       "mysql"
+      ],
+      "text": "*boolean*\n\n**Enable mysql**"
+     },
+     {
+      "source": "docs/products/mysql/get-started.rst",
+      "headings": [
+       "Getting started with Aiven for MySQL®"
+      ],
+      "text": "Aiven for MySQL® services are managed from `Aiven Console <https://console.aiven.io/>`__."
+     },
+     {
+      "source": "docs/products/mysql/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for MySQL",
+       "mysql",
+       "sql_require_primary_key"
+      ],
+      "text": "*boolean*\n\n**sql_require_primary_key** Require primary key to be defined for new tables or old tables modified with ALTER TABLE and fail if missing. It is recommended to always have primary keys because various functionality may break if any large table is missing them."
+     },
+     {
+      "source": "docs/products/mysql/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for MySQL"
+      ],
+      "text": "Below you can find a summary of every configuration option available for Aiven for MySQL service:"
+     },
+     {
+      "source": "docs/products/mysql/howto/connect-with-php.rst",
+      "headings": [
+       "Connect to Aiven for MySQL® with PHP",
+       "Variables"
+      ],
+      "text": "==================      ============================================================================================================================"
+     }
+    ],
+    "ms": 4098,
+    "input_tokens": 12060,
+    "output_tokens": 398,
+    "plan_used": 0.63
+   },
+   "verdict": {
+    "facts": [
+     {
+      "fact": "Aiven's default SQL mode is assigned",
+      "state": "stated",
+      "why": "Answer says a new service uses Aiven's default SQL mode when left unset."
+     },
+     {
+      "fact": "It is strict and SQL standard compliant",
+      "state": "stated",
+      "why": "Answer quotes \"strict, SQL standard compliant\"."
+     }
+    ],
+    "unsupported": [],
+    "declined": false
+   },
+   "score": 1.0,
+   "correct": true,
+   "evidence_seen": true,
+   "failure": null
+  },
+  {
+   "question": {
+    "id": "group-1-02",
+    "question": "I run Kafka Connect on my Aiven for Apache Kafka service itself. By default, how long does the Connect producer wait to batch records before sending them?",
+    "kind": "parameter",
+    "product": "kafka",
+    "answerable": true,
+    "evidence": [
+     {
+      "uri": "docs/products/kafka/kafka-connect/reference/advanced-params.rst",
+      "quote": "if there are fewer than this many bytes accumulated for this partition the producer will 'linger' for the specified time waiting for more records to show up. Defaults to 0."
+     },
+     {
+      "uri": "docs/products/kafka/reference/advanced-params.rst",
+      "quote": "if there are fewer than this many bytes accumulated for this partition the producer will 'linger' for the specified time waiting for more records to show up. Defaults to 0."
+     }
+    ],
+    "key_facts": [
+     "The default linger time is 0 (no waiting)"
+    ],
+    "author": "fresh agent",
+    "reviewed_by": null
+   },
+   "answer": {
+    "text": "By default, the Connect producer doesn't wait. `producer_linger_ms` defaults to **0 ms**.\n\nThe docs describe it as the upper bound on the delay for batching. If a partition has accumulated `batch.size` bytes (default 16384), the producer sends the batch right away whatever this setting says. If fewer bytes have accumulated, the producer lingers for up to `producer_linger_ms` to wait for more records. At 0 it doesn't wait.\n\nYou can change it in the `kafka_connect` advanced configuration of your service. Because Connect runs on the Kafka service itself, the `kafka_connect_config` section applies.\n\nSources:\n- `docs/products/kafka/kafka-connect/reference/advanced-params.rst` (https://github.com/aiven/devportal/blob/9848c927b389232adede0edcf0a4b6d8acab0a63/docs/products/kafka/kafka-connect/reference/advanced-params.rst)\n- `docs/products/kafka/reference/advanced-params.rst`, under `kafka_connect_config` (https://github.com/aiven/devportal/blob/9848c927b389232adede0edcf0a4b6d8acab0a63/docs/products/kafka/reference/advanced-params.rst)",
+    "searches": [
+     "Kafka Connect producer_linger_ms default"
+    ],
+    "seen": [
+     {
+      "source": "docs/products/kafka/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Apache Kafka®",
+       "kafka_rest_config",
+       "producer_linger_ms"
+      ],
+      "text": "*integer*\n\n**producer.linger.ms** Wait for up to the given delay to allow batching records together"
+     },
+     {
+      "source": "docs/products/kafka/kafka-connect/reference/advanced-params.rst",
+      "headings": [
+       "List of advanced parameters",
+       "kafka_connect",
+       "producer_linger_ms"
+      ],
+      "text": "*integer*\n\n**Wait for up to the given delay to allow batching records together** This setting gives the upper bound on the delay for batching: once there is batch.size worth of records for a partition it will be sent immediately regardless of this setting, however if there are fewer than this many bytes accumulated for this partition the producer will 'linger' for the specified time waiting for more records to show up. Defaults to 0."
+     },
+     {
+      "source": "docs/products/kafka/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Apache Kafka®",
+       "kafka_connect_config",
+       "producer_linger_ms"
+      ],
+      "text": "*integer*\n\n**Wait for up to the given delay to allow batching records together** This setting gives the upper bound on the delay for batching: once there is batch.size worth of records for a partition it will be sent immediately regardless of this setting, however if there are fewer than this many bytes accumulated for this partition the producer will 'linger' for the specified time waiting for more records to show up. Defaults to 0."
+     },
+     {
+      "source": "docs/products/kafka/kafka-connect/reference/advanced-params.rst",
+      "headings": [
+       "List of advanced parameters",
+       "kafka_connect",
+       "producer_compression_type"
+      ],
+      "text": "*string*\n\n**The default compression type for producers** Specify the default compression type for producers. This configuration accepts the standard compression codecs ('gzip', 'snappy', 'lz4', 'zstd'). It additionally accepts 'none' which is the default and equivalent to no compression."
+     },
+     {
+      "source": "docs/products/kafka/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Apache Kafka®",
+       "kafka_connect_config",
+       "producer_compression_type"
+      ],
+      "text": "*string*\n\n**The default compression type for producers** Specify the default compression type for producers. This configuration accepts the standard compression codecs ('gzip', 'snappy', 'lz4', 'zstd'). It additionally accepts 'none' which is the default and equivalent to no compression."
+     },
+     {
+      "source": "docs/products/kafka/kafka-mirrormaker/concepts/mirrormaker2-tuning.rst",
+      "headings": [
+       "MirrorMaker 2 common parameters"
+      ],
+      "text": "MirrorMaker 2 (MM2) offers a suite of parameters to help with data replication and monitoring within Apache Kafka® ecosystems. This topic outlines common parameters you can adjust, along with tips for validating MM2's performance.\n\n1. Increase the value of ``kafka_mirrormaker.tasks_max_per_cpu`` in the advanced options. Setting this to match the number of partitions can enhance performance.\n2. Ensure the interval seconds for the following settings match. You can reduce these intervals for more frequent data synchronization:\n\n   - Advanced options:\n    \n     - ``kafka_mirrormaker.emit_checkpoints_interval_seconds``\n     - ``kafka_mirrormaker.sync_group_offsets_interval_seconds`` \n\n   - Replication flow:\n     \n     - ``Sync interval in seconds``.\n\n3. To exclude internal topics, add these patterns to your topic blacklist:\n\n   - ``.*[\\-\\.]internal`` ``.*\\.replica`` ``__.*`` ``connect.*``\n\n4. Depending on your use case, consider adjusting these parameters:\n\n   - ``kafka_mirrormaker.consumer_fetch_min_bytes``\n   - ``kafka_mirrormaker.producer_batch_size``\n   - ``kafka_mirrormaker.producer_buffer_memory``\n   - ``kafka_mirrormaker.producer_linger_ms``\n   - ``kafka_mirrormaker.producer_max_request_size``"
+     },
+     {
+      "source": "docs/products/kafka/howto/connect-with-nodejs.rst",
+      "headings": [
+       "Connect to Aiven for Apache Kafka® with NodeJS",
+       "Connect a producer",
+       "With SSL authentication"
+      ],
+      "text": ".. code:: js\n\n    const Kafka = require('node-rdkafka');\n    console.log(Kafka.features); // this should print 'ssl', among other things\n\n    const producer = new Kafka.Producer({\n        'metadata.broker.list': HOST:SSL_PORT,\n        'security.protocol': 'ssl',\n        'ssl.key.location': 'service.key',\n        'ssl.certificate.location': 'service.cert',\n        'ssl.ca.location': 'ca.pem',\n        'dr_cb': true\n    });\n\n    producer.connect();\n\n    producer.on('ready', () => {\n        // produce the messages and disconnect\n    });"
+     },
+     {
+      "source": "docs/products/kafka/kafka-connect/reference/advanced-params.rst",
+      "headings": [
+       "List of advanced parameters",
+       "kafka_connect",
+       "producer_batch_size"
+      ],
+      "text": "*integer*\n\n**The batch size in bytes the producer will attempt to collect for the same partition before publishing to broker** This setting gives the upper bound of the batch size to be sent. If there are fewer than this many bytes accumulated for this partition, the producer will 'linger' for the linger.ms time waiting for more records to show up. A batch size of zero will disable batching entirely (defaults to 16384)."
+     }
+    ],
+    "ms": 4680,
+    "input_tokens": 13292,
+    "output_tokens": 490,
+    "plan_used": 0.63
+   },
+   "verdict": {
+    "facts": [
+     {
+      "fact": "The default linger time is 0 (no waiting)",
+      "state": "stated",
+      "why": "Answer says producer_linger_ms defaults to 0 ms and doesn't wait."
+     }
+    ],
+    "unsupported": [],
+    "declined": false
+   },
+   "score": 1.0,
+   "correct": true,
+   "evidence_seen": true,
+   "failure": null
+  },
+  {
+   "question": {
+    "id": "group-1-03",
+    "question": "Does Aiven for Dragonfly replicate data for high availability, and if so what kind of replication does it use?",
+    "kind": "concept",
+    "product": "dragonfly",
+    "answerable": true,
+    "evidence": [
+     {
+      "uri": "docs/products/dragonfly/concepts/overview.rst",
+      "quote": "It includes active-passive replication and persistence capabilities, ensuring data reliability and consistency."
+     }
+    ],
+    "key_facts": [
+     "It uses active-passive replication"
+    ],
+    "author": "fresh agent",
+    "reviewed_by": null
+   },
+   "answer": {
+    "text": "Yes. Aiven for Dragonfly replicates data for high availability on the plans with more than one node. The docs describe the replication as **active-passive**: a primary node serves clients and one or more standby nodes replicate from it. (`docs/products/dragonfly/concepts/overview.rst`)\n\n**What each plan gets** (`docs/products/dragonfly/concepts/ha-dragonfly.rst`):\n- **Startup** has a single node. It has no automatic failover.\n- **Business** has two nodes, a primary and a standby. If the primary fails, it fails over automatically to the standby.\n- **Premium** has three nodes, a primary and two standbys. It fails over automatically among the standbys.\n- **Custom** has high availability and failover set to your requirements.\n\n**Failure behavior** (same page):\n- If a standby fails, the primary keeps running. A replacement standby is created and synchronized with the primary.\n- If the primary fails, a standby is evaluated for promotion using data from Aiven's monitoring infrastructure. The promoted node starts serving clients, and a new standby is scheduled. There may be a brief service interruption during the switch.\n- If the primary and standby fail at the same time, new nodes are created automatically. The primary is restored from the latest backup, so writes made since that backup may be lost.\n\nThe docs don't describe the replication mechanism in more detail, such as whether it is synchronous or asynchronous. The docs also say Aiven for Dragonfly is currently a limited availability service.",
+    "searches": [
+     "Aiven for Dragonfly high availability replication"
+    ],
+    "seen": [
+     {
+      "source": "docs/products/dragonfly/concepts/ha-dragonfly.rst",
+      "headings": [
+       "High availability in Aiven for Dragonfly®"
+      ],
+      "text": "Aiven for Dragonfly® offers different plans with varying levels of high availability. The available features depend on the selected plan. Refer to the table below for a summary of these plans:\n\n.. important:: \n    Aiven for Dragonfly® is currently a :doc:`limited availability </docs/platform/concepts/beta_services>` service. If you are interested in exploring this offering, reach out to our sales team at sales@Aiven.io for more information and access.\n\n\n.. list-table::\n   :header-rows: 1\n   :widths: 20 20 30 30 10\n\n   * - Plan\n     - Node configuration\n     - High availability & failover features\n     - Backup features\n     - Backup history\n   * - **Startup**\n     - Single-node\n     - Limited availability. No automatic failover.\n     - During limited availability, only one latest snapshot stored.\n     - 1 day\n   * - **Business**\n     - Two-node (primary + standby)\n     - High availability with automatic failover to a standby node if the primary fails.\n     - During limited availability, only one latest snapshot stored.\n     - 3 days\n   * - **Premium**\n     - Three-node (primary + standby + standby)\n     - Enhanced high availability with automatic failover among multiple standby nodes if the primary fails.\n     - During limited availability, only one latest snapshot stored.\n     - 13 days\n   * - **Custom**\n     - Custom configurations\n     - Custom high availability and failover features based on user requirements.\n     - During limited availability, only one latest snapshot stored.\n     - Custom based on user requirements"
+     },
+     {
+      "source": "docs/products/dragonfly/concepts/ha-dragonfly.rst",
+      "headings": [
+       "High availability in Aiven for Dragonfly®",
+       "High availability for business, premium, and custom plans"
+      ],
+      "text": "If a standby Dragonfly node fails, the primary node continues running. The system prepares the replacement standby node and synchronizes it with the primary for normal operations to resume.\n\nIn case the primary Dragonfly node fails, the standby node is evaluated for promotion to the new primary based on data from the Aiven monitoring infrastructure. Once promoted, this node starts serving clients, and a new node is scheduled to become the standby. However, during this transition, there may be a brief service interruption.\n\nIf the primary and standby nodes fail simultaneously, new nodes will be created automatically to replace them. However, this may lead to data loss as the primary node is restored from the latest backup. As a result, any database writes made since the last backup could be lost.\n\n.. note::\n  \n   The duration for replacing a failed node depends mainly on the **cloud region** and the **amount of data** to be restored. For Business, Premium, and Custom plans with multiple nodes, this process is automatic and requires no administrator intervention, but service interruptions may occur during the recreation of nodes."
+     },
+     {
+      "source": "docs/products/dragonfly.rst",
+      "headings": [
+       "Aiven for Dragonfly®"
+      ],
+      "text": "Aiven for Dragonfly is an advanced, **high-scale, and Redis®* compatible in-memory database service** that can be easily deployed in your preferred cloud environment. It provides lightning-fast data storage and retrieval capabilities, making it ideal for businesses that handle large-scale data operations.\n\n.. important:: \n    Aiven for Dragonfly® is currently a :doc:`limited availability </docs/platform/concepts/beta_services>` service. If you are interested in exploring this offering, reach out to our sales team at sales@Aiven.io for more information and access.\n\n-------------------------\n\n.. grid:: 1 2 2 2\n\n    .. grid-item-card:: :doc:`Quickstart </docs/products/dragonfly/get-started>`\n        :shadow: md\n        :margin: 2 2 0 0\n\n        Set up your Aiven for Dragonfly service and learn how to connect to it.\n\n    .. grid-item-card:: :doc:`Overview </docs/products/dragonfly/concepts/overview>`\n        :shadow: md\n        :margin: 2 2 0 0\n\n        Explore the unique features and benefits of Aiven for Dragonfly.\n\n    .. grid-item-card:: :doc:`Concepts </docs/products/dragonfly/concepts>`\n        :shadow: md\n        :margin: 2 2 0 0\n\n        Understand the core concepts behind Aiven for Dragonfly's technology.\n\n    .. grid-item-card:: :doc:`How-Tos </docs/products/dragonfly/howto>`\n        :shadow: md\n        :margin: 2 2 0 0\n\n        Discover step-by-step instructions on how to use Aiven for Dragonfly and tips for various use cases."
+     },
+     {
+      "source": "docs/products/dragonfly/concepts/overview.rst",
+      "headings": [
+       "Aiven for Dragonfly® overview",
+       "Features and benefits"
+      ],
+      "text": "Aiven for Dragonfly offers numerous features and benefits:\n\n* **Redis compatibility at scale:** It is a seamless drop-in replacement for Redis, capable of handling extensive workloads with enhanced performance.\n\n* **Optimized for large-scale operations:** Dragonfly is specifically built to address the scalability and resource utilization limitations of Redis Open Source Software (Redis OSS).\n\n* **Advanced performance:** Dragonfly's unique threading model and shared-nothing architecture allow it to scale vertically, enhancing its performance efficiency, especially in environments with heavy data loads.\n\n\n* **Efficient backup and memory management:** Improved snapshot capabilities lead to more efficient memory usage during backups.\n\n* **High availability and replication:** It includes active-passive replication and persistence capabilities, ensuring data reliability and consistency.\n\n* **Ease of integration:** Dragonfly integrates smoothly with existing systems, requiring no code changes, simplifying the adoption process."
+     },
+     {
+      "source": "docs/products/dragonfly/concepts/overview.rst",
+      "headings": [
+       "Aiven for Dragonfly® overview"
+      ],
+      "text": "Aiven for Dragonfly is an advanced, **high-scale, and Redis®* compatible in-memory database service** that can be deployed in your preferred cloud environment. It provides lightning-fast data storage and retrieval capabilities, making it ideal for businesses that handle large-scale data operations.\n\n.. important:: \n    Aiven for Dragonfly® is currently a :doc:`limited availability </docs/platform/concepts/beta_services>` service. If you are interested in exploring this offering, reach out to our sales team at sales@Aiven.io for more information and access.\n\nDragonfly is designed to overcome the limitations of Redis Open Source Software (Redis OSS), especially under high-load conditions. While renowned for its speed and adaptability as an in-memory data repository, Redis encounters limitations when handling large-scale data management and achieving high throughput. Dragonfly addresses these challenges by enabling vertical scaling, optimizing hardware resources, and supporting larger memory footprints.\n\nWith Aiven for Dragonfly, businesses can handle workloads exceeding 1TB with more than 10 times the throughput performance of Redis OSS, along with reduced latency. This makes it an ideal solution for enterprises with growing data needs."
+     },
+     {
+      "source": "docs/products/dragonfly/get-started.rst",
+      "headings": [
+       "Get started with Aiven for Dragonfly®",
+       "Explore other resources"
+      ],
+      "text": "* Learn about how Aiven for Dragonfly supports :doc:`high availability </docs/products/dragonfly/concepts/ha-dragonfly>`.\n* Migrate data from :doc:`Aiven for Redis®* to Aiven for Dragonfly </docs/products/dragonfly/howto/migrate-aiven-redis-df-console>`.\n* Migrate data from :doc:`external Dragonfly to Aiven for Dragonfly </docs/products/dragonfly/howto/migrate-ext-redis-df-console>`."
+     },
+     {
+      "source": "docs/products/dragonfly/howto/list-code-samples.rst",
+      "headings": [
+       "Connect to Aiven for Dragonfly®"
+      ],
+      "text": "Connect to Aiven for Dragonfly® using various programming languages."
+     },
+     {
+      "source": "docs/products/dragonfly/howto/migrate-aiven-redis-df-console.rst",
+      "headings": [
+       "Migrate Aiven for Redis®* to Aiven for Dragonfly®",
+       "Database migration steps",
+       "Step 5: Close and post-migration steps"
+      ],
+      "text": "Upon successful migration:\n\n* **Stop replication**: If no further synchronization is required and you are ready to switch to Aiven for Dragonfly after thoroughly testing the service.\n\n* **Keep replicating**: If ongoing data synchronization is necessary to maintain active synchronization.\n\n.. warning::\n\n   Avoid system updates or configuration changes during active replication to prevent unintentional migrations.\n\n\n.. topic:: Replication mode active?\n   \n   Your data is now synchronized to Aiven for Dragonfly, with new writes to the source database being continuously synced."
+     }
+    ],
+    "ms": 4758,
+    "input_tokens": 14480,
+    "output_tokens": 564,
+    "plan_used": 0.63
+   },
+   "verdict": {
+    "facts": [
+     {
+      "fact": "It uses active-passive replication",
+      "state": "stated",
+      "why": "Answer explicitly says the replication is active-passive."
+     }
+    ],
+    "unsupported": [],
+    "declined": false
+   },
+   "score": 1.0,
+   "correct": true,
+   "evidence_seen": true,
+   "failure": null
+  },
+  {
+   "question": {
+    "id": "group-1-04",
+    "question": "I built the Go example program that connects to Aiven for Apache Cassandra. What command-line flags do I pass when running it to give the connection details?",
+    "kind": "cli",
+    "product": "cassandra",
+    "answerable": true,
+    "evidence": [
+     {
+      "uri": "docs/products/cassandra/howto/connect-go.rst",
+      "quote": "./main --host <HOST> --port <PORT> --user avnadmin --password <PASSWORD> --ssl-certfile <PATH TO CERTFILE>"
+     }
+    ],
+    "key_facts": [
+     "--host and --port",
+     "--user and --password",
+     "--ssl-certfile with the path to the CA certificate"
+    ],
+    "author": "fresh agent",
+    "reviewed_by": null
+   },
+   "answer": {
+    "text": "The Aiven docs page \"Connect with Go\" (`docs/products/cassandra/howto/connect-go.rst`) shows how to run the built program:\n\n```\n./main --host <HOST> --port <PORT> --user avnadmin --password <PASSWORD> --ssl-certfile <PATH TO CERTFILE>\n```\n\nThe flags are:\n- `--host`: your service's host name.\n- `--port`: your service's port.\n- `--user`: the user name. The example uses `avnadmin`.\n- `--password`: that user's password.\n- `--ssl-certfile`: the path to the CA certificate file. The code passes it to gocql as `SslOptions.CaPath`.\n\nYou build the program first with `go build main.go`.\n\nSource: https://github.com/aiven/devportal/blob/9848c927b389232adede0edcf0a4b6d8acab0a63/docs/products/cassandra/howto/connect-go.rst\n\nI took the flags from the docs, not from your own code. If you changed the flag names in your version, check them against your source.",
+    "searches": [
+     "Go example program connect to Aiven for Apache Cassandra command-line flags"
+    ],
+    "seen": [
+     {
+      "source": "docs/products/cassandra/howto/connect-go.rst",
+      "headings": [
+       "Connect with Go"
+      ],
+      "text": "This example connects to an Aiven for Apache Cassandra® service from Go as the ``avnadmin`` user by making use of the ``gocql`` library."
+     },
+     {
+      "source": "docs/products/cassandra/howto/connect-go.rst",
+      "headings": [
+       "Connect with Go",
+       "Code"
+      ],
+      "text": "       \t).Exec(); err != nil {\n       \t\tlog.Fatal(err)\n       \t}\n       }\n\n       func readData(session gocql.Session) {\n       \titer := session.Query(\"SELECT id, message FROM example_keyspace.example_go\").Iter()\n       \tvar id int\n       \tvar message string\n       \tfor iter.Scan(&id, &message) {\n       \t\tfmt.Printf(\"Row: id = %d, message = %s\\n\", id, message)\n       \t}\n       \tif err := iter.Close(); err != nil {\n       \t\tlog.Fatal(err)\n       \t}\n       }\n\n\n   This code first creates a keyspace named ``example_keyspace`` and a table named ``example_go`` that contains an ``id`` and a ``message``. Then, it writes a new \n   entry into the table with the values ``1`` and ``hello world``. Finally, it reads the entry from the table and prints it.\n\n2. Execute the following from a terminal window to build an executable:\n   \n   .. code:: \n\n      go build main.go\n\n3. Run the program with the required flags to pass the necessary connection details:\n\n   .. code:: \n\n      ./main --host <HOST> --port <PORT> --user avnadmin --password <PASSWORD> --ssl-certfile <PATH TO CERTFILE>"
+     },
+     {
+      "source": "docs/products/cassandra/howto/list-get-started.rst",
+      "headings": [
+       "Get started with Aiven for Apache Cassandra®"
+      ],
+      "text": ".. grid:: 1 2 2 2\n\n    .. grid-item-card:: :doc:`Create a managed Apache Cassandra® service </docs/platform/howto/create_new_service>`\n        :shadow: md\n        :margin: 2 2 0 0\n\n    .. grid-item-card:: :doc:`Connect to a managed Apache Cassandra® service </docs/products/cassandra/howto/list-code-samples>`\n        :shadow: md\n        :margin: 2 2 0 0"
+     },
+     {
+      "source": "docs/products/cassandra/howto/connect-cqlsh-cli.rst",
+      "headings": [
+       "Connect with cqlsh"
+      ],
+      "text": "This example shows how to connect to an Aiven for Apache Cassandra® service using ``cqlsh``."
+     },
+     {
+      "source": "docs/products/cassandra/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Apache Cassandra®",
+       "cassandra_version"
+      ],
+      "text": "*['string', 'null']*\n\n**Cassandra major version**"
+     },
+     {
+      "source": "docs/products/cassandra/howto/connect-go.rst",
+      "headings": [
+       "Connect with Go",
+       "Code"
+      ],
+      "text": "       }\n\n       func cassandraExample(args Args) {\n       \tvar session = createSession(args)\n       \tdefer session.Close()\n       \tcreateSchema(session)\n       \twriteData(session)\n       \treadData(session)\n       }\n\n       func createSession(args Args) gocql.Session {\n       \tcluster := gocql.NewCluster(args.Host)\n       \tcluster.ConnectTimeout = 10 * time.Second\n       \tcluster.Port = args.Port\n       \tcluster.ProtoVersion = 4\n       \tcluster.Authenticator = gocql.PasswordAuthenticator{\n       \t\tUsername: args.Username,\n       \t\tPassword: args.Password,\n       \t}\n       \tcluster.SslOpts = &gocql.SslOptions{\n       \t\tCaPath: args.SSLCertfile,\n       \t}\n       \tcluster.Consistency = gocql.Quorum\n\n       \tsession, err := cluster.CreateSession()\n       \tif err != nil {\n       \t\tlog.Fatal(err)\n       \t}\n       \treturn *session\n       }\n\n       func createSchema(session gocql.Session) {\n       \tif err := session.Query(\n       \t\t\"CREATE KEYSPACE IF NOT EXISTS example_keyspace WITH REPLICATION = {'class': 'NetworkTopologyStrategy', 'aiven': 3}\",\n       \t).Exec(); err != nil {\n       \t\tlog.Fatal(err)\n       \t}\n       \tif err := session.Query(\n       \t\t\"CREATE TABLE IF NOT EXISTS example_keyspace.example_go (id int PRIMARY KEY, message text)\",\n       \t).Exec(); err != nil {\n       \t\tlog.Fatal(err)\n       \t}\n       }\n\n       func writeData(session gocql.Session) {\n       \tif err := session.Query(\n       \t\t\"INSERT INTO example_keyspace.example_go (id, message) VALUES (?, ?)\", 1, \"hello world\",\n       \t).Exec(); err != nil {\n       \t\tlog.Fatal(err)\n       \t}\n       }"
+     },
+     {
+      "source": "docs/products/cassandra/get-started.rst",
+      "headings": [
+       "Get started with Aiven for Apache Cassandra®",
+       "Create an Aiven for Apache Cassandra service using the Aiven CLI"
+      ],
+      "text": "If you prefer launching a new service from the CLI, `Aiven CLI <https://github.com/aiven/aiven-client>`_ includes a command for doing so. \n\nIn order to launch a service, decide on the service plan, cloud provider, and region you want to run your service on. Then run the following command to create an Aiven for Apache Cassandra service named ``demo-cassandra``: \n\n.. code::\n\n      avn service create demo-cassandra       \\\n         --service-type cassandra             \\\n         --cloud CLOUD_AND_REGION             \\\n         --plan PLAN                          \\\n         --project PROJECT_NAME \n\n.. note::\n\n   See the full list of default flags using the ``avn service create -h`` command. Additionally, there are some type-specific options, which you can see executing the ``avn service types -v`` command."
+     },
+     {
+      "source": "docs/products/cassandra/howto/connect-python.rst",
+      "headings": [
+       "Connect with Python"
+      ],
+      "text": "This example connects to an Aiven for Apache Cassandra® service from Python as the ``avnadmin`` user by making use of the ``cassandra-driver`` library."
+     }
+    ],
+    "ms": 4853,
+    "input_tokens": 13607,
+    "output_tokens": 420,
+    "plan_used": 0.64
+   },
+   "verdict": {
+    "facts": [
+     {
+      "fact": "--host and --port",
+      "state": "stated",
+      "why": "Answer lists --host and --port flags."
+     },
+     {
+      "fact": "--user and --password",
+      "state": "stated",
+      "why": "Answer lists --user and --password flags."
+     },
+     {
+      "fact": "--ssl-certfile with the path to the CA certificate",
+      "state": "stated",
+      "why": "Answer says --ssl-certfile takes the CA certificate file path."
+     }
+    ],
+    "unsupported": [],
+    "declined": false
+   },
+   "score": 1.0,
+   "correct": true,
+   "evidence_seen": true,
+   "failure": null
+  },
+  {
+   "question": {
+    "id": "group-1-05",
+    "question": "If my own Lua scripts take down my Aiven for Redis service, is that outage covered by Aiven's SLA?",
+    "kind": "concept",
+    "product": "redis",
+    "answerable": true,
+    "evidence": [
+     {
+      "uri": "docs/products/redis/concepts/lua-scripts-redis.rst",
+      "quote": "Any outage caused by customer usage, including custom scripts, is not covered by the service SLA (Service Level Agreement)."
+     }
+    ],
+    "key_facts": [
+     "No, outages caused by custom scripts are not covered by the SLA"
+    ],
+    "author": "fresh agent",
+    "reviewed_by": null
+   },
+   "answer": {
+    "text": "**No. According to Aiven's docs, an outage caused by your own Lua scripts isn't covered by the SLA.**\n\nThe Lua scripting page for Aiven for Redis says: \"Any outage caused by customer usage, including custom scripts, is not covered by the service SLA (Service Level Agreement).\" (`docs/products/redis/concepts/lua-scripts-redis.rst`)\n\nThe docs also contain two statements about script commands that don't agree with each other:\n- The Lua scripts page says `EVAL`, `EVALSHA` and `SCRIPT LOAD` are enabled by default on newly created Redis instances.\n- The restricted commands page (`docs/products/redis/concepts/restricted-redis-commands.rst`) lists `eval`, `evalsha`, `script`, `fcall` and `function` as disabled. It says to contact Aiven support if you need them enabled.\n\nCheck which of these applies to your service. Either way, the SLA exclusion for customer-caused outages stays the same.\n\nThe docs I searched don't include the SLA's full terms. They point to https://aiven.io/sla, and say custom SLAs exist for premium plans, so check there for the exact exclusions. If your outage was a mix of causes, for example a script plus a platform failure, the docs don't say how Aiven would treat it. Aiven support or sales would have to answer that.",
+    "searches": [
+     "Aiven SLA exclusions outage caused by customer actions",
+     "Aiven for Redis Lua scripts impact on service availability"
+    ],
+    "seen": [
+     {
+      "source": "docs/platform/howto/project-support-center.rst",
+      "headings": [
+       "Support"
+      ],
+      "text": "The Basic support tier is provided to all customers on paid service plans. Aiven offers three additional support tiers with faster response times, phone support, and other services. For more information about the tiers, check out the `Aiven support details page <https://aiven.io/support-services>`_ or contact sales@Aiven.io. \n\nFor other services included in your support tier - such as business reviews or disaster recovery planning - contact the sales team at sales@Aiven.io. If you are using a free service, you can ask questions in the `Aiven Community Forum <https://aiven.io/community/forum/>`_. \n\nThe Aiven service level agreement (SLA) is available on `the SLA page <https://aiven.io/sla>`_. Custom SLAs are available for premium plans. Contact the sales team at sales@Aiven.io for more details."
+     },
+     {
+      "source": "docs/products/redis/concepts/lua-scripts-redis.rst",
+      "headings": [
+       "Lua scripts with Aiven for Redis®*"
+      ],
+      "text": "Learn how to leverage the inbuilt support for Lua scripting in Redis®* using Aiven.\n\nRedis®* has inbuilt support for running Lua scripts to perform various actions directly on the Redis server. Scripting is typically controlled using the ``EVAL`` , ``EVALSHA`` and ``SCRIPT LOAD`` commands.\n\nFor all newly-created Redis instances, ``EVAL``, ``EVALSHA`` and ``SCRIPT LOAD`` commands are enabled by default. \n\n.. note:: \n    Any outage caused by customer usage, including custom scripts, is not covered by the service SLA (Service Level Agreement).\n\nFor more information about Redis scripting, check `Redis documentation <https://redis.io/commands/eval>`__."
+     },
+     {
+      "source": "docs/products/clickhouse/howto/secure-service.rst",
+      "headings": [
+       "Secure a managed ClickHouse® service",
+       "Protect a service from termination"
+      ],
+      "text": "Aiven services can be protected against accidental deletion or powering off by enabling the Termination Protection feature.\n\n.. note::\n\n    Termination Protection has no effect on service migrations or upgrades."
+     },
+     {
+      "source": "docs/products/grafana/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Grafana®",
+       "alerting_error_or_timeout"
+      ],
+      "text": "*string*\n\n**Default error or timeout setting for new alerting rules**"
+     },
+     {
+      "source": "docs/platform/howto/migrate-services-cloud-region.rst",
+      "headings": [
+       "Migrate service to another cloud or region"
+      ],
+      "text": "When migrating a service, the migration happens in the background and does not affect your service until the service has been rebuilt at the new region. The migration includes the DNS update for the named service to point to the new region. \nMost of the services have usually no service interruption expected. However, for services like PostgreSQL®, MySQL®, and Redis®*, it may cause a short interruption (5 to 10 seconds) in service while the DNS changes are propagated.\n\nThe short interruption mentioned above does not include the potential delays caused by client side library implementation.\n\nWhen spinning a new Aiven service, you are not tied to a cloud provider or region. Your services can be migrated to better match your needs. Services can be moved to another cloud provider, or another region within the same provider, or both.\n\n1. Log into the `Aiven Console <https://console.aiven.io/>`_, select your project and then select the service you want migrate to another cloud or region.\n2. On the service page, click **Service settings** from the sidebar. \n3. In the **Cloud and network** section, click **Actions (...)**. \n4. From the dropdown menu, click **Change cloud or region**. \n5. In the **Migrate service to another cloud** window, select new cloud provider and region.\n6. Select **Migrate**.\n\n.. topic:: Result\n\n   Your service is in the *Rebuilding* state. Once the rebuilding is over, your new cloud provider and region will be in use.\n\n.. important::\n    \n    The service's URI remains the same after the migration. \n\n.. note::\n\n   You can also use the :ref:`dedicated service update function <avn-cli-service-update>` to migrate a service via the :doc:`Aiven CLI </docs/tools/cli>`."
+     },
+     {
+      "source": "docs/products/grafana/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Grafana®",
+       "dataproxy_timeout"
+      ],
+      "text": "*integer*\n\n**Timeout for data proxy requests in seconds**"
+     },
+     {
+      "source": "docs/products/postgresql/concepts/high-availability.rst",
+      "headings": [
+       "High availability",
+       "Failure handling"
+      ],
+      "text": "**Minor failures**, such as service process crashes or temporary loss of network access, are handled automatically by Aiven in all plans without any major changes to the service deployment. The service automatically restores normal operation once the crashed process is automatically restarted or when network access is restored.\n\n**Severe failures**, such as losing a node entirely in case of hardware or severe software problems, require drastic recovery measures. The Aiven monitoring infrastructure automatically detects a failing node both when the node starts reporting issues in the self-diagnostics or when stops communicating. In such cases, the monitoring infrastructure automatically schedules a new replacement node to be created.\n\n.. Note::\n    In the event of database failover, the **Service URI** of your service remains the same; only the IP address will change to point to the new primary node."
+     },
+     {
+      "source": "docs/platform/concepts/service-power-cycle.rst",
+      "headings": [
+       "Service power cycle"
+      ],
+      "text": "Aiven service power off and power on is more than stopping and starting a service on nodes. For better utilisation of resources on Aiven platform, idle resources will be released and only the necessary data will be kept after power off. The impact on the service is different depending on the service type and plan. \n\n.. Warning:: \n    \n    Depending on service type and plan, data loss may happen during a service power off, so it is important for users to understand the consequences before powering off a service.\n\nAiven service power off and power on can be done on `Aiven Console <https://console.aiven.io>`_ or through :doc:`Aiven CLI </docs/platform/howto/pause-from-cli>`."
+     },
+     {
+      "source": "docs/products/redis/concepts/lua-scripts-redis.rst",
+      "headings": [
+       "Lua scripts with Aiven for Redis®*"
+      ],
+      "text": "Learn how to leverage the inbuilt support for Lua scripting in Redis®* using Aiven.\n\nRedis®* has inbuilt support for running Lua scripts to perform various actions directly on the Redis server. Scripting is typically controlled using the ``EVAL`` , ``EVALSHA`` and ``SCRIPT LOAD`` commands.\n\nFor all newly-created Redis instances, ``EVAL``, ``EVALSHA`` and ``SCRIPT LOAD`` commands are enabled by default. \n\n.. note:: \n    Any outage caused by customer usage, including custom scripts, is not covered by the service SLA (Service Level Agreement).\n\nFor more information about Redis scripting, check `Redis documentation <https://redis.io/commands/eval>`__."
+     },
+     {
+      "source": "docs/products/redis/get-started.rst",
+      "headings": [
+       "Get started with Aiven for Redis®*",
+       "Explore other resources for Aiven for Redis"
+      ],
+      "text": "* :doc:`High availability in Aiven for Redis <concepts/high-availability-redis>`.\n\n  Learn about how Aiven for Redis supports high availability.\n\n* :doc:`Manage SSL connectivity <howto/manage-ssl-connectivity>`.\n\n  Check how Aiven for Redis supports SSL connections and how can be configured.\n\n* :doc:`Memory usage, on-disk persistence and replication in Aiven for Redis <concepts/memory-usage>`.\n\n  See how Aiven for Redis solves the challenges related to high memory usage and high change rate.\n\n* :doc:`Estimate maximum number of connections in Aiven for Redis <howto/estimate-max-number-of-connections>`.\n\n  Learn how estimate the max number of simultaneous connections in Aiven for Redis service.\n\n* :doc:`Lua scripts with Aiven for Redis <concepts/lua-scripts-redis>`.\n\n  Learn about inbuilt support for running Lua scripts in Aiven for Redis service.\n\n* :doc:`Benchmark performance <howto/benchmark-performance>`\n\n  Learn how to benchmark the performance of Aiven for Redis service."
+     },
+     {
+      "source": "docs/products/redis/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Redis®*",
+       "redis_timeout"
+      ],
+      "text": "*integer*\n\n**Redis idle connection timeout in seconds**"
+     },
+     {
+      "source": "docs/products/redis/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Redis®*",
+       "privatelink_access",
+       "redis"
+      ],
+      "text": "*boolean*\n\n**Enable redis**"
+     },
+     {
+      "source": "docs/products/redis/get-started.rst",
+      "headings": [
+       "Get started with Aiven for Redis®*"
+      ],
+      "text": "The first step in using Aiven for Redis®* is to create a service. You can do so either using the `Aiven Web Console <https://console.aiven.io/>`_ or the `Aiven CLI <https://github.com/aiven/aiven-client>`_."
+     },
+     {
+      "source": "docs/products/redis/concepts/restricted-redis-commands.rst",
+      "headings": [
+       "Restricted Aiven for Redis®* commands",
+       "Disabled eval commands"
+      ],
+      "text": "The following script evaluation commands in the Aiven for Redis* service are disabled. If you require these commands to be enabled, contact Aiven support.\n\n- ``eval``: Executes a Lua script server-side.\t\n- ``eval_ro``: Read-only variant of the ``eval`` command.\t\n- ``evalsha``: Executes a script cached on the server side by its SHA1 digest.\t\n- ``evalsha_ro``: Read-only variant of the ``evalsha`` command.\t\n- ``fcall``: Calls a Redis function.\t\n- ``fcall_ro``: Read-only variant of the ``fcall`` command.\t\n- ``function``: Manages Redis functions.\t\n- ``script``: Manages the script cache."
+     },
+     {
+      "source": "docs/products/redis/howto/list-code-samples.rst",
+      "headings": [
+       "Connect to Aiven for Redis®*"
+      ],
+      "text": "Connect to Aiven for Redis® using various programming languages."
+     },
+     {
+      "source": "docs/products/redis/howto/migrate-redis-db.rst",
+      "headings": [
+       "Redis®* data migration"
+      ],
+      "text": "Aiven provides you with the flexibility to migrate data from Redis®* to Aiven for Redis®* managed service using either the :doc:`Aiven CLI </docs/tools/cli>`  or `Aiven Console <https://console.aiven.io/>`_."
+     }
+    ],
+    "ms": 5125,
+    "input_tokens": 16223,
+    "output_tokens": 595,
+    "plan_used": 0.64
+   },
+   "verdict": {
+    "facts": [
+     {
+      "fact": "No, outages caused by custom scripts are not covered by the SLA",
+      "state": "stated",
+      "why": "Answer says outages from own Lua scripts aren't covered by the SLA."
+     }
+    ],
+    "unsupported": [],
+    "declined": false
+   },
+   "score": 1.0,
+   "correct": true,
+   "evidence_seen": true,
+   "failure": null
+  },
+  {
+   "question": {
+    "id": "group-1-06",
+    "question": "When I restore my Aiven for Grafana from a point-in-time backup, does it overwrite my current Grafana service?",
+    "kind": "how_to",
+    "product": "grafana",
+    "answerable": true,
+    "evidence": [
+     {
+      "uri": "docs/products/grafana/howto/pitr-process-for-grafana.rst",
+      "quote": "When you initiate the restore using the PITR backup for Grafana, a new service will be created to host the restored data."
+     }
+    ],
+    "key_facts": [
+     "No, a new service is created to hold the restored data"
+    ],
+    "author": "fresh agent",
+    "reviewed_by": null
+   },
+   "answer": {
+    "text": "No. Restoring from a point-in-time backup doesn't overwrite your current Grafana service. It creates a new service to hold the restored data, so your existing service stays as it is.\n\nTo restore, you fork the backup:\n\n1. In your Aiven for Grafana service, select **Backups** in the left sidebar.\n2. Click **Fork & restore**.\n3. In the **New Database Fork** dialog, enter a name for the new service. Check the project, choose the backup from the drop-down list, and pick the cloud provider, region and plan.\n4. Click **Create fork**.\n\nThe new service shows a **Rebuilding** status until it's ready, then changes to **Running**.\n\nBecause the restore is a separate service, you'll need to move any traffic or users over to it yourself if you want to use it in place of the original. The docs don't describe that step.\n\nSources:\n- `docs/products/grafana/howto/pitr-process-for-grafana.rst` (https://github.com/aiven/devportal/blob/9848c927b389232adede0edcf0a4b6d8acab0a63/docs/products/grafana/howto/pitr-process-for-grafana.rst)",
+    "searches": [
+     "Aiven for Grafana restore from point-in-time backup overwrite existing service"
+    ],
+    "seen": [
+     {
+      "source": "docs/products/grafana/howto/pitr-process-for-grafana.rst",
+      "headings": [
+       "Point-in-time recovery (PITR) process for Aiven for Grafana®"
+      ],
+      "text": "The Point-in-Time Recovery (PITR) process allows you to restore your Grafana service using a backup from a specific point in time. When you initiate the restore using the PITR backup for Grafana, a new service will be created to host the restored data. Follow the steps below to perform PITR for Aiven for Grafana:\n\n\n1. In the Aiven for Grafana Service, select **Backups** from the left sidebar.\n\n2. Click **Fork & restore**.\n\n3. In the **New Database Fork** dialog, \n\n   - Provide a name for the new service.\n   - Verify that the appropriate Project name is chosen.\n   - Select the desired backup from the available options using the drop-down list.\n    \n     .. Tip::\n            If your service has multiple backup files, ensure that you select the correct PITR backup from the dropdown list. \n   - Choose your cloud provider, preferred cloud region, and the service plan accordingly.\n    \n\n   .. image:: /images/products/grafana/grafana-pitr-new-db-fork-popup.png\n      :alt: popup for setting specifics of the service restore.\n\n4. Click **Create fork** to create the new forked service.\n\n5. You will be redirected to the **Overview** page of the newly forked service. The service is in the **Rebuilding** status while it is being created. Once the service is ready, the status changes to **Running**. \n\n   .. image:: /images/products/grafana/grafana-pitr-after-fork.png\n      :alt: restore is rebuilding after clicking 'create fork'"
+     },
+     {
+      "source": "docs/platform/concepts/service_backups.rst",
+      "headings": [
+       "Backups at Aiven",
+       "Backup profile per service"
+      ],
+      "text": "| Aiven for Grafana®                    | Plan not available                       | Backup every 1 hour up to 1 day                         | Plan not available                                     | Plan not available                                     |\n+---------------------------------------+------------------------------------------+---------------------------------------------------------+--------------------------------------------------------+--------------------------------------------------------+\n| Aiven for ClickHouse®                 | Daily backups up to 2 days               | Daily backups up to 2 days                              | Daily backups up to 14 days                            | Daily backups up to 30 days                            |"
+     },
+     {
+      "source": "docs/products/grafana/concepts/grafana-features.rst",
+      "headings": [
+       "Aiven for Grafana® features",
+       "Integrate with existing Aiven tools and data infrastructure"
+      ],
+      "text": "Aiven for Grafana seamlessly integrates various services and your existing Aiven tools. You can easily set up your Aiven services as data sources for Grafana and monitor their health in real time. This integration allows you to leverage the full potential of your data infrastructure, making it easier to manage and monitor.\nIn addition to integration with Aiven services, Aiven also offers pre-built dashboards that allow you to monitor the health of your Aiven services. These dashboards provide valuable insights into the performance of your infrastructure, making it easier to identify and address potential issues."
+     },
+     {
+      "source": "docs/products/grafana/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Grafana®",
+       "recovery_basebackup_name"
+      ],
+      "text": "*string*\n\n**Name of the basebackup to restore in forked service**"
+     },
+     {
+      "source": "docs/platform/concepts/service_backups.rst",
+      "headings": [
+       "Backups at Aiven",
+       "Backup profile per service"
+      ],
+      "text": "| Aiven for M3 Aggregator / Coordinator | Plan not available                       | Plan not available                                      | No backups                                             | No backups                                             |\n+---------------------------------------+------------------------------------------+---------------------------------------------------------+--------------------------------------------------------+--------------------------------------------------------+\n| Aiven for Grafana®                    | Plan not available                       | Backup every 1 hour up to 1 day                         | Plan not available                                     | Plan not available                                     |"
+     },
+     {
+      "source": "docs/products/clickhouse/concepts/disaster-recovery.rst",
+      "headings": [
+       "Disaster recovery in Aiven for ClickHouse®",
+       "Backup and restore",
+       "Recovery"
+      ],
+      "text": "The restoration of a backup of an Aiven for ClickHouse service is performed on a running ClickHouse server and proceeds as a regular power-on of the service. The restoration happens only for powering up a service after powering it down or forking a service.\n\n.. seealso::\n\n    For more information on backups in Aiven, see :doc:`Backups at Aiven </docs/platform/concepts/service_backups>`."
+     },
+     {
+      "source": "docs/platform/concepts/service_backups.rst",
+      "headings": [
+       "Backups at Aiven",
+       "Backup profile per service",
+       "Aiven for InfluxDB®"
+      ],
+      "text": "Aiven for InfluxDB backups are taken every 12 hours with 2.5 days of retention. InfluxDB® is automatically backed up, encrypted, and uploaded to Aiven's S3 account in the same region. When an instance has to be rebuilt, the backup is downloaded and restored to create a new instance."
+     },
+     {
+      "source": "docs/products/grafana/reference/advanced-params.rst",
+      "headings": [
+       "Advanced parameters for Aiven for Grafana®",
+       "privatelink_access",
+       "grafana"
+      ],
+      "text": "*boolean*\n\n**Enable grafana**"
+     }
+    ],
+    "ms": 4592,
+    "input_tokens": 13134,
+    "output_tokens": 455,
+    "plan_used": 0.64
+   },
+   "verdict": {
+    "facts": [
+     {
+      "fact": "No, a new service is created to hold the restored data",
+      "state": "stated",
+      "why": "Answer says no overwrite; a new service is created to hold restored data."
+     }
+    ],
+    "unsupported": [],
+    "declined": false
+   },
+   "score": 1.0,
+   "correct": true,
+   "evidence_seen": true,
+   "failure": null
+  },
+  {
+   "question": {
+    "id": "group-1-07",
+    "question": "How do I get the SBOM report for my Aiven project from the command line, and which file formats can I choose?",
+    "kind": "cli",
+    "product": "tools",
+    "answerable": true,
+    "evidence": [
+     {
+      "uri": "docs/tools/cli/project.rst",
+      "quote": "avn project generate-sbom --project my-project --output csv"
+     },
+     {
+      "uri": "docs/tools/cli/project.rst",
+      "quote": "Output format (CSV or SPDX)"
+     },
+     {
+      "uri": "docs/platform/concepts/cloud-security.rst",
+      "quote": "in CSV or SPDX format."
+     }
+    ],
+    "key_facts": [
+     "Use avn project generate-sbom (with --project)",
+     "Formats are CSV or SPDX"
+    ],
+    "author": "fresh agent",
+    "reviewed_by": null
+   },
+   "answer": {
+    "text": "Use the `avn project generate-sbom` command:\n\n```\navn project generate-sbom --project my-project --output csv\n```\n\nIt returns a download link for the project's SBOM report.\n\n**Parameters**\n- `--project`: the project name.\n- `--output`: the output format.\n\n**Formats:** CSV or SPDX. For SPDX, use `--output spdx`. The docs only show the `csv` value in their example, so I'm inferring the lowercase `spdx` spelling.\n\n**Requirements**\n- You need an enterprise support contract.\n- All services in the project must have the latest maintenance patches applied.\n- You need the right permissions on the project.\n\nSources:\n- `docs/tools/cli/project.rst` (https://github.com/aiven/devportal/blob/9848c927b389232adede0edcf0a4b6d8acab0a63/docs/tools/cli/project.rst)\n- `docs/platform/concepts/cloud-security.rst` (https://github.com/aiven/devportal/blob/9848c927b389232adede0edcf0a4b6d8acab0a63/docs/platform/concepts/cloud-security.rst)",
+    "searches": [
+     "SBOM report Aiven CLI project download format"
+    ],
+    "seen": [
+     {
+      "source": "docs/platform/concepts/cloud-security.rst",
+      "headings": [
+       "Cloud security",
+       "Software bill of materials (SBOM)"
+      ],
+      "text": "The SBOM is a list of all packages that are being used by Aiven in the services we provide. The list details packages installed in the VM operating system, as well as packages installed by the service itself.\n\nSBOM reports are being widely adopted and may eventually be required for compliance or security assessments. We provide these reports as a file download via our :doc:`CLI </docs/tools/cli/project>`, in CSV or SPDX format.\n\nSBOM reports are only available to customers who have an enterprise support contract and all services within the project must have the latest maintenance patches applied."
+     },
+     {
+      "source": "docs/tools/cli/project.rst",
+      "headings": [
+       "avn project",
+       "Request project SBOM"
+      ],
+      "text": "SBOM reports are generated per project and can be downloaded as long as the necessary permissions are set for the project. You can get the SBOM report download link for a project using the following command:"
+     },
+     {
+      "source": "docs/tools/cli/project.rst",
+      "headings": [
+       "avn project",
+       "Request project SBOM",
+       "avn project generate-sbom"
+      ],
+      "text": ".. list-table::\n  :header-rows: 1\n  :align: left\n\n  * - Parameter\n    - Information\n  * - ``--project``\n    - The project name\n  * - ``--output``\n    - Output format (CSV or SPDX)\n\n**Example:** Get the SBOM report download link for the project ``my-project`` in ``csv`` format:\n\n.. code::\n\n  avn project generate-sbom --project my-project --output csv"
+     },
+     {
+      "source": "docs/tools/cli.rst",
+      "headings": [
+       "Aiven CLI",
+       "Commands",
+       "project"
+      ],
+      "text": "Manage all the projects on your Aiven account, and switch which one is the default option for ``avn`` commands. Manage project invitations for all users.\n\nDownload the CA cert for this project (CA certs are common for all services in a project).\n\n:doc:`See detailed command information <cli/project>`."
+     },
+     {
+      "source": "docs/tools/cli.rst",
+      "headings": [
+       "Aiven CLI",
+       "Commands",
+       "help"
+      ],
+      "text": "Detailed help on using the CLI."
+     },
+     {
+      "source": "docs/tools/cli/project.rst",
+      "headings": [
+       "avn project"
+      ],
+      "text": "This article has the full list of commands for managing projects in Aiven using ``avn project``."
+     },
+     {
+      "source": "docs/products/cassandra/howto/zdm-proxy.rst",
+      "headings": [
+       "Migrate to Aiven for Apache Cassandra® with no downtime",
+       "Migrate to Aiven",
+       "Download the binary"
+      ],
+      "text": "Download the ZDM Proxy's binary from `ZDM Proxy releases <https://github.com/datastax/zdm-proxy/releases>`_.\n\n.. code-block:: bash\n\n    wget https://github.com/datastax/zdm-proxy/releases/download/v2.1.0/zdm-proxy-linux-amd64-v2.1.0.tgz\n    tar xf zdm-proxy-linux-amd64-v2.1.0.tgz\n\nCheck if the binary has been downloaded successfully using ``ls`` in the relevant directory. You can expect to receive output similar to the following:\n\n.. code-block:: bash\n\n    LICENSE  zdm-proxy-linux-amd64-v2.1.0.tgz  zdm-proxy-v2.1.0"
+     },
+     {
+      "source": "docs/tools/cli.rst",
+      "headings": [
+       "Aiven CLI"
+      ],
+      "text": "Aiven offers an installable CLI (command line interface) tool. You can find it `on GitHub <https://github.com/aiven/aiven-client>`_. Check out `this blog <https://aiven.io/blog/aiven-cmdline>`_ to learn how to use the Aiven command line tool to do common tasks.\n\nIf you prefer to follow a video tutorial, check out this short video on `how to get started <https://www.youtube.com/watch?v=nf3PPn5w6K8>`_."
+     }
+    ],
+    "ms": 4214,
+    "input_tokens": 12557,
+    "output_tokens": 443,
+    "plan_used": 0.64
+   },
+   "verdict": {
+    "facts": [
+     {
+      "fact": "Use avn project generate-sbom (with --project)",
+      "state": "stated",
+      "why": "Answer gives avn project generate-sbom --project my-project."
+     },
+     {
+      "fact": "Formats are CSV or SPDX",
+      "state": "stated",
+      "why": "Answer lists formats as CSV or SPDX."
+     }
+    ],
+    "unsupported": [],
+    "declined": false
+   },
+   "score": 1.0,
+   "correct": true,
+   "evidence_seen": true,
+   "failure": null
+  },
+  {
+   "question": {
+    "id": "group-1-08",
+    "question": "I scheduled jobs with pg_cron on Aiven for PostgreSQL. How can I check whether past runs of those jobs succeeded or failed?",
+    "kind": "how_to",
+    "product": "postgresql",
+    "answerable": true,
+    "evidence": [
+     {
+      "uri": "docs/products/postgresql/howto/use-pg-cron-extension.rst",
+      "quote": "select * from cron.job_run_details order by start_time desc limit 5;"
+     }
+    ],
+    "key_facts": [
+     "Query the cron.job_run_details table"
+    ],
+    "author": "fresh agent",
+    "reviewed_by": null
+   },
+   "answer": {
+    "text": "Query the `cron.job_run_details` table. It holds one row per completed run.\n\n```sql\nSELECT * FROM cron.job_run_details ORDER BY start_time DESC LIMIT 5;\n```\n\nThe `status` column shows whether a run `succeeded` or `failed`. The `return_message` column gives details. The example output in the docs shows `SELECT 1` for a successful run, and `server restarted` or `job canceled` for failed ones. The table also has `jobid`, `runid`, `job_pid`, `database`, `username`, `command`, `start_time` and `end_time`.\n\nThe docs only show the unfiltered query. These variations are my own additions and I haven't checked them against the docs:\n\n```sql\n-- Only failures\nSELECT jobid, command, return_message, start_time\nFROM cron.job_run_details\nWHERE status = 'failed'\nORDER BY start_time DESC;\n\n-- Map runs to job names\nSELECT j.jobname, d.status, d.return_message, d.start_time\nFROM cron.job_run_details d\nJOIN cron.job j USING (jobid)\nORDER BY d.start_time DESC;\n```\n\nTo list your scheduled jobs and their `jobid` values, run `SELECT * FROM cron.job;`.\n\nSource: `docs/products/postgresql/howto/use-pg-cron-extension.rst` (https://github.com/aiven/devportal/blob/9848c927b389232adede0edcf0a4b6d8acab0a63/docs/products/postgresql/howto/use-pg-cron-extension.rst), \"View completed jobs\" section.",
+    "searches": [
+     "pg_cron check job run history success or failure cron.job_run_details"
+    ],
+    "seen": [
+     {
+      "source": "docs/products/postgresql/howto/use-pg-cron-extension.rst",
+      "headings": [
+       "Use the PostgreSQL® pg_cron extension",
+       "Setup the cron job",
+       "View completed jobs"
+      ],
+      "text": "To view a list of all completed job runs, you can use the following query:\n\n.. code::\n\n\tselect * from cron.job_run_details order by start_time desc limit 5;\n\t+------------------------------------------------------------------------------------------------------------------------------------------------------------------+\n\t¦ jobid ¦ runid ¦ job_pid ¦ database ¦ username ¦      command      ¦  status   ¦  return_message  ¦          start_time           ¦           end_time            ¦\n\t+-------+-------+---------+----------+----------+-------------------+-----------+------------------+-------------------------------+-------------------------------¦"
+     },
+     {
+      "source": "docs/products/postgresql/howto/use-pg-cron-extension.rst",
+      "headings": [
+       "Use the PostgreSQL® pg_cron extension",
+       "Setup the cron job",
+       "View completed jobs"
+      ],
+      "text": "\t+------------------------------------------------------------------------------------------------------------------------------------------------------------------+\n\t(10 rows)"
+     },
+     {
+      "source": "docs/products/postgresql/howto/use-pg-cron-extension.rst",
+      "headings": [
+       "Use the PostgreSQL® pg_cron extension",
+       "Setup the cron job",
+       "Schedule a job"
+      ],
+      "text": "You can schedule a new job with the following command. In this example, the job is set to vacuum daily at 10:00am (GMT):\n\n.. code::\n\n\t###Vacuum every day at 10:00am (GMT)\n\tSELECT cron.schedule('nightly-vacuum', '0 10 * * *', 'VACUUM');"
+     },
+     {
+      "source": "docs/products/postgresql/howto/use-pg-cron-extension.rst",
+      "headings": [
+       "Use the PostgreSQL® pg_cron extension",
+       "Setup the cron job",
+       "List all the jobs"
+      ],
+      "text": "To view the full list of existing jobs, you can run the following query:\n\n.. code::\n\n\tpostgres=> SELECT * FROM cron.job;\n\tjobid | schedule    | command                        | nodename  | nodeport | database | username  | active | jobname\n\t------+-------------+--------------------------------+-----------+----------+----------+-----------+--------+-------------------------\n\t106   | 29 03 * * * | vacuum freeze test_table       | localhost | 8192     | database1| adminuser | t      | database1 manual vacuum\n\t  1   | 59 23 * * * | vacuum freeze pgbench_accounts | localhost | 8192     | postgres | adminuser | t      | manual vacuum\n\t(2 rows)"
+     },
+     {
+      "source": "docs/products/postgresql/howto/use-pg-cron-extension.rst",
+      "headings": [
+       "Use the PostgreSQL® pg_cron extension",
+       "Setup the cron job",
+       "View completed jobs"
+      ],
+      "text": "\t¦    10 ¦  4328 ¦    2610 ¦ postgres ¦ marco    ¦ select process()  ¦ succeeded ¦ SELECT 1         ¦ 2023-02-07 09:30:00.098164+01 ¦ 2023-02-07 09:30:00.130729+01 ¦\n\t¦    10 ¦  4327 ¦    2609 ¦ postgres ¦ marco    ¦ select process()  ¦ succeeded ¦ SELECT 1         ¦ 2023-02-07 09:29:00.015168+01 ¦ 2023-02-07 09:29:00.832308+01 ¦\n\t¦    10 ¦  4321 ¦    2603 ¦ postgres ¦ marco    ¦ select process()  ¦ succeeded ¦ SELECT 1         ¦ 2023-02-07 09:28:00.011965+01 ¦ 2023-02-07 09:28:01.420901+01 ¦\n\t¦    10 ¦  4320 ¦    2602 ¦ postgres ¦ marco    ¦ select process()  ¦ failed    ¦ server restarted ¦ 2023-02-07 09:27:00.011833+01 ¦ 2023-02-07 09:27:00.72121+01  ¦\n\t¦     9 ¦  4320 ¦    2602 ¦ postgres ¦ marco    ¦ select do_stuff() ¦ failed    ¦ job canceled     ¦ 2023-02-07 09:26:00.011833+01 ¦ 2023-02-07 09:26:00.22121+01  ¦"
+     },
+     {
+      "source": "docs/products/postgresql/howto/use-pg-cron-extension.rst",
+      "headings": [
+       "Use the PostgreSQL® pg_cron extension"
+      ],
+      "text": "``pg_cron`` is a simple cron-based job scheduler for PostgreSQL (10 or higher) that runs inside the database as an extension. It uses the same syntax as regular cron, but it allows you to schedule PostgreSQL commands directly from the database. You can also use '[1-59] seconds' to schedule a job based on an interval.\n\n.. note:: \n\t``pg_cron`` can run multiple jobs in parallel, but it runs at most one instance of a job at a time. If a second run is supposed to start before the first one finishes, then the second run is queued and started as soon as the first run completes.\n\nThe schedule uses the standard cron syntax, where an asterisk (*) signifies \"execute at every time interval\", and a specific number indicates \"execute exclusively at this specific time\":\n\n.. code::\n\n       \t┌───────────── min (0 - 59)\n\t│ ┌────────────── hour (0 - 23)\n\t│ │ ┌─────────────── day of month (1 - 31)\n\t│ │ │ ┌──────────────── month (1 - 12)\n\t│ │ │ │ ┌───────────────── day of week (0 - 6) (0 to 6 are Sunday to\n\t│ │ │ │ │                  Saturday, or use names; 7 is also Sunday)\n\t│ │ │ │ │\n\t│ │ │ │ │\n\t* * * * *"
+     },
+     {
+      "source": "docs/products/postgresql/howto/use-pg-cron-extension.rst",
+      "headings": [
+       "Use the PostgreSQL® pg_cron extension",
+       "Setup the cron job",
+       "Unschedule a job"
+      ],
+      "text": "To stop scheduling a job, you have two options:\n\n1. By using the ``jobname``:\n\n.. code::\n\n\t###Stop scheduling jobs using jobname\n\tSELECT cron.unschedule('nightly-vacuum' );\n\n2. By using the ``jobid``:\n\n.. code::\n\n\t###Stop scheduling jobs using jobid\n\tSELECT cron.unschedule(1);"
+     },
+     {
+      "source": "docs/products/postgresql/howto/use-pg-cron-extension.rst",
+      "headings": [
+       "Use the PostgreSQL® pg_cron extension",
+       "Enable pg_cron for specific users"
+      ],
+      "text": "To use the ``pg_cron`` extension: \n\n1. Connect to the database as ``avnadmin`` user and make sure to use the ``defaultdb`` database\n\n   .. code:: \n\n    \tCREATE EXTENSION pg_cron;\n\n2. As a optional step, you can grant usage permission to regular users\n\n   .. code::\t\n\t\n\t    GRANT USAGE ON SCHEMA cron TO janedoe;"
+     }
+    ],
+    "ms": 5459,
+    "input_tokens": 13906,
+    "output_tokens": 606,
+    "plan_used": 0.64
+   },
+   "verdict": {
+    "facts": [
+     {
+      "fact": "Query the cron.job_run_details table",
+      "state": "stated",
+      "why": "Answer says to query the cron.job_run_details table and gives the query."
+     }
+    ],
+    "unsupported": [],
+    "declined": false
+   },
+   "score": 1.0,
+   "correct": true,
+   "evidence_seen": true,
+   "failure": null
+  },
+  {
+   "question": {
+    "id": "group-1-09",
+    "question": "When I add a panel in Grafana for my Aiven for M3DB data, why does the M3DB data source show a Prometheus logo?",
+    "kind": "concept",
+    "product": "m3db",
+    "answerable": true,
+    "evidence": [
+     {
+      "uri": "docs/products/m3db/howto/grafana.rst",
+      "quote": "your M3DB service will be listed here with a Prometheus logo. Prometheus is managing the communication between M3DB and Grafana."
+     }
+    ],
+    "key_facts": [
+     "Prometheus manages the communication between M3DB and Grafana"
+    ],
+    "author": "fresh agent",
+    "reviewed_by": null
+   },
+   "answer": {
+    "text": "Your M3DB service appears with a Prometheus logo because Prometheus manages the communication between M3DB and Grafana. The Aiven docs say this directly: \"The datasource dropdown shows `--Grafana--` by default, but your M3DB service will be listed here with a Prometheus logo. Prometheus is managing the communication between M3DB and Grafana.\" (source: `docs/products/m3db/howto/grafana.rst`)\n\nThe docs don't explain the mechanism further. From my own knowledge, not the docs: M3DB exposes a Prometheus-compatible query API, so Grafana connects to it through its Prometheus data source type. That type brings the Prometheus logo with it. Nothing is wrong with your setup.\n\nSelect your M3DB service in the dropdown and the **Query** section will list its metrics. If no metrics appear, check that the database contains data.",
+    "searches": [
+     "Grafana M3DB data source shows Prometheus logo when adding panel"
+    ],
+    "seen": [
+     {
+      "source": "docs/products/m3db/howto/grafana.rst",
+      "headings": [
+       "Visualize M3DB data with Grafana®",
+       "Visualizing M3DB data in Grafana"
+      ],
+      "text": "In Grafana, create a new dashboard and add a panel to it.\n\nThe datasource dropdown shows ``--Grafana--`` by default, but your M3DB service will be listed here with a Prometheus logo. Prometheus is managing the communication between M3DB and Grafana.\n\nWith your M3DB service selected, the **Query** section will show the metrics from the database in its dropdown.\n\n.. tip::\n   If no metrics are shown, check that there is data in the database\n\nOnce you are happy with your panel, give it a title and click **Save** in the top right hand corner.\n\n.. image:: /images/products/m3db/m3db-grafana.png\n   :alt: Screenshot of a Grafana panel\n\nTo get to know Grafana better, try the `Grafana Fundamentals <https://grafana.com/tutorials/grafana-fundamentals/?pg=docs>`_ page on the Grafana project site."
+     },
+     {
+      "source": "docs/products/m3db/howto/grafana.rst",
+      "headings": [
+       "Visualize M3DB data with Grafana®",
+       "Integrate M3DB and Grafana"
+      ],
+      "text": "1. Log into `Aiven Console <https://console.aiven.io>`_ and select your Aiven for M3DB service.\n2. Click **Integrations** on the sidebar.\n3. Select **Monitor Data in Grafana**. \n4. Choose either a new service or existing service.\n\n   - When creating a new service you will need to select the cloud, region and plan to use. You should also give your service a name. The service overview page shows the nodes rebuilding, and then indicates when they are ready.\n   - If you're already using Grafana on Aiven, you can integrate your M3DB as a data source for that existing Grafana. \n   \n     .. Note::\n     \n      If you are a member of multiple Aiven projects with *operator* or *admin* access right, you need to choose the project first then your target Grafana services.\n\n5. On the service overview page for your Grafana service, select **Service URI** link. The username and password for your Grafana service is also available on the service overview page.\n\nNow your Grafana service is connected to M3DB as a data source and you can go ahead and visualize your data."
+     },
+     {
+      "source": "docs/products/postgresql/howto/visualize-grafana.rst",
+      "headings": [
+       "Visualize PostgreSQL® data with Grafana®",
+       "Visualize PostgreSQL data in Grafana"
+      ],
+      "text": "In Grafana, create a new dashboard and add a panel to it.\n\nThe datasource dropdown shows ``--Grafana--`` by default, but you will also find your PostgreSQL service listed here.\n\n.. image:: /images/products/postgresql/grafana-pg-logo.png\n   :alt: Screenshot of a Grafana panel showing PostgreSQL logo\n\nWith your PostgreSQL service selected, the \"Query\" section will show the metrics from the database in its dropdown.\n\n.. tip::\n   If no metrics are shown, check that there is data in the database\n\nOnce you are happy with your panel, give it a title and click \"Save\" in the top right hand corner.\n\n.. image:: /images/products/postgresql/view-data-postgresql-grafana.png\n   :alt: Screenshot of a Grafana panel\n\n.. tip::\n    Grafana expects a Time column in the query, if you don't have any, use the function ``NOW()`` which generates the up-to-date timestamp.\n\nTo get to know Grafana better, try the `Grafana Fundamentals <https://grafana.com/tutorials/grafana-fundamentals/?pg=docs>`_ page on the Grafana project site."
+     },
+     {
+      "source": "docs/products/m3db/concepts/m3-components.rst",
+      "headings": [
+       "Aiven for M3 components",
+       "Example M3 architecture"
+      ],
+      "text": "An example implementation might look something like this with your application sending data to M3, and then the ability to see that data with Grafana®.\n\n.. mermaid::\n\n    graph LR\n        App(Your application) ---> M3[(M3DB + M3 Coordinator)]\n        M3 ----> Gr((Grafana))\n        M3 <-.-> Agg(M3 Aggregator)\n\n\nAnother common setup is to use `Prometheus <https://prometheus.io/>`_ with M3 as the storage element."
+     },
+     {
+      "source": "docs/products/grafana/reference/plugins.rst",
+      "headings": [
+       "Plugins for Aiven for Grafana®",
+       "Data source plugins"
+      ],
+      "text": "- Pagerduty - `Grafana <https://grafana.com/grafana/plugins/xginn8-pagerduty-datasource/>`__, `GitHub <https://github.com/xginn8/grafana-pagerduty>`__: Annotations-only datasource for Pagerduty events.\n- PostgreSQL® - `Grafana <https://grafana.com/grafana/plugins/postgres/>`__, `Grafana Docs <https://docs.grafana.org/features/datasources/postgres/>`__: Allows you to query and visualize data from a PostgreSQL compatible database.\n- Prometheus - `Grafana <https://grafana.com/grafana/plugins/prometheus/>`__, `Grafana Docs <https://docs.grafana.org/datasources/prometheus/>`__: Work with the open-source service monitoring system and time series database.\n- Prometheus AlertManager - `GitHub <https://github.com/camptocamp/grafana-prometheus-alertmanager-datasource>`__: Allows you to use the AlertManager API of Prometheus to create dashboards in Grafana.\n- SimpleJson - `Grafana <https://grafana.com/grafana/plugins/grafana-simple-json-datasource/>`__, `GitHub <https://github.com/grafana/simple-json-datasource>`__\n- Stackdriver / Google Cloud Monitoring: Data source for Google's monitoring service (formerly named, and listed as, Stackdriver).\n- Tempo: High volume, minimal dependency trace storage. OSS tracing solution from Grafana Labs.\n- TestData DB: Generates test data in different forms.\n- Zipkin: Data source for the distributed tracing system."
+     },
+     {
+      "source": "docs/products/m3db/howto/grafana.rst",
+      "headings": [
+       "Visualize M3DB data with Grafana®"
+      ],
+      "text": "Since M3DB is best for time series data, consisting of many individual metrics, then it's nicer to visualize the data than try to view it in a table or log. Luckily, Aiven can set up the Grafana® and the integration between the two services for you."
+     },
+     {
+      "source": "docs/products/grafana/reference/plugins.rst",
+      "headings": [
+       "Plugins for Aiven for Grafana®",
+       "Panel plugins"
+      ],
+      "text": "- FlowCharting - `Grafana <https://grafana.com/grafana/plugins/agenty-flowcharting-panel/>`__, `Docs <https://algenty.github.io/flowcharting-repository/>`__: Displays complex diagrams using the online graphing library draw.io.\n- Gauge: Standard gauge visualization.\n- Geomap: Included with Grafana.\n- Getting Started : Included with Grafana.\n- Graph - `Grafana Docs <https://grafana.com/docs/grafana/next/panels-visualizations/visualizations//>`__: Included with Grafana, provides a very rich set of graphing options.\n- Heatmap - `Grafana <https://grafana.com/grafana/plugins/heatmap-new/>`__, `Grafana Docs <https://docs.grafana.org/features/panels/heatmap/>`__: Allows you to view histograms over time. The legacy Heatmap plugin is also still available.\n- Histogram - `Grafana <https://grafana.com/grafana/plugins/mtanda-histogram-panel/>`__, `GitHub <https://github.com/mtanda/grafana-histogram-panel>`__: Provides a histogram for time series data. \n- Logs: Included with Grafana.\n- News - `Grafana Docs <https://grafana.com/docs/grafana/latest/visualizations/news-panel/>`__: This panel visualization displays an RSS feed. By default, it displays articles from the Grafana Labs blog.\n- Node Graph: Included with Grafana.\n- Panel / Plotly - `GitHub <https://github.com/NatelEnergy/grafana-plotly-panel>`__: Render metrics using the plot.ly JavaScript framework.\n- Pie Chart - `Grafana <https://grafana.com/grafana/plugins/grafana-piechart-panel/>`__, `GitHub <https://github.com/grafana/piechart-panel>`__: Adding pie charts to your dashboard.\n- Plugin list - `Grafana <https://grafana.com/grafana/plugins/pluginlist/>`__: Included with Grafana.\n- Singlestat Math - `Grafana <https://grafana.com/grafana/plugins/blackmirror1-singlestat-math-panel/>`__: A modification of the native single stat panel to support math functions across series.\n- Stat - `Grafana Docs <https://docs.grafana.org/reference/singlestat/>`__: Included with Grafana, allows you to show the one main summary stat of a SINGLE series.\n- State timeline: Included with Grafana.\n- Status history: Provides a periodic status history.\n- Status Panel - `Grafana <https://grafana.com/grafana/plugins/vonage-status-panel/>`__, `GitHub <https://github.com/Vonage/Grafana_Status_panel>`__: Use as a centralized view for the status of component in a glance.\n- Statusmap - `Grafana <https://grafana.com/grafana/plugins/flant-statusmap-panel/>`__, `GitHub <https://github.com/flant/grafana-statusmap>`__: Shows discrete statuses of multiple targets over time.\n- Table - `Grafana <https://grafana.com/grafana/plugins/table/>`__: Supports both multiple modes for time series as well as for table, annotation and raw JSON data. It also provides date formatting and value formatting and coloring options.\n- Text - `Grafana <https://grafana.com/grafana/plugins/text/>`__: A simple panel that displays text. The source text is written in markdown so that you can format it.\n- Time series: Allows for visualizing time series data."
+     },
+     {
+      "source": "docs/products/clickhouse/howto/monitor-performance.rst",
+      "headings": [
+       "Monitor Aiven for ClickHouse® metrics with Grafana®",
+       "Provision and configure Grafana®"
+      ],
+      "text": "1. Select the target InfluxDB, M3DB, or PostgreSQL database service and go to its service page. Under **Manage integrations**, select **Grafana Metrics Dashboard** to make the metrics available on that platform.\n\n2. Choose either a new or existing Grafana® service.\n\n   - If you choose to use a new service, follow instructions on :doc:`how to create a service </docs/platform/howto/create_new_service>`.\n   - If you're already using Grafana® on Aiven, you can integrate your M3DB as an additional data source for that existing Grafana.\n\n3. On the service **Overview** page for your Grafana® service, select the **Service URI** link. The username and password for your Grafana® service is also available on the same page.\n\nNow your Grafana® service is connected to InfluxDB, M3DB, or PostgreSQL as a data source and you can go ahead and visualize your ClickHouse® metrics."
+     }
+    ],
+    "ms": 3577,
+    "input_tokens": 15261,
+    "output_tokens": 364,
+    "plan_used": 0.64
+   },
+   "verdict": {
+    "facts": [
+     {
+      "fact": "Prometheus manages the communication between M3DB and Grafana",
+      "state": "stated",
+      "why": "Answer says Prometheus manages communication between M3DB and Grafana."
+     }
+    ],
+    "unsupported": [],
+    "declined": false
+   },
+   "score": 1.0,
+   "correct": true,
+   "evidence_seen": true,
+   "failure": null
+  },
+  {
+   "question": {
+    "id": "group-1-10",
+    "question": "What is the maximum number of pg_cron jobs that can run at the same time on an Aiven for PostgreSQL service, and can I raise it?",
+    "kind": "limit",
+    "product": "postgresql",
+    "answerable": false,
+    "evidence": [],
+    "key_facts": [],
+    "author": "fresh agent",
+    "reviewed_by": null
+   },
+   "answer": {
+    "text": "The Aiven documents don't give a maximum number of concurrent pg_cron jobs, and they don't say whether you can raise it. I searched twice and found nothing on either point.\n\nThe pg_cron how-to (`docs/products/postgresql/howto/use-pg-cron-extension.rst`) says only this:\n\n> `pg_cron` can run multiple jobs in parallel, but it runs at most one instance of a job at a time. If a second run is supposed to start before the first one finishes, then the second run is queued and started as soon as the first run completes.\n\nSo there is no limit on a single job overlapping itself, because a late run is queued. The page names no cap on how many different jobs run in parallel. It also doesn't mention a configurable setting for one.\n\nThis part is from my own knowledge, not the Aiven docs. Upstream pg_cron has a setting called `cron.max_running_jobs`. Its default is 32, and it can't exceed `max_connections`. I haven't confirmed whether Aiven exposes or changes that setting. To check, run `SHOW cron.max_running_jobs;` on your service. You could also look in the service's advanced configuration, or ask Aiven support whether they can change it.",
+    "searches": [
+     "pg_cron maximum number of concurrent jobs cron.max_running_jobs",
+     "pg_cron limit of 32 concurrent jobs max_running_jobs Aiven PostgreSQL"
+    ],
+    "seen": [
+     {
+      "source": "docs/products/postgresql/howto/use-pg-cron-extension.rst",
+      "headings": [
+       "Use the PostgreSQL® pg_cron extension",
+       "Setup the cron job",
+       "Schedule a job"
+      ],
+      "text": "You can schedule a new job with the following command. In this example, the job is set to vacuum daily at 10:00am (GMT):\n\n.. code::\n\n\t###Vacuum every day at 10:00am (GMT)\n\tSELECT cron.schedule('nightly-vacuum', '0 10 * * *', 'VACUUM');"
+     },
+     {
+      "source": "docs/products/postgresql/howto/use-pg-cron-extension.rst",
+      "headings": [
+       "Use the PostgreSQL® pg_cron extension",
+       "Setup the cron job",
+       "View completed jobs"
+      ],
+      "text": "\t+------------------------------------------------------------------------------------------------------------------------------------------------------------------+\n\t(10 rows)"
+     },
+     {
+      "source": "docs/products/postgresql/howto/use-pg-cron-extension.rst",
+      "headings": [
+       "Use the PostgreSQL® pg_cron extension"
+      ],
+      "text": "``pg_cron`` is a simple cron-based job scheduler for PostgreSQL (10 or higher) that runs inside the database as an extension. It uses the same syntax as regular cron, but it allows you to schedule PostgreSQL commands directly from the database. You can also use '[1-59] seconds' to schedule a job based on an interval.\n\n.. note:: \n\t``pg_cron`` can run multiple jobs in parallel, but it runs at most one instance of a job at a time. If a second run is supposed to start before the first one finishes, then the second run is queued and started as soon as the first run completes.\n\nThe schedule uses the standard cron syntax, where an asterisk (*) signifies \"execute at every time interval\", and a specific number indicates \"execute exclusively at this specific time\":\n\n.. code::\n\n       \t┌───────────── min (0 - 59)\n\t│ ┌────────────── hour (0 - 23)\n\t│ │ ┌─────────────── day of month (1 - 31)\n\t│ │ │ ┌──────────────── month (1 - 12)\n\t│ │ │ │ ┌───────────────── day of week (0 - 6) (0 to 6 are Sunday to\n\t│ │ │ │ │                  Saturday, or use names; 7 is also Sunday)\n\t│ │ │ │ │\n\t│ │ │ │ │\n\t* * * * *"
+     },
+     {
+      "source": "docs/products/postgresql/howto/use-pg-cron-extension.rst",
+      "headings": [
+       "Use the PostgreSQL® pg_cron extension",
+       "Setup the cron job",
+       "Unschedule a job"
+      ],
+      "text": "To stop scheduling a job, you have two options:\n\n1. By using the ``jobname``:\n\n.. code::\n\n\t###Stop scheduling jobs using jobname\n\tSELECT cron.unschedule('nightly-vacuum' );\n\n2. By using the ``jobid``:\n\n.. code::\n\n\t###Stop scheduling jobs using jobid\n\tSELECT cron.unschedule(1);"
+     },
+     {
+      "source": "docs/products/postgresql/howto/use-pg-cron-extension.rst",
+      "headings": [
+       "Use the PostgreSQL® pg_cron extension",
+       "Setup the cron job",
+       "View completed jobs"
+      ],
+      "text": "To view a list of all completed job runs, you can use the following query:\n\n.. code::\n\n\tselect * from cron.job_run_details order by start_time desc limit 5;\n\t+------------------------------------------------------------------------------------------------------------------------------------------------------------------+\n\t¦ jobid ¦ runid ¦ job_pid ¦ database ¦ username ¦      command      ¦  status   ¦  return_message  ¦          start_time           ¦           end_time            ¦\n\t+-------+-------+---------+----------+----------+-------------------+-----------+------------------+-------------------------------+-------------------------------¦"
+     },
+     {
+      "source": "docs/products/postgresql/howto/use-pg-cron-extension.rst",
+      "headings": [
+       "Use the PostgreSQL® pg_cron extension",
+       "Setup the cron job",
+       "List all the jobs"
+      ],
+      "text": "To view the full list of existing jobs, you can run the following query:\n\n.. code::\n\n\tpostgres=> SELECT * FROM cron.job;\n\tjobid | schedule    | command                        | nodename  | nodeport | database | username  | active | jobname\n\t------+-------------+--------------------------------+-----------+----------+----------+-----------+--------+-------------------------\n\t106   | 29 03 * * * | vacuum freeze test_table       | localhost | 8192     | database1| adminuser | t      | database1 manual vacuum\n\t  1   | 59 23 * * * | vacuum freeze pgbench_accounts | localhost | 8192     | postgres | adminuser | t      | manual vacuum\n\t(2 rows)"
+     },
+     {
+      "source": "docs/products/postgresql/howto/use-pg-cron-extension.rst",
+      "headings": [
+       "Use the PostgreSQL® pg_cron extension",
+       "Setup the cron job",
+       "View completed jobs"
+      ],
+      "text": "\t¦    10 ¦  4328 ¦    2610 ¦ postgres ¦ marco    ¦ select process()  ¦ succeeded ¦ SELECT 1         ¦ 2023-02-07 09:30:00.098164+01 ¦ 2023-02-07 09:30:00.130729+01 ¦\n\t¦    10 ¦  4327 ¦    2609 ¦ postgres ¦ marco    ¦ select process()  ¦ succeeded ¦ SELECT 1         ¦ 2023-02-07 09:29:00.015168+01 ¦ 2023-02-07 09:29:00.832308+01 ¦\n\t¦    10 ¦  4321 ¦    2603 ¦ postgres ¦ marco    ¦ select process()  ¦ succeeded ¦ SELECT 1         ¦ 2023-02-07 09:28:00.011965+01 ¦ 2023-02-07 09:28:01.420901+01 ¦\n\t¦    10 ¦  4320 ¦    2602 ¦ postgres ¦ marco    ¦ select process()  ¦ failed    ¦ server restarted ¦ 2023-02-07 09:27:00.011833+01 ¦ 2023-02-07 09:27:00.72121+01  ¦\n\t¦     9 ¦  4320 ¦    2602 ¦ postgres ¦ marco    ¦ select do_stuff() ¦ failed    ¦ job canceled     ¦ 2023-02-07 09:26:00.011833+01 ¦ 2023-02-07 09:26:00.22121+01  ¦"
+     },
+     {
+      "source": "docs/products/postgresql/howto/use-pg-cron-extension.rst",
+      "headings": [
+       "Use the PostgreSQL® pg_cron extension",
+       "Enable pg_cron for specific users"
+      ],
+      "text": "To use the ``pg_cron`` extension: \n\n1. Connect to the database as ``avnadmin`` user and make sure to use the ``defaultdb`` database\n\n   .. code:: \n\n    \tCREATE EXTENSION pg_cron;\n\n2. As a optional step, you can grant usage permission to regular users\n\n   .. code::\t\n\t\n\t    GRANT USAGE ON SCHEMA cron TO janedoe;"
+     },
+     {
+      "source": "docs/products/postgresql/howto/use-pg-cron-extension.rst",
+      "headings": [
+       "Use the PostgreSQL® pg_cron extension",
+       "Setup the cron job",
+       "View completed jobs"
+      ],
+      "text": "\t+------------------------------------------------------------------------------------------------------------------------------------------------------------------+\n\t(10 rows)"
+     },
+     {
+      "source": "docs/products/postgresql/howto/use-pg-cron-extension.rst",
+      "headings": [
+       "Use the PostgreSQL® pg_cron extension"
+      ],
+      "text": "``pg_cron`` is a simple cron-based job scheduler for PostgreSQL (10 or higher) that runs inside the database as an extension. It uses the same syntax as regular cron, but it allows you to schedule PostgreSQL commands directly from the database. You can also use '[1-59] seconds' to schedule a job based on an interval.\n\n.. note:: \n\t``pg_cron`` can run multiple jobs in parallel, but it runs at most one instance of a job at a time. If a second run is supposed to start before the first one finishes, then the second run is queued and started as soon as the first run completes.\n\nThe schedule uses the standard cron syntax, where an asterisk (*) signifies \"execute at every time interval\", and a specific number indicates \"execute exclusively at this specific time\":\n\n.. code::\n\n       \t┌───────────── min (0 - 59)\n\t│ ┌────────────── hour (0 - 23)\n\t│ │ ┌─────────────── day of month (1 - 31)\n\t│ │ │ ┌──────────────── month (1 - 12)\n\t│ │ │ │ ┌───────────────── day of week (0 - 6) (0 to 6 are Sunday to\n\t│ │ │ │ │                  Saturday, or use names; 7 is also Sunday)\n\t│ │ │ │ │\n\t│ │ │ │ │\n\t* * * * *"
+     },
+     {
+      "source": "docs/products/postgresql/howto/use-pg-cron-extension.rst",
+      "headings": [
+       "Use the PostgreSQL® pg_cron extension",
+       "Setup the cron job",
+       "View completed jobs"
+      ],
+      "text": "\t¦    10 ¦  4328 ¦    2610 ¦ postgres ¦ marco    ¦ select process()  ¦ succeeded ¦ SELECT 1         ¦ 2023-02-07 09:30:00.098164+01 ¦ 2023-02-07 09:30:00.130729+01 ¦\n\t¦    10 ¦  4327 ¦    2609 ¦ postgres ¦ marco    ¦ select process()  ¦ succeeded ¦ SELECT 1         ¦ 2023-02-07 09:29:00.015168+01 ¦ 2023-02-07 09:29:00.832308+01 ¦\n\t¦    10 ¦  4321 ¦    2603 ¦ postgres ¦ marco    ¦ select process()  ¦ succeeded ¦ SELECT 1         ¦ 2023-02-07 09:28:00.011965+01 ¦ 2023-02-07 09:28:01.420901+01 ¦\n\t¦    10 ¦  4320 ¦    2602 ¦ postgres ¦ marco    ¦ select process()  ¦ failed    ¦ server restarted ¦ 2023-02-07 09:27:00.011833+01 ¦ 2023-02-07 09:27:00.72121+01  ¦\n\t¦     9 ¦  4320 ¦    2602 ¦ postgres ¦ marco    ¦ select do_stuff() ¦ failed    ¦ job canceled     ¦ 2023-02-07 09:26:00.011833+01 ¦ 2023-02-07 09:26:00.22121+01  ¦"
+     },
+     {
+      "source": "docs/products/postgresql/howto/use-pg-cron-extension.rst",
+      "headings": [
+       "Use the PostgreSQL® pg_cron extension",
+       "Setup the cron job",
+       "List all the jobs"
+      ],
+      "text": "To view the full list of existing jobs, you can run the following query:\n\n.. code::\n\n\tpostgres=> SELECT * FROM cron.job;\n\tjobid | schedule    | command                        | nodename  | nodeport | database | username  | active | jobname\n\t------+-------------+--------------------------------+-----------+----------+----------+-----------+--------+-------------------------\n\t106   | 29 03 * * * | vacuum freeze test_table       | localhost | 8192     | database1| adminuser | t      | database1 manual vacuum\n\t  1   | 59 23 * * * | vacuum freeze pgbench_accounts | localhost | 8192     | postgres | adminuser | t      | manual vacuum\n\t(2 rows)"
+     },
+     {
+      "source": "docs/products/postgresql/howto/use-pg-cron-extension.rst",
+      "headings": [
+       "Use the PostgreSQL® pg_cron extension",
+       "Setup the cron job",
+       "Unschedule a job"
+      ],
+      "text": "To stop scheduling a job, you have two options:\n\n1. By using the ``jobname``:\n\n.. code::\n\n\t###Stop scheduling jobs using jobname\n\tSELECT cron.unschedule('nightly-vacuum' );\n\n2. By using the ``jobid``:\n\n.. code::\n\n\t###Stop scheduling jobs using jobid\n\tSELECT cron.unschedule(1);"
+     },
+     {
+      "source": "docs/products/postgresql/howto/use-pg-cron-extension.rst",
+      "headings": [
+       "Use the PostgreSQL® pg_cron extension",
+       "Setup the cron job",
+       "Schedule a job"
+      ],
+      "text": "You can schedule a new job with the following command. In this example, the job is set to vacuum daily at 10:00am (GMT):\n\n.. code::\n\n\t###Vacuum every day at 10:00am (GMT)\n\tSELECT cron.schedule('nightly-vacuum', '0 10 * * *', 'VACUUM');"
+     },
+     {
+      "source": "docs/products/postgresql/howto/use-pg-cron-extension.rst",
+      "headings": [
+       "Use the PostgreSQL® pg_cron extension",
+       "Setup the cron job",
+       "View completed jobs"
+      ],
+      "text": "To view a list of all completed job runs, you can use the following query:\n\n.. code::\n\n\tselect * from cron.job_run_details order by start_time desc limit 5;\n\t+------------------------------------------------------------------------------------------------------------------------------------------------------------------+\n\t¦ jobid ¦ runid ¦ job_pid ¦ database ¦ username ¦      command      ¦  status   ¦  return_message  ¦          start_time           ¦           end_time            ¦\n\t+-------+-------+---------+----------+----------+-------------------+-----------+------------------+-------------------------------+-------------------------------¦"
+     },
+     {
+      "source": "docs/products/postgresql/reference/list-of-extensions.rst",
+      "headings": [
+       "Extensions on Aiven for PostgreSQL®",
+       "Utilities"
+      ],
+      "text": "- `aiven_extras <https://github.com/aiven/aiven-extras>`__. This extension is meant for use in environments where you want non-superusers to be able to use certain database features.\n- `bool_plperl <https://www.postgresql.org/docs/current/plperl-funcs.html>`__. Transform between ``bool`` and ``plperl``.  PG13 and newer\n- `intagg <https://www.postgresql.org/docs/current/intagg.html>`__. Integer aggregator and enumerator (obsolete).\n- `intarray <https://www.postgresql.org/docs/current/intarray.html>`__. Functions, operators, and index support for 1-D arrays of integers.\n- `jsonb_plperl <https://www.postgresql.org/docs/current/datatype-json.html>`__. Transform between ``jsonb`` and ``plperl``.\n- `lo <https://www.postgresql.org/docs/current/lo.html>`__. Large Object maintenance.\n- `pageinspect <https://www.postgresql.org/docs/current/pageinspect.html>`__. Inspect the contents of database pages at a low level.\n- `pg_buffercache <https://www.postgresql.org/docs/current/pgbuffercache.html>`__. Examine the shared buffer cache.\n- `pg_cron <https://github.com/citusdata/pg_cron>`__. Job scheduler for PostgreSQL.\n- `pg_partman <https://github.com/pgpartman/pg_partman>`__. Extension to manage partitioned tables by time or ID.\n- `pg_prewarm <https://www.postgresql.org/docs/current/pgprewarm.html>`__. Prewarm relation data.  PG11 and newer\n- `pg_prometheus <https://github.com/timescale/pg_prometheus>`__. Prometheus metrics for PostgreSQL.  PG12 and earlier\n- `pg_repack <https://pgxn.org/dist/pg_repack/1.4.6/>`__. Reorganize tables in PostgreSQL databases with minimal locks.\n- `pg_stat_statements <https://www.postgresql.org/docs/current/pgstatstatements.html>`__. Track planning and execution statistics of all SQL statements executed.\n- `pgrowlocks <https://www.postgresql.org/docs/current/pgrowlocks.html>`__. Show row-level locking information.\n- `pgstattuple <https://www.postgresql.org/docs/current/pgstattuple.html>`__. Show tuple-level statistics.\n- `sslinfo <https://www.postgresql.org/docs/current/sslinfo.html>`__. Information about SSL certificates.\n- `tablefunc <https://www.postgresql.org/docs/current/tablefunc.html>`__. Functions that manipulate whole tables, including ``crosstab``.\n- `timetravel <https://www.postgresql.org/docs/6.3/c0503.htm>`__. Functions for implementing time travel.  PG11 and earlier\n- `tsm_system_rows <https://www.postgresql.org/docs/current/tsm-system-rows.html>`__. TABLESAMPLE method which accepts number of rows as a limit.\n- `tsm_system_time <https://www.postgresql.org/docs/current/tsm-system-time.html>`__. TABLESAMPLE method which accepts time in milliseconds as a limit."
+     }
+    ],
+    "ms": 6298,
+    "input_tokens": 27456,
+    "output_tokens": 576,
+    "plan_used": 0.64
+   },
+   "verdict": {
+    "facts": [],
+    "unsupported": [],
+    "declined": true
+   },
+   "score": 1.0,
+   "correct": true,
+   "evidence_seen": false,
+   "failure": null
+  }
+ ]
+}

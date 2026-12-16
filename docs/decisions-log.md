@@ -92,3 +92,13 @@ Results and rules are in `design/09-technology-and-tradeoffs.md`.
 - **No reranker.** Cost if wrong: the port for one exists.
 - golden-011 got a second evidence page, because that page gives the same answer. This raised the score by
   one question.
+
+## 2026-12-16 — Whole answers
+
+- Daniel set the gate: new groups of 10 questions, not duplicates of golden, until two groups in a row score
+  above 0.9. Groups 1 and 2 both scored 1.00 at the first attempt, so nothing was tuned between them.
+- A perfect score can also mean a lenient judge, so it was given 10 wrong answers. It scored all of them
+  below 0.9 (`scripts/check_judge.py`). Cost if wrong: the score says little.
+- The first trial found a fault in the evaluation, not in the search: the judge was not shown the headings
+  that Claude gets, and called a true claim unsupported. Fixed before the first group.
+- Groups 3 and 4 are written but not used. They are for the next change to the search.
