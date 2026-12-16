@@ -46,7 +46,7 @@ independently of what gets processed. Each row ends in exactly one state:
 `make verify-ingest` (and the end of every setup) checks three things:
 
 1. **Every file.** Files on disk = checklist rows = `files_scanned`, with none pending or failed. For
-   Aiven's docs we expect 828 pages and 17 merged includes: 845.
+   Aiven's docs that is 817 indexed pages, 27 files merged into the pages that include them, and 1 empty template: 845.
 2. **Checklist against data.** Every `indexed` or `unchanged` row has a source whose `chunk_count`
    equals its actual rows in `chunks`.
 3. **All the text.** `uncovered_chars` is 0 for every file: apart from headings, which are kept in
@@ -88,7 +88,7 @@ appearance. An included file is parsed with its parent's heading context.
 ### The seed file
 
 `seeds/embeddings/bge-base-en-v1.5.npz` holds hashes and half-precision vectors: about
-5,100 × 768 × 2 bytes, or 8 MB. A manifest records the model, its revision, the docs commit
+4,351 × 768 × 2 bytes, or 6.7 MB. A manifest records the model, its revision, the docs commit
 and the chunker version.
 
 - The key is the hash of the embedded text, so a stale seed can never give a wrong vector. It

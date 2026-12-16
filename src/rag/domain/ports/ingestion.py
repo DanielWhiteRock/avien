@@ -42,7 +42,9 @@ class Chunker(Protocol):
     @property
     def version(self) -> int: ...
 
-    def chunk(self, document: ParsedDocument, media_type: MediaType) -> tuple[Chunk, ...]: ...
+    def chunk(
+        self, document: ParsedDocument, media_type: MediaType, uri: str
+    ) -> tuple[Chunk, ...]: ...
 
 
 class Embedder(Protocol):

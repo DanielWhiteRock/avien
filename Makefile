@@ -22,9 +22,12 @@ layers:
 limits:
 	uv run python scripts/check_limits.py --max-lines 400 --min-test-ratio 0.70 --report-ratio-only
 
-# Tests over the real docs need a copy of them; without it they are skipped.
-test: .corpus
+# Some tests use the real docs and the real model; without a copy they are skipped.
+test: .corpus models
 	uv run pytest
+
+models:
+	python3 scripts/download_model.py models/bge-base-en-v1.5
 
 .corpus:
 	-docker cp -q aiven-rag-app:/docs .corpus

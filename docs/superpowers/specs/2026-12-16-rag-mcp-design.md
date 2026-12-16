@@ -43,7 +43,7 @@ Measured on 2026-12-16 on the development machine (Intel i9-9880H, Docker limite
 | Corpus size with bge's tokenizer | 946,577 tokens | Smaller than the brief's "few million"; still needs retrieval |
 | Sections after includes are resolved | 4,430; median 130 tokens | A section is the natural chunk |
 | Sections over 256 tokens / over 450 tokens | 1,162 / 443 | MiniLM (256) would truncate 26% of them |
-| Chunks at a 450-token cap | about 5,100 | Small enough for an exact vector scan |
+| Chunks at a 450-token cap | 4,351 | Small enough for an exact vector scan |
 | Embedding speed, bge-base / bge-small | 5.4 / 15.4 chunks per second | Full corpus: about 16 min / 5.6 min. **Must ship as seed data** |
 | Query embedding, bge-base / bge-small, p50 | 20 ms / 6.5 ms | Either is fine at query time |
 | Exact scan over 6,000 / 60,000 vectors of 768 | 37 ms / 400 ms | No vector index needed now; needed at 10x |

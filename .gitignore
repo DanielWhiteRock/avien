@@ -14,3 +14,4 @@ inbox/*
 .superpowers/
 .coverage
 .corpus/
+/models/

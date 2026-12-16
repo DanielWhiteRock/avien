@@ -67,3 +67,9 @@ After checking every sentence of the assignment:
   is cut from the plan.
 - Built task by task in one session, with one fresh review of the whole at the end. Why: the tasks share
   interfaces closely. Cost if wrong: a mistake may be found later than with a review per task.
+- Measured on the real docs: 845 files become 4,351 chunks (median 122 tokens, longest 450), and no visible
+  character is lost. 817 files are pages, 27 are merged into the pages that include them, 1 is an empty
+  template. The plan had guessed 828, 17 and about 5,100 chunks.
+- Folder names such as `clickhouse` are added to the text the model reads when the headings do not name the
+  product. Why: ClickHouse's parameter page is only titled "List of advanced parameters". Cost if wrong: a
+  few wasted words per chunk.
