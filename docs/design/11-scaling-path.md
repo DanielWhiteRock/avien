@@ -5,7 +5,7 @@ three different things.
 
 | Growth | What breaks first | First change |
 |---|---|---|
-| 10x content | Exact vector scan: 37 ms becomes about 400 ms | HNSW index |
+| 10x content | Exact vector scan: about 20 ms now, 400 ms at 60,000 vectors | HNSW index |
 | 10x requests | CPU spent embedding queries | Separate, replicated embedding service |
 | Frequent changes | Ingest inside the request; whole documents re-embedded | Queue and workers; reuse of unchanged chunks |
 
@@ -33,7 +33,7 @@ flowchart LR
    Partition by collection, or use pgvector's iterative scan.
 3. **Ranking gets harder before speed does.** More pages means more near-matches. This is where a
    reranker, and a real BM25 ranking, are likely to earn their cost.
-4. **Embed in bulk elsewhere.** At 5.4 chunks per second, 50,000 chunks take about 2.6 hours on this
+4. **Embed in bulk elsewhere.** At 5.6 chunks per second, 50,000 chunks take about 2.5 hours on this
    CPU. Use a GPU job, or a hosted provider behind the same `Embedder` port.
 
 Storage is not the problem: 50,000 vectors of 768 take about 150 MB. `halfvec` halves that.
@@ -67,7 +67,7 @@ What I would add:
 3. **Include tracking.** Changing one file in `includes/` must re-ingest every page that uses it. Today
    a folder pass catches this because the resolved text changes; a webhook would need the dependency
    recorded.
-4. **Deletions.** Remove a source when its file disappears. Today that needs `--prune`.
+4. **Deletions.** A folder pass removes sources whose file is gone; a webhook must send deletions too.
 5. **Freshness as a metric.** Time from a change upstream to the moment it can be searched.
 
 ## Changing the embedding model
