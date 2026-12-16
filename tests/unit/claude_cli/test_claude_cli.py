@@ -14,7 +14,8 @@ from rag.infrastructure.claude_cli.judge import ClaudeCliAnswerJudge
 from rag.infrastructure.claude_cli.runner import ClaudeRunner
 from tests.unit.evaluation.samples import question
 
-PASSAGES = {"passages": [{"source": "a.md", "text": "Minimum length is 8"}]}
+FOUND = {"source": "a.md", "headings": ["Accounts", "Passwords"], "text": "Minimum length is 8"}
+PASSAGES = {"passages": [FOUND]}
 
 
 def message(role: str, **block: object) -> dict[str, object]:
@@ -60,7 +61,7 @@ def test_engine_reads_answer_passages_and_usage() -> None:
     assert answer.text == "8 characters."
     assert answer.searches == ("password",)
     assert answer.seen == (
-        SeenPassage(source="a.md", text="Minimum length is 8"),
+        SeenPassage(source="a.md", headings=("Accounts", "Passwords"), text="Minimum length is 8"),
         SeenPassage(source="b.md", text="more"),
     )
     assert (answer.ms, answer.input_tokens, answer.output_tokens) == (4200, 124, 30)

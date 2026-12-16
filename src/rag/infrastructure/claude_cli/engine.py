@@ -32,7 +32,9 @@ def _passages(content: Any) -> Iterator[SeenPassage]:
             continue
         if "passages" in reply:
             for one in reply["passages"]:
-                yield SeenPassage(source=one["source"], text=one["text"])
+                yield SeenPassage(
+                    source=one["source"], headings=tuple(one["headings"]), text=one["text"]
+                )
         else:
             yield SeenPassage(source=reply.get("uri", ""), text=reply.get("text") or text)
 

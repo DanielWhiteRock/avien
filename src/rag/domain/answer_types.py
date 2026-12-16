@@ -12,6 +12,8 @@ type State = Literal["stated", "missing", "contradicted"]
 
 class SeenPassage(FrozenModel):
     source: str
+    headings: tuple[str, ...] = ()
+    """They often hold the name that the text describes."""
     text: str
 
 
