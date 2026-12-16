@@ -7,6 +7,7 @@ import pytest
 
 from rag.domain.chunk_rules import SectionChunker
 from rag.domain.coverage import uncovered_chars
+from rag.domain.ports.ingestion import DocumentParser
 from rag.domain.types import Chunk, MediaType, ParsedDocument, RawDocument, SourceKind
 from rag.infrastructure.embedding.token_counter import BgeTokenCounter
 from rag.infrastructure.parsers.clean import clean
@@ -26,7 +27,10 @@ def pages(corpus_dir: Path, corpus_uris: list[str], model_dir: Path) -> dict[str
         path = corpus_dir / uri
         return path.read_text() if path.is_file() else None
 
-    parsers = {MediaType.RST: RstParser(read), MediaType.MARKDOWN: MarkdownParser()}
+    parsers: dict[MediaType, DocumentParser] = {
+        MediaType.RST: RstParser(read),
+        MediaType.MARKDOWN: MarkdownParser(),
+    }
     chunker = SectionChunker(BgeTokenCounter(model_dir / "tokenizer.json"), clean)
     result: dict[str, Page] = {}
     for uri in corpus_uris:
