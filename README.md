@@ -13,7 +13,7 @@ API key and nothing to configure.
 You need Docker with Compose, about 2 GB of disk, and [Claude Code](https://code.claude.com/docs).
 
 ```bash
-git clone <this repository> aiven-rag-mcp
+git clone https://github.com/DanielWhiteRock/avien.git aiven-rag-mcp
 cd aiven-rag-mcp
 docker compose up -d --build
 ```
